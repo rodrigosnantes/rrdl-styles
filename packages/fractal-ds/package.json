@@ -11,6 +11,15 @@
     "tailwindcss",
     "fractal"
   ],
+  "homepage": "https://github.com/rodrigosnantes/rrdl-styles/tree/main/packages/fractal-ds#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigosnantes/rrdl-styles.git",
+    "directory": "packages/fractal-ds"
+  },
+  "bugs": {
+    "url": "https://github.com/rodrigosnantes/rrdl-styles/issues"
+  },
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": [

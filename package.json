@@ -4,9 +4,13 @@
   "workspaces": [
     "packages/*"
   ],
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "npm run storybook -w fractal-ds",
     "build": "npm run build -w fractal-ds",
+    "storybook:build": "npm run build-storybook -w fractal-ds",
     "test": "npm run test -w fractal-ds",
     "typecheck": "npm run typecheck -w fractal-ds",
     "lint": "npm run lint -w fractal-ds"
