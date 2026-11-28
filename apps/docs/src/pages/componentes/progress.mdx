@@ -1,0 +1,28 @@
+<Example name="progress/basico" />
+
+## Importação
+
+```tsx
+import { Progress } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Progress label="Enviando arquivos" value={64} showValue description="16 de 25 arquivos" />
+```
+
+Sem `value`, a barra fica **indeterminada** — use quando não dá para medir o progresso.
+
+## Variantes e tamanhos
+
+<Example name="progress/variantes" />
+
+## API
+
+<PropsTable of="Progress" />
+
+## Acessibilidade
+
+- Tem `role="progressbar"` com o valor atual; o `label` vira o nome e a `description` a descrição.
+- Sem `label`, passe `aria-label`.

@@ -1,0 +1,38 @@
+<Example name="avatar/basico" minHeight={160} />
+
+## Importação
+
+```tsx
+import { Avatar, AvatarGroup } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Avatar name="Marina Costa" src={foto} status="online">MC</Avatar>
+```
+
+As iniciais (filhos) aparecem enquanto a foto carrega ou se ela falhar.
+
+## Cores, formato e status
+
+<Example name="avatar/status" minHeight={160} />
+
+## Grupo
+
+<Example name="avatar/grupo" minHeight={140} />
+
+## API
+
+### Avatar
+
+<PropsTable of="Avatar" />
+
+### AvatarGroup
+
+<PropsTable of="AvatarGroup" />
+
+## Acessibilidade
+
+- Com `name`, o avatar ganha `role="img"` e um nome que inclui o status ("Marina Costa, online").
+- Sem `name`, ele é tratado como decorativo — mostre o nome em texto ao lado.

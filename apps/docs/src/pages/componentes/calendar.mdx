@@ -1,0 +1,23 @@
+<Example name="calendar/basico" minHeight={420} />
+
+## Importação
+
+```tsx
+import { Calendar } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Calendar mode="single" selected={data} onSelect={setData} />
+```
+
+Calendário em português (pt-BR), semana começando no domingo e 5 ou 6 semanas conforme o mês. Hoje tem contorno azul; o dia escolhido fica preenchido.
+
+## Intervalo
+
+<Example name="calendar/intervalo" minHeight={420} />
+
+## API
+
+<PropsTable of="Calendar" inherits="todas as props do [DayPicker](https://daypicker.dev/api/type-aliases/DayPickerProps): `mode`, `selected`, `onSelect`, `disabled`, `month`, `numberOfMonths`…" />

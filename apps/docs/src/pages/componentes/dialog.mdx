@@ -1,0 +1,55 @@
+<Example name="dialog/basico" minHeight={160} />
+
+## Importação
+
+```tsx
+import {
+  Dialog, DialogTrigger, DialogContent, DialogHeader,
+  DialogTitle, DialogDescription, DialogFooter, DialogClose,
+} from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Convidar pessoa</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader closeButton>
+      <DialogTitle>Convidar para o projeto</DialogTitle>
+      <DialogDescription>A pessoa recebe um e-mail.</DialogDescription>
+    </DialogHeader>
+    {/* campos */}
+    <DialogFooter>
+      <DialogClose asChild><Button variant="secondary">Cancelar</Button></DialogClose>
+      <Button>Enviar</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+Para formulários curtos. Para algo irreversível, use o [Alert Dialog](/componentes/alert-dialog); para conteúdo longo, o [Sheet](/componentes/sheet).
+
+## Controlado
+
+<Example name="dialog/controlado" minHeight={160} />
+
+## API
+
+### DialogHeader
+
+<PropsTable of="DialogHeader" />
+
+### DialogIcon
+
+<PropsTable of="DialogIcon" />
+
+`Dialog`, `DialogContent` e `DialogClose` repassam as props do [Dialog do Radix](https://www.radix-ui.com/primitives/docs/components/dialog) (`open`, `onOpenChange`, `defaultOpen`, `modal`).
+
+## Acessibilidade
+
+- Ao abrir, o foco vai para o primeiro campo (ou para o próprio dialog) e fica preso dentro dele.
+- Esc fecha e o foco volta para o botão que abriu.
+- `DialogTitle` é obrigatório para o nome acessível.

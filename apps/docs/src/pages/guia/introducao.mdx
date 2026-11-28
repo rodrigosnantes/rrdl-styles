@@ -1,0 +1,54 @@
+import { Accessibility, Download, MoonStar, Package, Palette, Rocket } from "lucide-react"
+
+O **rrdl-styles** é um design system em React: uma biblioteca de componentes acessíveis, tokens de design e padrões de tela, com tema claro e escuro. Ele é construído sobre [Radix UI](https://www.radix-ui.com) e [shadcn/ui](https://ui.shadcn.com), estilizado com Tailwind CSS v4 e escrito em TypeScript.
+
+Esta documentação é para quem **usa** os componentes. Para desenvolver a própria biblioteca, veja o guia de contribuição no repositório.
+
+## Comece por aqui
+
+<CardGrid>
+  <CardLink to="/guia/instalacao" icon={<Download />} title="Instalação">
+    Instale o pacote e importe o CSS, com ou sem Tailwind no seu app.
+  </CardLink>
+  <CardLink to="/guia/configuracao" icon={<Rocket />} title="Configuração">
+    Adicione os providers de tema, tooltip e toast em poucos minutos.
+  </CardLink>
+  <CardLink to="/componentes" icon={<Package />} title="Componentes">
+    Exemplos ao vivo, código para copiar e a tabela de props de cada um.
+  </CardLink>
+</CardGrid>
+
+## O que vem na caixa
+
+- **Componentes base** — botões, campos, seleção, overlays, menus, tabelas, datas e feedback.
+- **Padrões de tela** — estrutura de app com sidebar recolhível, topbar e área de conteúdo.
+- **Tokens** — cores, raios, sombras e tipografia como variáveis CSS e classes do Tailwind.
+- **Tema claro e escuro** — `ThemeProvider` com preferência do sistema e escolha salva.
+- **Tipos TypeScript** — props tipadas e documentadas em todos os componentes.
+
+## Princípios
+
+<CardGrid min={260}>
+  <CardLink to="/guia/acessibilidade" icon={<Accessibility />} title="Acessível por padrão">
+    Contraste WCAG AA nos dois temas, teclado em tudo e foco sempre visível.
+  </CardLink>
+  <CardLink to="/guia/tema" icon={<MoonStar />} title="Um tema, duas aparências">
+    Todo valor é uma variável CSS: a classe `.dark` troca o app inteiro.
+  </CardLink>
+  <CardLink to="/guia/tokens" icon={<Palette />} title="Tokens em vez de valores soltos">
+    Bordas de 1px no lugar de sombras e um único azul de destaque.
+  </CardLink>
+</CardGrid>
+
+## Compatibilidade
+
+| Requisito | Versão |
+|---|---|
+| React e React DOM | 19 |
+| Tailwind CSS (opcional) | 4.x |
+| Bundler | qualquer um com ESM e `import` de CSS — Vite, Next.js, webpack, Rsbuild |
+| Navegadores | versões atuais de Chrome, Edge, Firefox e Safari |
+
+<Callout variant="tip" title="Próximo passo">
+  Vá para [Instalação](/guia/instalacao) — em dois comandos o primeiro componente já aparece na tela.
+</Callout>

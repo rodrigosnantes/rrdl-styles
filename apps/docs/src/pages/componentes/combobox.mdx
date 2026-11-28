@@ -1,0 +1,62 @@
+<Example name="combobox/basico" minHeight={180} />
+
+## Importação
+
+```tsx
+import { Combobox, MultiCombobox, type ComboboxOption } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+const opcoes: ComboboxOption[] = [
+  { value: "next", label: "Next.js", description: "React com SSR" },
+  { value: "vite", label: "Vite" },
+]
+
+<Combobox options={opcoes} value={valor} onValueChange={setValor} clearable />
+```
+
+Um seletor com busca: ideal para listas longas (fusos, cidades, pessoas). A busca ignora acentos e procura também na descrição e nas palavras-chave (`keywords`).
+
+## Grupos e palavras-chave
+
+<Example name="combobox/grupos" minHeight={180} />
+
+## Múltipla escolha
+
+As escolhidas viram chips removíveis dentro do campo. Depois de 3, o resto vira "+N".
+
+<Example name="combobox/multipla" minHeight={180} />
+
+## Busca no servidor
+
+Com `onSearchChange` você recebe o texto digitado; `shouldFilter={false}` desliga o filtro interno e `loading` mostra o carregamento.
+
+<Example name="combobox/assincrono" minHeight={180} />
+
+## API
+
+### Combobox
+
+<PropsTable of="Combobox" />
+
+### MultiCombobox
+
+<PropsTable of="MultiCombobox" />
+
+### ComboboxOption
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `value` | `string` | identificador da opção |
+| `label` | `string` | texto exibido |
+| `description` | `string` | texto de apoio; também entra na busca |
+| `group` | `string` | agrupa sob um título |
+| `keywords` | `string[]` | termos extras para a busca |
+| `disabled` | `boolean` | impede a escolha |
+
+## Acessibilidade
+
+- O gatilho tem `role="combobox"` e anuncia o rótulo e o valor escolhido.
+- Setas navegam, Enter escolhe, Esc fecha e devolve o foco ao campo.

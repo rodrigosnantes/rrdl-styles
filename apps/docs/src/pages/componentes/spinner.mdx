@@ -1,0 +1,23 @@
+<Example name="spinner/basico" minHeight={140} />
+
+## Importação
+
+```tsx
+import { Spinner } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Spinner label="Carregando relatórios" />
+```
+
+O spinner herda a cor do texto: use `text-primary`, `text-icon` etc. Dentro de botões, prefira a prop `loading` do [Button](/componentes/button).
+
+## API
+
+<PropsTable of="Spinner" />
+
+## Acessibilidade
+
+- Com `label`, o spinner é anunciado (`role="status"`). Sem `label`, é decorativo.

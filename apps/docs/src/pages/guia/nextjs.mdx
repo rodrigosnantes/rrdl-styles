@@ -1,0 +1,67 @@
+Todos os módulos do rrdl-styles começam com `"use client"`, então os componentes funcionam no App Router do Next.js sem configuração extra. Só os providers precisam ficar num Client Component.
+
+## 1. Providers
+
+```tsx
+// app/providers.tsx
+"use client"
+
+import { ThemeProvider, Toaster, TooltipProvider } from "rrdl-styles"
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <ThemeProvider defaultTheme="system">
+      <TooltipProvider>
+        {children}
+        <Toaster />
+      </TooltipProvider>
+    </ThemeProvider>
+  )
+}
+```
+
+## 2. Layout raiz
+
+```tsx
+// app/layout.tsx
+import "rrdl-styles/fonts.css"
+import "rrdl-styles/styles.css"
+import { Providers } from "./providers"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR" suppressHydrationWarning>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  )
+}
+```
+
+<Callout variant="info" title="Por que suppressHydrationWarning?">
+  O servidor não sabe o tema do usuário. A classe `.dark` é aplicada no cliente, depois de ler a preferência salva — o atributo evita o aviso de diferença entre servidor e cliente no `<html>`.
+</Callout>
+
+Com Tailwind v4 no projeto, troque os dois imports por `@import "rrdl-styles/tailwind.css";` no `app/globals.css`.
+
+## 3. Use em qualquer página
+
+Server Components podem renderizar os componentes da biblioteca normalmente:
+
+```tsx
+// app/page.tsx
+import { Badge, Card, CardDescription, CardTitle } from "rrdl-styles"
+
+export default function Page() {
+  return (
+    <Card>
+      <CardTitle>Atlas</CardTitle>
+      <CardDescription>Projeto criado em 12/03/2026.</CardDescription>
+      <Badge variant="success" dot>Ativo</Badge>
+    </Card>
+  )
+}
+```
+
+Para interatividade (estado, `onClick`, `toast`), crie um Client Component com `"use client"` no topo — como em qualquer app Next.js.

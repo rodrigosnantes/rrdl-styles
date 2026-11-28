@@ -1,0 +1,45 @@
+<Example name="field/basico" />
+
+## Importação
+
+```tsx
+import { Field, FieldGrid, FieldDescription, FieldError, Label } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Field label="E-mail" required description="Usado para o login." error={erro}>
+  <Input type="email" />
+</Field>
+```
+
+O `Field` mostra o rótulo acima, o controle e, abaixo, a **ajuda** ou o **erro** (o erro substitui a ajuda). Ele liga tudo por ARIA: `id`, `aria-describedby`, `aria-invalid` e `required`.
+
+## Controles compostos
+
+Select, Combobox, DatePicker e Segmented recebem os atributos por uma função:
+
+<Example name="field/composto" />
+
+## Grade de campos
+
+`FieldGrid` distribui os campos em colunas de no mínimo 200px, sem breakpoints:
+
+<Example name="field/grade" />
+
+## API
+
+### Field
+
+<PropsTable of="Field" />
+
+### Label
+
+<PropsTable of="Label" inherits="as props do `Label` do Radix." />
+
+## Acessibilidade
+
+- O asterisco de obrigatório é decorativo (`aria-hidden`); o controle recebe `required`.
+- A mensagem de erro é lida pelo leitor de tela junto com o campo.
+- Veja o guia de [Formulários](/guia/formularios) para validação.

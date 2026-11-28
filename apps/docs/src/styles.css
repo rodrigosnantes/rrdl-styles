@@ -1,0 +1,99 @@
+/*
+ * O site de documentação consome o rrdl-styles como qualquer app com Tailwind v4:
+ * um único import traz Tailwind, fontes, tokens e as classes da biblioteca.
+ */
+@import "rrdl-styles/tailwind.css";
+
+html {
+  scroll-padding-top: 88px;
+}
+
+/* ---------- Código (Shiki com dois temas) ---------- */
+
+.shiki,
+.shiki span {
+  background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+}
+.shiki code {
+  display: grid;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+}
+/* Linhas vazias mantêm a altura (no grid, uma linha vazia ficaria com 0px). */
+.shiki .line {
+  min-height: 1.7em;
+}
+
+/* ---------- Conteúdo das páginas (MDX) ---------- */
+
+@layer components {
+  /* Só o conteúdo direto do MDX: exemplos e blocos (.not-prose) ficam com o visual próprio. */
+  .doc-prose {
+    @apply text-[15px] leading-[1.75] text-foreground-2;
+  }
+  .doc-prose > :first-child {
+    @apply mt-0;
+  }
+  .doc-prose > h2 {
+    @apply mt-14 mb-4 scroll-mt-24 border-b border-border pb-3 text-[22px] leading-tight font-semibold tracking-[-0.02em] text-foreground;
+  }
+  .doc-prose > h3 {
+    @apply mt-10 mb-3 scroll-mt-24 text-[17px] font-semibold tracking-[-0.01em] text-foreground;
+  }
+  .doc-prose > h2 + h3 {
+    @apply mt-6;
+  }
+  .doc-prose > p {
+    @apply my-4;
+  }
+  .doc-prose > :is(ul, ol) {
+    @apply my-4 pl-5;
+  }
+  .doc-prose > ul {
+    @apply list-disc marker:text-border-strong;
+  }
+  .doc-prose > ol {
+    @apply list-decimal marker:text-muted-foreground;
+  }
+  .doc-prose > :is(ul, ol) > li {
+    @apply my-1.5 pl-1;
+  }
+  .doc-prose > :is(p, ul, ol, table, blockquote, aside) :is(strong) {
+    @apply font-semibold text-foreground;
+  }
+  .doc-prose > :is(p, ul, ol, table, blockquote, aside) a {
+    @apply font-medium text-brand-link underline decoration-brand-border underline-offset-[3px] transition-colors hover:decoration-brand-link;
+  }
+  .doc-prose > :is(p, ul, ol, table, blockquote, aside, h2, h3) code {
+    @apply rounded-[6px] border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.87em] font-medium text-foreground;
+  }
+  /* Dentro dos avisos o fundo é colorido: o link usa a cor do texto, sublinhado. */
+  .doc-prose > aside a {
+    @apply text-foreground decoration-current;
+  }
+  .doc-prose > table {
+    @apply my-6 w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-border text-sm;
+  }
+  .doc-prose > table thead th {
+    @apply border-b border-border bg-surface-2 px-4 py-2.5 text-left text-xs font-semibold tracking-[0.04em] text-muted-foreground uppercase;
+  }
+  .doc-prose > table tbody td {
+    @apply border-b border-border px-4 py-3 align-top text-foreground-2;
+  }
+  .doc-prose > table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .doc-prose > blockquote {
+    @apply my-6 border-l-2 border-brand-border pl-4 text-muted-foreground;
+  }
+  .doc-prose > hr {
+    @apply my-10 border-border;
+  }
+}

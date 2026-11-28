@@ -1,0 +1,60 @@
+<Example name="card/basico" />
+
+## Importação
+
+```tsx
+import {
+  Card, CardTitle, CardDescription, CardFooter, CardGrid,
+  SettingsCard, StatTile, ListItem, EmptyState,
+} from "rrdl-styles"
+```
+
+## Card
+
+A superfície base: borda de 1px, raio de 18px e sem sombra. `padding` ajusta o espaço interno (`default`, `settings`, `none`).
+
+## SettingsCard
+
+Para telas de configuração: explicação à esquerda e campos à direita. Em telas estreitas, empilha sozinho.
+
+<Example name="card/settings" align="stretch" />
+
+## StatTile
+
+Um número ou estado em destaque, com bolinha de status opcional.
+
+<Example name="card/stat-tile" align="stretch" />
+
+## ListItem
+
+Item de lista com ícone, título, descrição e ações. `highlight` destaca o item atual.
+
+<Example name="card/list-item" />
+
+## EmptyState
+
+O que mostrar quando não há conteúdo: explique o que falta e ofereça a ação.
+
+<Example name="card/empty-state" />
+
+## API
+
+### Card
+
+<PropsTable of="Card" inherits="todos os atributos de `<div>`." />
+
+### SettingsCard
+
+<PropsTable of="SettingsCard" />
+
+### StatTile
+
+<PropsTable of="StatTile" />
+
+### ListItem
+
+<PropsTable of="ListItem" />
+
+### EmptyState
+
+<PropsTable of="EmptyState" />

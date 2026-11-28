@@ -1,0 +1,37 @@
+<Example name="alert/variantes" align="stretch" />
+
+## Importação
+
+```tsx
+import { Alert, Banner } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Alert variant="warning" title="Cartão expira em 5 dias" action={<Button size="sm" variant="secondary">Atualizar</Button>}>
+  Atualize para não interromper o serviço.
+</Alert>
+```
+
+Alerts são **fixos na página**. Para confirmações que somem sozinhas, use [Toast](/componentes/toast).
+
+## Banner
+
+Faixa para situações críticas que afetam a página inteira:
+
+<Example name="alert/banner" align="stretch" />
+
+## API
+
+### Alert
+
+<PropsTable of="Alert" inherits="todos os atributos de `<div>`." />
+
+### Banner
+
+<PropsTable of="Banner" />
+
+## Acessibilidade
+
+- `destructive` usa `role="alert"` (anuncia na hora); os demais usam `role="status"`.

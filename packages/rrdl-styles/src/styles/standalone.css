@@ -1,0 +1,10 @@
+/*
+ * rrdl-styles — entrada compilada (dist/styles.css) para apps SEM Tailwind.
+ * Inclui o reset (preflight) do Tailwind, os tokens e só as utilitárias usadas pelos componentes.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tokens.css";
+
+@source "../components";
+@source "../lib";

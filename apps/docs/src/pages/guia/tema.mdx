@@ -1,0 +1,64 @@
+O rrdl-styles tem tema claro e escuro. Os dois usam os mesmos componentes e as mesmas classes — o que muda são os valores das variáveis CSS, trocados pela classe `.dark` no `<html>`.
+
+<Example name="guia/tema" minHeight={140} />
+
+## Como funciona
+
+Os tokens são declarados em `:root` (claro) e em `.dark` (escuro). O Tailwind lê esses tokens, então cada classe aponta para a variável — e não para uma cor fixa:
+
+```css
+:root { --card: #FFFFFF; --foreground: #09090B; }
+.dark { --card: #111113; --foreground: #FAFAFA; }
+```
+
+```tsx
+// a mesma classe funciona nos dois temas
+<div className="bg-card text-foreground">…</div>
+```
+
+Por isso a troca é instantânea, não recarrega a página e não exige nenhuma prop de tema nos componentes.
+
+## ThemeProvider
+
+```tsx
+import { ThemeProvider } from "rrdl-styles"
+
+<ThemeProvider defaultTheme="system" storageKey="rrdl-theme">
+  <App />
+</ThemeProvider>
+```
+
+| Prop | Tipo | Padrão | Descrição |
+|---|---|---|---|
+| `defaultTheme` | `"light" \| "dark" \| "system"` | `"system"` | tema usado enquanto o usuário não escolhe |
+| `storageKey` | `string` | `"rrdl-theme"` | chave do `localStorage` onde a escolha fica salva |
+| `target` | `() => HTMLElement` | `<html>` | elemento que recebe a classe `.dark` |
+
+Com `"system"`, o tema segue o `prefers-color-scheme` do sistema operacional e acompanha a mudança em tempo real.
+
+## useTheme
+
+```tsx
+import { useTheme } from "rrdl-styles"
+
+function ThemeButton() {
+  const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme()
+  // theme: a escolha ("light" | "dark" | "system")
+  // resolvedTheme: o que está na tela ("light" | "dark")
+  return <button onClick={toggleTheme}>Tema atual: {resolvedTheme}</button>
+}
+```
+
+<Callout variant="tip">
+  Fora de um `ThemeProvider`, o `useTheme` ainda funciona: ele lê e escreve a classe `.dark` do `<html>` diretamente.
+</Callout>
+
+## Forçando um tema numa área
+
+Como o tema é só uma classe, dá para mostrar uma seção sempre escura — por exemplo, uma prévia — colocando `.dark` num contêiner:
+
+```tsx
+<div className="dark rounded-2xl bg-background p-6 text-foreground">
+  {/* tudo aqui usa os valores do tema escuro */}
+</div>
+```

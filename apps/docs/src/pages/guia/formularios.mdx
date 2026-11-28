@@ -1,0 +1,63 @@
+Formulários no rrdl-styles seguem uma regra simples: **rótulo sempre visível acima do campo, ajuda ou erro logo abaixo**. O componente `Field` cuida das ligações de acessibilidade.
+
+<Example name="guia/formulario" minHeight={420} />
+
+## Anatomia
+
+```tsx
+import { Field, Input } from "rrdl-styles"
+
+<Field label="E-mail" required description="Usado para o login." error={erro}>
+  <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+</Field>
+```
+
+O `Field` gera um `id` e repassa ao controle:
+
+- `id` e o rótulo com `htmlFor`;
+- `aria-describedby` apontando para a ajuda ou para o erro;
+- `aria-invalid` quando há `error`;
+- `required` quando a prop está marcada (o asterisco é só visual).
+
+## Controles compostos
+
+Select, Combobox, DatePicker e Segmented têm mais de um elemento. Para eles, passe uma **função** como filho e espalhe os atributos no controle:
+
+```tsx
+<Field label="Time" error={erro}>
+  {(props) => <Combobox {...props} options={times} value={time} onValueChange={setTime} />}
+</Field>
+```
+
+## Validação
+
+A biblioteca não impõe uma forma de validar: use estado do React, React Hook Form, Zod ou o que preferir. O que importa é passar a mensagem para `error`.
+
+```tsx
+// com React Hook Form
+const { register, formState: { errors } } = useForm<FormValues>()
+
+<Field label="Nome" required error={errors.nome?.message}>
+  <Input {...register("nome", { required: "Informe o nome." })} />
+</Field>
+```
+
+<Callout variant="tip" title="Boas mensagens de erro">
+  Diga o que fazer, não só o que está errado: "Use um e-mail válido, como nome@empresa.com" em vez de "E-mail inválido".
+</Callout>
+
+## Layout
+
+`FieldGrid` distribui os campos em colunas que se ajustam à largura, sem breakpoints:
+
+```tsx
+import { Field, FieldGrid, Input } from "rrdl-styles"
+
+<FieldGrid>
+  <Field label="Cidade"><Input /></Field>
+  <Field label="Estado"><Input /></Field>
+  <Field label="CEP"><Input /></Field>
+</FieldGrid>
+```
+
+Para formulários de configuração com explicação ao lado, use o [SettingsCard](/componentes/card#settingscard). Para avisar alterações não salvas, a [Save Bar](/componentes/save-bar).

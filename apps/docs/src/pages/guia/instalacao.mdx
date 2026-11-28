@@ -1,0 +1,64 @@
+## Instale o pacote
+
+```bash
+npm install rrdl-styles
+```
+
+Também funciona com `pnpm add rrdl-styles` ou `yarn add rrdl-styles`. As dependências internas (Radix, ícones, datas) vêm junto; você só precisa de `react` e `react-dom` 19 no projeto.
+
+## Importe o CSS
+
+O CSS é importado **uma vez**, na entrada do app. Escolha o caminho conforme o seu projeto usa ou não Tailwind.
+
+### App sem Tailwind
+
+O caminho mais simples: o CSS já vem compilado, com os tokens e as classes de todos os componentes.
+
+```tsx
+// src/main.tsx
+import "rrdl-styles/fonts.css"   // Geist e Geist Mono
+import "rrdl-styles/styles.css"  // reset, tokens e classes dos componentes
+```
+
+<Callout variant="warning">
+  O `styles.css` inclui o reset do Tailwind (preflight), que normaliza margens, bordas e fontes da página inteira. Em um app que já tem estilos globais, confira se nada muda de aparência.
+</Callout>
+
+### App com Tailwind CSS v4
+
+Um único import no seu CSS principal traz Tailwind, fontes e tokens, e faz o Tailwind do app gerar as classes que os componentes usam:
+
+```css
+/* src/index.css */
+@import "rrdl-styles/tailwind.css";
+```
+
+Com isso, o seu próprio código ganha as mesmas utilitárias da biblioteca — `bg-card`, `text-muted-foreground`, `rounded-hero`, `shadow-lg` — sem `tailwind.config`.
+
+<Callout variant="danger" title="Não combine os dois">
+  Use `tailwind.css` **ou** `styles.css`. Importar os dois duplica o reset e as classes.
+</Callout>
+
+## Use o primeiro componente
+
+```tsx
+import { Button } from "rrdl-styles"
+
+export function App() {
+  return <Button>Salvar alterações</Button>
+}
+```
+
+<Example name="button/basico" minHeight={140} />
+
+## Arquivos do pacote
+
+| Import | Conteúdo |
+|---|---|
+| `rrdl-styles` | componentes, hooks e tipos |
+| `rrdl-styles/styles.css` | CSS compilado (app sem Tailwind) |
+| `rrdl-styles/fonts.css` | fontes Geist e Geist Mono |
+| `rrdl-styles/tailwind.css` | entrada para Tailwind v4 |
+| `rrdl-styles/styles/tokens.css` | só os tokens e o `@theme inline`, para quem monta o próprio CSS |
+
+Agora siga para a [Configuração](/guia/configuracao) para ativar tema, tooltips e toasts.

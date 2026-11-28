@@ -1,0 +1,43 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Accessibility, BookOpen, FlaskConical, Hammer, Layers, MonitorSmartphone, Palette, PanelsTopLeft, TextCursorInput } from "lucide-react"
+
+import { CardGrid, Callout, Feature, Hero, LinkCard, sbHref } from "./blocks"
+
+<Meta title="Desenvolvimento/Sobre este Storybook" />
+
+<Hero
+  eyebrow="Ambiente de desenvolvimento"
+  title="Storybook do rrdl-styles"
+  description="A bancada para construir e testar os componentes da biblioteca: cada estado isolado, controles ao vivo, verificação de acessibilidade e os dois temas lado a lado."
+/>
+
+<Callout variant="info" title="Procurando como usar os componentes?">
+  Este Storybook é para quem **desenvolve** a biblioteca. Para instalar e usar os componentes num app — guias, exemplos com código e tabela de props — rode a documentação com `npm run docs` (site em `apps/docs`).
+</Callout>
+
+## O que dá para fazer aqui
+
+<CardGrid min={260}>
+  <Feature icon={<FlaskConical />} title="Isolar estados">
+    Cada story mostra um estado — hover, foco, erro, carregando, desabilitado — sem depender de uma tela.
+  </Feature>
+  <Feature icon={<Hammer />} title="Mexer nas props">
+    A aba **Controls** altera as props ao vivo nas stories `Playground`.
+  </Feature>
+  <Feature icon={<Accessibility />} title="Verificar acessibilidade">
+    A aba **Accessibility** roda o axe na story aberta. Confira nos temas claro e escuro.
+  </Feature>
+  <Feature icon={<MonitorSmartphone />} title="Testar larguras">
+    A barra superior troca o tema e as larguras 390, 1024 e 1440 px.
+  </Feature>
+</CardGrid>
+
+## Atalhos
+
+<CardGrid>
+  <LinkCard href={sbHref("/story/foundations-cores--default")} icon={<Palette />} title="Foundations" description="Tokens com os valores nos dois temas." />
+  <LinkCard href={sbHref("/docs/form-input--docs")} icon={<TextCursorInput />} title="Form" description="Campos, seleção, datas e o Field." />
+  <LinkCard href={sbHref("/docs/overlay-dialog--docs")} icon={<Layers />} title="Overlay" description="Dialogs, menus, popovers e tooltips." />
+  <LinkCard href={sbHref("/story/patterns-setup-da-usina--claro")} icon={<PanelsTopLeft />} title="Patterns" description="Telas completas montadas com a biblioteca." />
+  <LinkCard href={sbHref("/docs/desenvolvimento-contribuindo--docs")} icon={<BookOpen />} title="Contribuindo" description="Fluxo de trabalho e como criar um componente." />
+</CardGrid>

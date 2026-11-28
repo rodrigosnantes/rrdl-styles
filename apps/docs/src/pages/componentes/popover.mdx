@@ -1,0 +1,32 @@
+<Example name="popover/basico" minHeight={180} />
+
+## Importação
+
+```tsx
+import { Popover, PopoverTrigger, PopoverContent, PopoverClose, FilterPopover } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Popover>
+  <PopoverTrigger asChild><Button variant="secondary">Detalhes</Button></PopoverTrigger>
+  <PopoverContent>…</PopoverContent>
+</Popover>
+```
+
+Para conteúdo interativo preso a um botão. Só texto curto? Use [Tooltip](/componentes/tooltip).
+
+## Filtros
+
+`FilterPopover` é o padrão de filtros: lista de checkboxes, "Limpar" e "Aplicar", e a contagem de filtros ativos no botão. O valor só muda ao aplicar.
+
+<Example name="popover/filtros" minHeight={180} />
+
+## API
+
+### FilterPopover
+
+<PropsTable of="FilterPopover" />
+
+`PopoverContent` repassa as props do [Popover do Radix](https://www.radix-ui.com/primitives/docs/components/popover) (`side`, `align`, `sideOffset`).

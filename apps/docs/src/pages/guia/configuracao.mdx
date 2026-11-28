@@ -1,0 +1,97 @@
+Três providers deixam a biblioteca completa: tema, tooltips e toasts. Coloque-os uma vez, na raiz do app.
+
+<Steps>
+  <Step title="Envolva o app com os providers">
+
+```tsx
+// src/main.tsx
+import { StrictMode } from "react"
+import { createRoot } from "react-dom/client"
+import { ThemeProvider, Toaster, TooltipProvider } from "rrdl-styles"
+import "rrdl-styles/fonts.css"
+import "rrdl-styles/styles.css"
+
+import { App } from "./App"
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <ThemeProvider defaultTheme="system">
+      <TooltipProvider>
+        <App />
+        <Toaster />
+      </TooltipProvider>
+    </ThemeProvider>
+  </StrictMode>
+)
+```
+
+  </Step>
+  <Step title="Evite o “piscar” do tema (opcional)">
+
+O `ThemeProvider` aplica o tema depois que o React carrega. Para o tema escuro já aparecer no primeiro paint, adicione este script no `<head>` do `index.html`:
+
+```html
+<script>
+  try {
+    var t = localStorage.getItem("rrdl-theme") || "system";
+    var dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+    if (dark) document.documentElement.classList.add("dark");
+  } catch (e) {}
+</script>
+```
+
+  </Step>
+  <Step title="Use os componentes">
+
+```tsx
+import { Button, toast } from "rrdl-styles"
+
+export function App() {
+  return <Button onClick={() => toast.success("Tudo pronto")}>Testar</Button>
+}
+```
+
+  </Step>
+</Steps>
+
+## O que cada provider faz
+
+| Provider | Função | Props principais |
+|---|---|---|
+| `ThemeProvider` | aplica `.dark` no `<html>` e lembra a escolha | `defaultTheme` (`"light"`, `"dark"`, `"system"`), `storageKey` |
+| `TooltipProvider` | atraso compartilhado dos tooltips (300 ms) | `delayDuration` |
+| `Toaster` | área onde os toasts aparecem (canto inferior direito, até 3) | `position`, `duration` |
+
+<Callout variant="info">
+  `Tooltip` e `IconButton` também funcionam sem o `TooltipProvider` — cada um cria o seu. O provider na raiz só evita repetição e mantém o mesmo atraso em todo o app.
+</Callout>
+
+## Estrutura recomendada
+
+Para uma aplicação com navegação lateral, comece pelo [App Shell](/componentes/app-shell), que já traz sidebar recolhível, topbar e área de conteúdo responsiva:
+
+```tsx
+import { AppShell } from "rrdl-styles"
+
+export function App() {
+  return (
+    <AppShell topbar={{ breadcrumb: ["Projetos", "Atlas"] }}>
+      {/* suas páginas */}
+    </AppShell>
+  )
+}
+```
+
+## Importando componentes
+
+Tudo é exportado pela entrada principal, e o bundler remove o que não for usado:
+
+```tsx
+import { Button, Dialog, DialogContent, Field, Input, Select } from "rrdl-styles"
+```
+
+Os tipos também saem do mesmo lugar:
+
+```tsx
+import type { ButtonProps, ComboboxOption, DataTableColumn } from "rrdl-styles"
+```

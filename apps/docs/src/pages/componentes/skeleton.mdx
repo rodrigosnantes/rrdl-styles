@@ -1,0 +1,26 @@
+<Example name="skeleton/basico" />
+
+## Importação
+
+```tsx
+import { Skeleton } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<div aria-busy="true">
+  <Skeleton className="h-3.5 w-32" />
+  <Skeleton className="h-11 w-full rounded-lg" />
+</div>
+```
+
+Copie a forma do conteúdo real — mesmas alturas e raios — para a troca não "pular". Para carregamentos rápidos (menos de ~300ms), não mostre nada.
+
+## API
+
+<PropsTable of="Skeleton" inherits="todos os atributos de `<div>`." />
+
+## Acessibilidade
+
+- O Skeleton é escondido de leitores de tela. Marque o contêiner com `aria-busy="true"` e um `aria-label`.

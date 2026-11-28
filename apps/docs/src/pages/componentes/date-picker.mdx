@@ -1,0 +1,44 @@
+<Example name="date-picker/basico" minHeight={180} />
+
+## Importação
+
+```tsx
+import { DatePicker, DateRangePicker, type DateRange } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Field label="Data de entrega">
+  {(props) => <DatePicker {...props} value={data} onValueChange={setData} />}
+</Field>
+```
+
+Formato `dd/mm/aaaa`, calendário em português com a semana começando no domingo. Escolher um dia fecha o calendário; o rodapé tem "Hoje" e "Fechar".
+
+## Período
+
+O primeiro clique marca o início, o segundo o fim; o valor só é confirmado em **Aplicar**.
+
+<Example name="date-picker/periodo" minHeight={180} />
+
+## Restringindo datas
+
+`disabledDays` aceita os [matchers do react-day-picker](https://daypicker.dev/selections/disabling-dates): datas, intervalos, dias da semana.
+
+<Example name="date-picker/restricoes" minHeight={180} />
+
+## API
+
+### DatePicker
+
+<PropsTable of="DatePicker" inherits="os atributos do botão gatilho, como `disabled` e `aria-*`." />
+
+### DateRangePicker
+
+<PropsTable of="DateRangePicker" />
+
+## Acessibilidade
+
+- O gatilho anuncia o rótulo e a data escolhida.
+- No calendário, as setas mudam o dia, PageUp/PageDown o mês e Enter escolhe.

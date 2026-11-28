@@ -1,0 +1,57 @@
+<Example name="select/basico" />
+
+## Importação
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  NativeSelect,
+} from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Select value={plano} onValueChange={setPlano}>
+  <SelectTrigger>
+    <SelectValue placeholder="Selecione" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="free">Gratuito</SelectItem>
+    <SelectItem value="pro">Pro</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+## Grupos
+
+<Example name="select/grupos" />
+
+## Nativo
+
+Para listas curtas ou formulários usados principalmente no celular, `NativeSelect` usa o seletor do sistema, com o mesmo visual do campo:
+
+<Example name="select/nativo" />
+
+<Callout variant="tip" title="Lista longa?">
+  Com mais de ~10 opções, prefira o [Combobox](/componentes/combobox), que tem busca.
+</Callout>
+
+## API
+
+### SelectTrigger
+
+<PropsTable of="SelectTrigger" inherits="as props do `Select.Trigger` do Radix." />
+
+### Select, SelectContent e SelectItem
+
+Repassam as props do [Select do Radix](https://www.radix-ui.com/primitives/docs/components/select): `value`, `defaultValue`, `onValueChange`, `disabled`, `required` e `name` no `Select`; `value` e `disabled` no `SelectItem`.
+
+## Acessibilidade
+
+- Abre com Enter, Espaço ou as setas; as letras pulam para a opção correspondente.
+- A opção marcada aparece com tinta da marca e o ícone de check.

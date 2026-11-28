@@ -1,0 +1,74 @@
+<Example name="button/variantes" />
+
+## Importação
+
+```tsx
+import { Button, IconButton } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Button onClick={salvar}>Salvar alterações</Button>
+```
+
+Use **um botão primário por área** — ele indica a ação principal. As demais ficam em `secondary` ou `ghost`.
+
+## Variantes
+
+| Variante | Quando usar |
+|---|---|
+| `primary` | ação principal da área |
+| `secondary` | ações alternativas (Cancelar, Exportar) |
+| `ghost` | ações discretas, em barras e listas |
+| `inverse` | sobre fundos claros quando precisa de mais peso |
+| `destructive` | confirmar exclusão (dentro do Alert Dialog) |
+| `destructive-soft` | iniciar uma ação destrutiva sem alarde |
+| `dashed` | área de envio ou "adicionar novo" |
+| `pae` | emergência — sempre com o ícone de alerta |
+
+## Tamanhos
+
+<Example name="button/tamanhos" />
+
+`sm` (32px) para barras densas, `md` (40px, padrão) para a maioria, `lg` (48px) para chamadas principais. No celular, `md` cresce para 44px para facilitar o toque.
+
+## Com ícone
+
+<Example name="button/com-icone" />
+
+Ícones vêm antes do texto, com 16px e `aria-hidden="true"`.
+
+## Só ícone
+
+Use `IconButton`: a prop `label` é obrigatória e vira o nome acessível e o tooltip.
+
+<Example name="button/icon-button" />
+
+## Carregando e desabilitado
+
+<Example name="button/estados" />
+
+`loading` mostra o spinner, marca `aria-busy` e bloqueia novos cliques.
+
+## Como link
+
+Com `asChild`, o visual do botão vai para o elemento filho — um `<a>` ou o `Link` do seu roteador:
+
+<Example name="button/como-link" />
+
+## API
+
+### Button
+
+<PropsTable of="Button" inherits="todos os atributos de `<button>`." />
+
+### IconButton
+
+<PropsTable of="IconButton" inherits="as props do Button, exceto `size` de texto." />
+
+## Acessibilidade
+
+- Use `<Button>` para ações e `<a>` (via `asChild`) para navegação.
+- Botões só com ícone precisam de nome: use `IconButton`.
+- O foco aparece como um anel de 3px; não remova.

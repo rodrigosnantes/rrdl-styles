@@ -1,0 +1,27 @@
+<Example name="navigation-menu/basico" minHeight={300} align="start" />
+
+## Importação
+
+```tsx
+import {
+  NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger,
+  NavigationMenuContent, NavigationMenuLink, NavigationMenuCardLink, navigationMenuTriggerStyle,
+} from "rrdl-styles"
+```
+
+## Quando usar
+
+Navegação horizontal com painéis — cabeçalhos de site e portais. Dentro de uma aplicação, a navegação principal fica na sidebar do [App Shell](/componentes/app-shell).
+
+Use `NavigationMenuCardLink` para links com ícone e descrição, e `active` para marcar a página atual.
+
+## API
+
+### NavigationMenuCardLink
+
+<PropsTable of="NavigationMenuCardLink" />
+
+## Acessibilidade
+
+- Enter ou Espaço abrem o painel; as setas navegam; Esc fecha.
+- O link ativo recebe `aria-current="page"`.

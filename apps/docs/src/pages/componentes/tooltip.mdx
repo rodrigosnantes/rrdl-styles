@@ -1,0 +1,29 @@
+<Example name="tooltip/basico" minHeight={160} />
+
+## Importação
+
+```tsx
+import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, IconButton } from "rrdl-styles"
+```
+
+## Uso
+
+O caso mais comum — nomear um botão só com ícone — já está resolvido pelo `IconButton`. Para outros casos:
+
+```tsx
+<Tooltip>
+  <TooltipTrigger asChild><Button size="icon-sm" aria-label="Ajuda">?</Button></TooltipTrigger>
+  <TooltipContent side="right" wide>Texto de ajuda mais longo.</TooltipContent>
+</Tooltip>
+```
+
+## API
+
+### TooltipContent
+
+<PropsTable of="TooltipContent" inherits="as props do `Tooltip.Content` do Radix, como `side` e `align`." />
+
+## Acessibilidade
+
+- Abre no hover **e** no foco do teclado; Esc fecha.
+- Só para textos curtos e complementares: o conteúdo não é alcançável no toque.

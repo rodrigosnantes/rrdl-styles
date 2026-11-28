@@ -1,0 +1,19 @@
+<Example name="hover-card/basico" minHeight={160} />
+
+## Importação
+
+```tsx
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "rrdl-styles"
+```
+
+## Quando usar
+
+Prévias opcionais ao passar o mouse ou focar um link: perfil de uma pessoa, resumo de um item. Abre em 300ms e fecha em 150ms.
+
+<Callout variant="warning">
+  Em telas de toque não existe hover. Nada essencial pode depender do HoverCard — o link precisa levar à informação completa.
+</Callout>
+
+## API
+
+`HoverCard` aceita `openDelay` e `closeDelay`; `HoverCardContent` repassa as props do [HoverCard do Radix](https://www.radix-ui.com/primitives/docs/components/hover-card).

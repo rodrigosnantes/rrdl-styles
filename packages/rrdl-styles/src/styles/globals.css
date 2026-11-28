@@ -1,0 +1,12 @@
+/*
+ * rrdl-styles — entrada para apps que JÁ usam Tailwind CSS v4.
+ * Importe uma vez:  @import "rrdl-styles/tailwind.css";
+ * As utilitárias da biblioteca são geradas pelo Tailwind do próprio app.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./fonts.css";
+@import "./tokens.css";
+
+/* Faz o Tailwind do app enxergar as classes usadas pelos componentes (dist/ ao lado de styles/). */
+@source "../";

@@ -1,0 +1,34 @@
+<Example name="sheet/basico" minHeight={160} />
+
+## Importação
+
+```tsx
+import {
+  Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle,
+  SheetDescription, SheetBody, SheetFooter, SheetClose,
+} from "rrdl-styles"
+```
+
+## Estrutura
+
+`SheetHeader` (título e fechar), `SheetBody` (área rolável) e `SheetFooter` (ações fixas). Use para formulários e detalhes que não cabem num Dialog de 460px.
+
+## Lados
+
+<Example name="sheet/lados" minHeight={160} />
+
+Laterais têm 420px; topo e base acompanham o conteúdo até 85% da altura.
+
+## API
+
+### SheetContent
+
+<PropsTable of="SheetContent" inherits="as props do `Dialog.Content` do Radix." />
+
+### SheetHeader
+
+<PropsTable of="SheetHeader" />
+
+## Acessibilidade
+
+- Mesmo comportamento do Dialog: foco preso, Esc fecha e o foco volta para o gatilho.

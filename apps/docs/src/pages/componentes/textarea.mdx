@@ -1,0 +1,27 @@
+<Example name="textarea/basico" />
+
+## Importação
+
+```tsx
+import { Textarea } from "rrdl-styles"
+```
+
+## Contador de caracteres
+
+Com `maxLength` e `showCount`, o contador "N/máx." aparece abaixo, à direita.
+
+<Example name="textarea/contador" />
+
+## Cresce com o texto
+
+`autoResize` faz o campo acompanhar o conteúdo até 320px de altura.
+
+<Example name="textarea/auto-resize" />
+
+<Callout variant="info">
+  O crescimento usa o CSS `field-sizing: content`. Navegadores sem suporte (como o Firefox) mantêm a altura mínima com rolagem.
+</Callout>
+
+## API
+
+<PropsTable of="Textarea" inherits="todos os atributos de `<textarea>`." />

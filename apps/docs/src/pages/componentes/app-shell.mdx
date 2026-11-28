@@ -1,0 +1,61 @@
+<Example name="app-shell/basico" align="stretch" minHeight={580} />
+
+## Importação
+
+```tsx
+import { AppShell, type NavModule } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+const modulos: NavModule[] = [
+  { id: "projetos", label: "Projetos", icon: FolderKanban, items: [{ id: "atlas", label: "Atlas", href: "/projetos/atlas" }] },
+]
+
+<AppShell
+  sidebar={{ brandName: "ATLAS", modules: modulos, activeItemId: "atlas", user: { name: "Marina Costa", subtitle: "Admin" } }}
+  topbar={{ breadcrumb: ["Projetos", "Atlas"] }}
+>
+  {children}
+</AppShell>
+```
+
+A estrutura completa de uma aplicação:
+
+- **Sidebar** de 272px, recolhível para 76px (só ícones, com tooltips), e gaveta abaixo de 1024px.
+- **Topbar** com trilha de navegação, busca com atalho, idioma e notificações.
+- **Conteúdo** centralizado com largura máxima de 1240px.
+
+## Navegação
+
+Use `onNavigate` para ligar ao seu roteador:
+
+```tsx
+const navigate = useNavigate()
+
+<AppShell sidebar={{ modules, activeItemId, onNavigate: (item, _mod, e) => { e.preventDefault(); navigate(item.href!) } }} />
+```
+
+## Peças separadas
+
+Para montar uma estrutura própria, use as peças: `SidebarProvider`, `Sidebar`, `SidebarMenu`, `SidebarMenuButton`, `SidebarMenuSub`, `Topbar` e o hook `useSidebar`.
+
+## API
+
+### AppShell
+
+<PropsTable of="AppShell" />
+
+### AppSidebar (prop `sidebar`)
+
+<PropsTable of="AppSidebar" />
+
+### Topbar (prop `topbar`)
+
+<PropsTable of="Topbar" />
+
+## Acessibilidade
+
+- A sub-rota ativa recebe `aria-current="page"`.
+- Recolhida, cada módulo vira um botão de 44px com nome e tooltip.

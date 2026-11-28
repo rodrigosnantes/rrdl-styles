@@ -1,0 +1,55 @@
+<Example name="table/data-table" align="stretch" />
+
+## Importação
+
+```tsx
+import { DataTable, type DataTableColumn } from "rrdl-styles"
+// primitivos para montar a sua própria tabela:
+import { TableCard, Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "rrdl-styles"
+```
+
+## DataTable
+
+Barra com título, contagem, busca e ação; seleção por linha com "selecionar todas"; ações por linha; paginação; e estado vazio. Defina as colunas:
+
+```tsx
+const columns: DataTableColumn<Deploy>[] = [
+  { id: "versao", header: "Versão", primary: true, cell: (d) => d.versao },
+  { id: "status", header: "Status", cell: (d) => <Badge dot>{d.status}</Badge> },
+]
+
+<DataTable data={deploys} columns={columns} getRowId={(d) => d.id} selectable searchPlaceholder="Buscar" />
+```
+
+A tabela rola na horizontal em telas estreitas (largura mínima de 760px).
+
+## Estado vazio
+
+<Example name="table/vazia" align="stretch" />
+
+## Primitivos
+
+Para uma tabela simples, sem busca nem seleção:
+
+<Example name="table/primitivos" align="stretch" />
+
+## API
+
+### DataTable
+
+<PropsTable of="DataTable" />
+
+### DataTableColumn
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `id` | `string` | chave da coluna |
+| `header` | `ReactNode` | título |
+| `cell` | `(row) => ReactNode` | conteúdo da célula |
+| `primary` | `boolean` | destaca a primeira coluna de dado |
+| `align` | `"left" \| "right"` | alinhamento |
+
+## Acessibilidade
+
+- Checkboxes de linha têm nome ("Selecionar v2.4.1"); o de cabeçalho anuncia o estado parcial.
+- A contagem ("3 selecionados") é anunciada quando muda.

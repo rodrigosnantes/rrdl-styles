@@ -1,0 +1,36 @@
+<Example name="toast/basico" minHeight={140} />
+
+## Importação
+
+```tsx
+import { toast, Toaster } from "rrdl-styles"
+```
+
+## Configuração
+
+Coloque o `<Toaster />` uma vez na raiz do app (veja [Configuração](/guia/configuracao)). Depois, chame `toast` de qualquer lugar:
+
+```tsx
+toast.success("Alterações salvas", { description: "O projeto foi atualizado." })
+toast.error("Não foi possível salvar")
+```
+
+Toasts aparecem no canto inferior direito, somem em 4 segundos e mostram no máximo 3 por vez.
+
+## Atualizando um toast
+
+Passe o `id` retornado para trocar o conteúdo — útil para "salvando… → salvo":
+
+<Example name="toast/promessa" minHeight={140} />
+
+## API
+
+| Função | Descrição |
+|---|---|
+| `toast.success(título, opções?)` | confirmação |
+| `toast.info(título, opções?)` | informação neutra |
+| `toast.warning(título, opções?)` | atenção |
+| `toast.error(título, opções?)` | erro (anunciado na hora) |
+| `toast.dismiss(id?)` | fecha um toast ou todos |
+
+Opções: `description`, `duration` (ms) e `id`.

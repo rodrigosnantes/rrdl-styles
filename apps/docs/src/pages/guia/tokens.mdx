@@ -1,0 +1,102 @@
+Tokens são os valores de design — cores, raios, sombras, tipografia — guardados como variáveis CSS. Use sempre a classe ligada ao token: ela muda sozinha entre os temas. As amostras abaixo seguem o tema escolhido no topo da página.
+
+## Superfícies
+
+Camadas do mais fundo ao mais alto: `background` → `card` → `surface-2`. Bordas de 1px separam as superfícies; sombra fica só para o que flutua.
+
+<Swatches
+  tokens={[
+    ["background", "Fundo", "fundo da aplicação · bg-background"],
+    ["card", "Card", "cards, sidebar, dialogs · bg-card"],
+    ["surface-2", "Superfície 2", "campos, tiles, cabeçalhos · bg-surface-2"],
+    ["muted", "Neutro", "hover, chips, trilhos · bg-muted"],
+    ["border", "Borda", "bordas de 1px · border-border"],
+    ["border-strong", "Borda forte", "hover de campo · border-border-strong"],
+  ]}
+/>
+
+## Texto e ícones
+
+<Swatches
+  tokens={[
+    ["foreground", "Texto", "títulos e valores · text-foreground"],
+    ["foreground-2", "Texto 2", "rótulos e corpo · text-foreground-2"],
+    ["muted-foreground", "Texto 3", "descrições · text-muted-foreground"],
+    ["icon", "Ícone", "ícones · text-icon"],
+  ]}
+/>
+
+## Marca
+
+Um único azul de destaque. Para **texto** azul use `text-brand-link` ou `text-brand-text`, que passam no contraste AA em todas as superfícies; `primary` é para fundos de botões e indicadores.
+
+<Swatches
+  tokens={[
+    ["primary", "Primária", "botão primário, seleção · bg-primary"],
+    ["brand-link", "Link", "links e ícones ativos · text-brand-link"],
+    ["brand-text", "Texto da marca", "texto sobre tinta · text-brand-text"],
+    ["brand-tint", "Tinta", "item selecionado · bg-brand-tint"],
+    ["brand-tint-2", "Tinta 2", "destaque suave · bg-brand-tint-2"],
+    ["inverse", "Inverso", "barra de salvar · bg-inverse"],
+  ]}
+/>
+
+## Status
+
+Verde, âmbar e vermelho comunicam estado — nunca decoram.
+
+<Swatches
+  tokens={[
+    ["success", "Sucesso", "text-success"],
+    ["success-bg", "Sucesso · fundo", "bg-success-bg"],
+    ["warning", "Atenção", "text-warning"],
+    ["warning-bg", "Atenção · fundo", "bg-warning-bg"],
+    ["destructive", "Erro", "text-destructive"],
+    ["destructive-bg", "Erro · fundo", "bg-destructive-bg"],
+  ]}
+/>
+
+## Raios
+
+| Classe | Valor | Uso |
+|---|---|---|
+| `rounded-sm` | 8px | botão pequeno, itens de menu |
+| `rounded-md` | 10px | botão padrão, botões-ícone |
+| `rounded-lg` | 12px | campos, botão grande, menus |
+| `rounded-xl` | 14px | alertas, toasts, tiles, popovers |
+| `rounded-2xl` | 16px | tabelas, accordions, calendário |
+| `rounded-3xl` | 18px | cards e dialogs |
+| `rounded-hero` | 20px | cabeçalhos de destaque |
+
+## Sombras
+
+| Classe | Uso |
+|---|---|
+| `shadow-xs` | item ativo de segmentado e de abas |
+| `shadow-lg` | só o que flutua: menus, popovers, dialogs, toasts |
+
+## Tipografia
+
+Geist na interface; Geist Mono para códigos, coordenadas e valores técnicos (`font-mono`).
+
+| Estilo | Tamanho / peso | Classes |
+|---|---|---|
+| Display | 40 / 600 | `text-[40px] font-semibold tracking-[-0.03em]` |
+| H1 | 26 / 600 | `text-[26px] font-semibold tracking-[-0.02em]` |
+| H2 | 22 / 600 | `text-[22px] font-semibold tracking-[-0.02em]` |
+| H3 | 16 / 600 | `text-base font-semibold` |
+| Corpo | 14 / 400 | `text-sm` |
+| Pequeno | 13 / 400 | `text-[13px] text-muted-foreground` |
+| Overline | 11 / 600 | `text-[11px] font-semibold uppercase tracking-[0.08em]` |
+
+O componente [Typography](/componentes/typography) aplica essa escala com uma prop.
+
+## Medidas
+
+- **Alturas de controle:** 32 (sm), 40 (md), 44 (campos e toque no mobile), 48 (lg).
+- **Espaçamento:** múltiplos de 4 — 4, 8, 12, 16, 20, 24, 32, 40.
+- **Breakpoints:** 640px (mobile) e 1024px (a sidebar vira gaveta).
+
+<Callout variant="info" title="Tokens no seu CSS">
+  Os tokens também existem como variáveis: `var(--primary)`, `var(--card)`, `var(--border)`. Úteis em CSS próprio, SVG e bibliotecas de gráfico.
+</Callout>

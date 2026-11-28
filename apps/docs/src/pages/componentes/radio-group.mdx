@@ -1,0 +1,27 @@
+<Example name="radio-group/basico" />
+
+## Importação
+
+```tsx
+import { RadioGroup, RadioGroupItem, OptionRow } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<RadioGroup value={freq} onValueChange={setFreq} aria-label="Frequência">
+  <OptionRow title="Diário" control={<RadioGroupItem value="diario" />} />
+  <OptionRow title="Semanal" control={<RadioGroupItem value="semanal" />} />
+</RadioGroup>
+```
+
+Use para escolha única entre poucas opções (até ~5) que precisam ficar visíveis. Para mais, use Select ou Combobox; para alternar visões, Segmented.
+
+## API
+
+<PropsTable of="RadioGroup" inherits="as props do RadioGroup do Radix: `value`, `defaultValue`, `onValueChange`, `disabled`, `required`, `name`, `orientation`." />
+
+## Acessibilidade
+
+- Tab entra no grupo; as setas trocam a opção.
+- Dê um nome ao grupo com `aria-label` ou `aria-labelledby`.

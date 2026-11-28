@@ -1,0 +1,30 @@
+<Example name="accordion/basico" align="stretch" />
+
+## Importação
+
+```tsx
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Accordion defaultValue={["cobranca"]}>
+  <AccordionItem value="cobranca">
+    <AccordionTrigger subtitle="Quando e como você paga">Cobrança</AccordionTrigger>
+    <AccordionContent>…</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+Vários itens podem ficar abertos ao mesmo tempo. `value` e `defaultValue` são listas.
+
+## API
+
+### AccordionTrigger
+
+<PropsTable of="AccordionTrigger" />
+
+## Acessibilidade
+
+- Cada gatilho é um botão com `aria-expanded`; Enter ou Espaço abrem e fecham.

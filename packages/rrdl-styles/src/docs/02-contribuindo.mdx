@@ -1,0 +1,105 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+import { Callout, Hero, Step, Steps } from "./blocks"
+
+<Meta title="Desenvolvimento/Contribuindo" />
+
+<Hero
+  eyebrow="Time"
+  title="Contribuindo"
+  description="Como rodar o Storybook e o site de documentação, criar um componente e documentá-lo para quem vai usar."
+/>
+
+## Os dois ambientes
+
+| | Storybook (este) | Site de documentação |
+|---|---|---|
+| **Para quem** | quem desenvolve a biblioteca | quem usa os componentes |
+| **Onde** | `packages/rrdl-styles` | `apps/docs` |
+| **Rodar** | `npm run storybook` → :6006 | `npm run docs` → :5180 |
+| **Build** | `npm run storybook:build` | `npm run docs:build` |
+
+## Rodando o Storybook
+
+Pré-requisito: **Node.js 22.12 ou mais recente** (a versão está no `.nvmrc`). Na raiz do repositório:
+
+```bash
+nvm use          # opcional, se você usa nvm
+npm install
+npm run storybook   # http://localhost:6006
+```
+
+As páginas atualizam sozinhas ao salvar um componente, uma story ou um arquivo `.mdx`.
+
+<Callout variant="info" title="Porta ocupada?">
+  Rode em outra porta: `npm exec -w rrdl-styles -- storybook dev -p 6106`.
+</Callout>
+
+Para gerar o Storybook estático: `npm run storybook:build` (em `packages/rrdl-styles/storybook-static`) e `npm run storybook:preview` para conferir em http://localhost:6007.
+
+## Verificações
+
+| Comando | O que faz |
+|---|---|
+| `npm run typecheck` | checagem de tipos |
+| `npm run lint` | ESLint, incluindo a regra que proíbe hexadecimal em componentes |
+| `npm test` | Vitest + Testing Library + axe-core |
+| `npm run build` | gera o pacote em `dist/` |
+
+Antes de abrir um pull request: `npm run typecheck && npm run lint && npm test`.
+
+## Criando um componente
+
+<Steps>
+  <Step title="Escreva o componente">
+
+Em `src/components/ui/<nome>.tsx`. Se existir no shadcn, gere com `npx shadcn@latest add <nome>` e **reescreva as classes** para os tokens. Variantes com `cva`, classes com `cn()`, e reaproveite `inputBaseClasses` e `menu-styles.ts` quando couber.
+
+  </Step>
+  <Step title="Exporte">
+
+Adicione `export * from "./components/ui/<nome>"` em `src/index.ts`.
+
+  </Step>
+  <Step title="Documente com uma story">
+
+Em `src/stories/<grupo>/<nome>.stories.tsx`, com `component` no `meta` (gera a tabela de props) e um comentário JSDoc no componente (vira a descrição da página). Mostre variantes, tamanhos e estados: padrão, hover, foco, desabilitado, erro e carregando.
+
+  </Step>
+  <Step title="Teste">
+
+Em `src/test/`: renderização das variantes, interação por teclado e a ligação com o `Field` (`aria-describedby`, `aria-invalid`).
+
+  </Step>
+</Steps>
+
+## Documentando para quem usa
+
+Todo componente público ganha uma página no site de documentação (`apps/docs`):
+
+<Steps>
+  <Step title="Escreva os exemplos">
+
+Em `apps/docs/src/examples/<componente>/<nome>.tsx`, cada arquivo exporta um componente que importa de `"rrdl-styles"` — exatamente como um app faria. O mesmo arquivo é o exemplo ao vivo e o código exibido.
+
+  </Step>
+  <Step title="Crie a página">
+
+Em `apps/docs/src/pages/componentes/<componente>.mdx`, use `<Example name="componente/nome" />` e `<PropsTable of="Componente" />` (gerada dos tipos TypeScript).
+
+  </Step>
+  <Step title="Inclua no menu">
+
+Adicione a página em `apps/docs/src/lib/nav.ts`, com título, descrição e palavras-chave para a busca.
+
+  </Step>
+</Steps>
+
+O site importa o pacote compilado, então rode `npm run docs` (ele compila a biblioteca antes) depois de mudar um componente.
+
+## Commits e versões
+
+- Commits no formato **Conventional Commits**, em português: `feat(combobox): …`, `fix(select): …`, `docs: …`.
+- Versões em **SemVer**: `patch` para correções, `minor` para componentes ou props novos, `major` para mudanças que quebram a API.
+
+O guia completo está no `CONTRIBUTING.md` do repositório.

@@ -1,0 +1,24 @@
+<Example name="switch/basico" />
+
+## Importação
+
+```tsx
+import { Switch, OptionRow } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<OptionRow controlPosition="end" title="Modo foco" control={<Switch checked={foco} onCheckedChange={setFoco} />} />
+```
+
+O Switch **aplica na hora**. Se a mudança só vale depois de salvar, use Checkbox.
+
+## API
+
+<PropsTable of="Switch" inherits="as props do Switch do Radix: `checked`, `defaultChecked`, `onCheckedChange`, `disabled`, `required`, `name`." />
+
+## Acessibilidade
+
+- Tem `role="switch"`; Espaço alterna.
+- O rótulo do `OptionRow` é clicável e dá nome ao controle.

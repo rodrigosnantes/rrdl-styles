@@ -1,0 +1,26 @@
+<Example name="command/inline" minHeight={300} />
+
+## Importação
+
+```tsx
+import {
+  Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem,
+  CommandShortcut, CommandDialog, useCommandShortcut,
+} from "rrdl-styles"
+```
+
+## Paleta de comandos
+
+`CommandDialog` abre a lista num dialog; `useCommandShortcut` liga o atalho (Ctrl/⌘ + tecla):
+
+<Example name="command/paleta" minHeight={160} />
+
+A busca procura por trechos do texto e das `keywords`, ignorando acentos. Coloque o `CommandEmpty` **fora** do `CommandList`.
+
+## API
+
+### CommandDialog
+
+<PropsTable of="CommandDialog" />
+
+`CommandItem` aceita `onSelect`, `value`, `keywords` e `disabled` (do [cmdk](https://cmdk.paco.me)).

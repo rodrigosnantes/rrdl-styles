@@ -1,0 +1,19 @@
+<Example name="save-bar/basico" minHeight={280} />
+
+## Importação
+
+```tsx
+import { SaveBar } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<SaveBar count={alteracoes} onSave={salvar} onDiscard={descartar} saving={salvando} />
+```
+
+A barra só aparece com `count` maior que zero e diz "1 alteração não salva" ou "N alterações não salvas". Por padrão fica fixa na base da tela; no exemplo acima usamos `position="static"`.
+
+## API
+
+<PropsTable of="SaveBar" />

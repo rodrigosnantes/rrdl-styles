@@ -1,0 +1,22 @@
+<Example name="segmented/basico" minHeight={140} />
+
+## Importação
+
+```tsx
+import { Segmented, SegmentedItem } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Segmented aria-label="Período" value={periodo} onValueChange={setPeriodo}>
+  <SegmentedItem value="dia">Dia</SegmentedItem>
+  <SegmentedItem value="semana">Semana</SegmentedItem>
+</Segmented>
+```
+
+Escolha única entre 2 a 5 opções curtas, sempre com uma selecionada (não dá para desmarcar). No celular, ocupa a largura toda com colunas iguais.
+
+## API
+
+<PropsTable of="Segmented" inherits="as demais props do ToggleGroup do Radix, como `disabled`." />

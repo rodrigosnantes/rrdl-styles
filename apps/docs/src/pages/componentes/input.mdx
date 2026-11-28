@@ -1,0 +1,34 @@
+<Example name="input/basico" />
+
+## Importação
+
+```tsx
+import { Input } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<Field label="Nome completo">
+  <Input value={nome} onChange={(e) => setNome(e.target.value)} />
+</Field>
+```
+
+## Ícone e sufixo
+
+`leading` coloca um ícone de 16px à esquerda; `trailing`, um sufixo ou atalho à direita. `mono` usa Geist Mono para números, códigos e coordenadas.
+
+<Example name="input/icone-sufixo" />
+
+## Estados
+
+<Example name="input/estados" align="stretch" />
+
+## API
+
+<PropsTable of="Input" inherits="todos os atributos de `<input>` e `ref`." />
+
+## Acessibilidade
+
+- Sempre use um rótulo visível (com `Field` ou `Label`). Placeholder não substitui rótulo.
+- `leading` e `trailing` são decorativos; informações importantes vão no rótulo ou na ajuda.

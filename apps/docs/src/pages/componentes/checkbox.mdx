@@ -1,0 +1,36 @@
+<Example name="checkbox/basico" />
+
+## Importação
+
+```tsx
+import { Checkbox, OptionRow } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<OptionRow title="Aceito os termos" control={<Checkbox checked={aceito} onCheckedChange={setAceito} />} />
+```
+
+`OptionRow` dá um rótulo clicável (título e descrição) a Checkbox, Radio e Switch.
+
+## Seleção parcial
+
+`checked="indeterminate"` representa um grupo em que só parte das opções está marcada.
+
+<Example name="checkbox/parcial" />
+
+## API
+
+### Checkbox
+
+<PropsTable of="Checkbox" inherits={"as props do Checkbox do Radix: `checked` (`boolean | \"indeterminate\"`), `onCheckedChange`, `disabled`, `required`, `name`."} />
+
+### OptionRow
+
+<PropsTable of="OptionRow" />
+
+## Acessibilidade
+
+- Espaço marca e desmarca; o estado parcial é anunciado como "misto".
+- Para erro, passe `aria-invalid` no Checkbox e `error` no OptionRow.

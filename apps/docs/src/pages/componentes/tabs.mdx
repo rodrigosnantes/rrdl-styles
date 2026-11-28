@@ -1,0 +1,30 @@
+<Example name="tabs/underline" align="stretch" />
+
+## Importação
+
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "rrdl-styles"
+```
+
+## Variantes
+
+### Pílulas
+
+Para alternar visões de um mesmo conteúdo (período de um gráfico):
+
+<Example name="tabs/pills" />
+
+### Vertical
+
+Para configurações com muitas seções. Abaixo de 1024px vira uma faixa horizontal rolável.
+
+<Example name="tabs/vertical" align="stretch" />
+
+## API
+
+<PropsTable of="Tabs" inherits="as props do Tabs do Radix: `value`, `defaultValue`, `onValueChange`." />
+
+## Acessibilidade
+
+- Tab entra na lista; as setas trocam de aba; Tab de novo vai para o conteúdo.
+- Dê nome à lista com `aria-label`.

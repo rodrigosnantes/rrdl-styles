@@ -1,0 +1,29 @@
+<Example name="alert-dialog/basico" minHeight={160} />
+
+## Importação
+
+```tsx
+import {
+  AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogIcon,
+  AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction,
+} from "rrdl-styles"
+```
+
+## Quando usar
+
+Para confirmar ações **irreversíveis** — excluir, revogar, publicar. Diferente do Dialog, ele não fecha clicando fora: a pessoa precisa escolher.
+
+Escreva o título como pergunta ("Excluir o projeto Atlas?") e a descrição com a consequência. O botão de ação repete o verbo ("Excluir"), nunca "OK".
+
+## API
+
+### AlertDialogAction
+
+<PropsTable of="AlertDialogAction" inherits="as props do `AlertDialog.Action` do Radix, como `onClick`." />
+
+`AlertDialogCancel` já vem com o texto "Cancelar" e variante `secondary`.
+
+## Acessibilidade
+
+- O foco começa no botão Cancelar — a opção segura.
+- É anunciado como `alertdialog`, com título e descrição.

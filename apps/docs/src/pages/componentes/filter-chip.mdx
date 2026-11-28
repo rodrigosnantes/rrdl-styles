@@ -1,0 +1,27 @@
+<Example name="filter-chip/basico" minHeight={140} />
+
+## Importação
+
+```tsx
+import { FilterChip } from "rrdl-styles"
+```
+
+## Uso
+
+```tsx
+<FilterChip pressed={ativo === "abertos"} onPressedChange={() => setAtivo("abertos")}>
+  Abertos
+</FilterChip>
+```
+
+## Vários ativos
+
+<Example name="filter-chip/multiplo" minHeight={140} />
+
+## API
+
+<PropsTable of="FilterChip" inherits="todos os atributos de `<button>`." />
+
+## Acessibilidade
+
+- Cada chip expõe `aria-pressed`. Agrupe com `role="group"` e um `aria-label`.

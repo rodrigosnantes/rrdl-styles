@@ -1,0 +1,29 @@
+<Example name="dropdown-menu/basico" minHeight={260} />
+
+## Importação
+
+```tsx
+import {
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem,
+  DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem,
+  DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent,
+  DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut,
+} from "rrdl-styles"
+```
+
+## Seleção
+
+Itens de checkbox e radio para opções de exibição:
+
+<Example name="dropdown-menu/selecao" minHeight={260} />
+
+## API
+
+### DropdownMenuItem
+
+<PropsTable of="DropdownMenuItem" inherits="as props do `DropdownMenu.Item` do Radix, como `onSelect` e `disabled`." />
+
+## Acessibilidade
+
+- Setas navegam, Enter escolhe, Esc fecha; letras pulam para o item.
+- Itens destrutivos ficam por último, depois de um separador.

@@ -1,0 +1,56 @@
+Acessibilidade é critério de aceite em cada componente do rrdl-styles. Esta página resume o que a biblioteca garante e o que fica a cargo do seu app.
+
+## O que a biblioteca garante
+
+<Checklist
+  items={[
+    ["Contraste WCAG AA nos dois temas", "4,5:1 para texto e 3:1 para ícones. Texto azul usa brand-link e brand-text, calibrados para todas as superfícies."],
+    ["Teclado em todos os componentes", "Tab para navegar, setas em menus, listas e abas, Enter e Espaço para ativar, Esc para fechar."],
+    ["Foco visível", "Anel de 3px em botões, campos e itens. Dialogs e Sheets prendem o foco e o devolvem ao fechar."],
+    ["Semântica e ARIA", "Papéis corretos (dialog, menu, listbox, tablist…), estados como aria-expanded, aria-checked e aria-current."],
+    ["Alvos de toque de 44px", "Abaixo de 640px, campos e botões-ícone crescem para 44px."],
+    ["Movimento reduzido", "Com prefers-reduced-motion, animações e transições são desligadas."],
+  ]}
+/>
+
+## O que é com você
+
+### Dê nome a botões só com ícone
+
+Use `IconButton`: a prop `label` é obrigatória e vira o nome acessível e o tooltip.
+
+```tsx
+import { IconButton } from "rrdl-styles"
+import { Download } from "lucide-react"
+
+<IconButton label="Baixar relatório">
+  <Download size={18} aria-hidden="true" />
+</IconButton>
+```
+
+### Use o Field nos formulários
+
+O [Field](/componentes/field) liga o rótulo, a ajuda e a mensagem de erro ao campo. Sem ele, lembre-se de fazer isso à mão com `id`, `htmlFor` e `aria-describedby`. Veja o guia de [Formulários](/guia/formularios).
+
+### Escolha o overlay certo
+
+- **AlertDialog** para confirmar algo irreversível (não fecha clicando fora).
+- **Dialog** para formulários curtos.
+- **Popover** para conteúdo interativo preso a um botão.
+- **Tooltip** só para rótulos curtos — nunca para conteúdo essencial.
+- **HoverCard** só para prévias opcionais: em telas de toque não há hover.
+
+### Não dependa só da cor
+
+Status em verde, âmbar e vermelho sempre vem com texto ("Ativo", "Pendente", "Erro"). O `Badge` com `dot` já faz isso.
+
+### Imagens e ícones
+
+Ícones decorativos levam `aria-hidden="true"`. Imagens com significado precisam de `alt`.
+
+## Como testar
+
+- Navegue a tela **só com o teclado** e confira se dá para fazer tudo, vendo onde está o foco.
+- Teste com um leitor de tela: NVDA (Windows), VoiceOver (macOS/iOS) ou TalkBack (Android).
+- Rode o [axe DevTools](https://www.deque.com/axe/devtools/) ou o Lighthouse nos **dois temas**.
+- Aumente o zoom para 200% e confira se nada some ou se sobrepõe.
