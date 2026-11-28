@@ -1,0 +1,17 @@
+{
+  "name": "fractal-ds-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run storybook -w fractal-ds",
+    "build": "npm run build -w fractal-ds",
+    "test": "npm run test -w fractal-ds",
+    "typecheck": "npm run typecheck -w fractal-ds",
+    "lint": "npm run lint -w fractal-ds"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

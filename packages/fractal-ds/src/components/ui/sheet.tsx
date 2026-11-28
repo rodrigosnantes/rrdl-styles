@@ -1,0 +1,136 @@
+import * as React from "react"
+import { Dialog as SheetPrimitive } from "radix-ui"
+import { X } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { IconButton } from "@/components/ui/tooltip"
+import {
+  dialogDescriptionClasses,
+  dialogTitleClasses,
+  focusFirstField,
+  overlayClasses,
+} from "@/components/ui/dialog"
+
+function Sheet(props: React.ComponentProps<typeof SheetPrimitive.Root>) {
+  return <SheetPrimitive.Root data-slot="sheet" {...props} />
+}
+
+function SheetTrigger(props: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
+  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+}
+
+function SheetClose(props: React.ComponentProps<typeof SheetPrimitive.Close>) {
+  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
+}
+
+type SheetSide = "left" | "right" | "top" | "bottom"
+
+const sideClasses: Record<SheetSide, string> = {
+  left: cn(
+    "inset-y-0 left-0 h-full w-[420px] max-w-[calc(100vw-40px)] border-r",
+    "data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left"
+  ),
+  right: cn(
+    "inset-y-0 right-0 h-full w-[420px] max-w-[calc(100vw-40px)] border-l",
+    "data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
+  ),
+  top: cn(
+    "inset-x-0 top-0 max-h-[85dvh] rounded-b-3xl border-b",
+    "data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top"
+  ),
+  bottom: cn(
+    "inset-x-0 bottom-0 max-h-[85dvh] rounded-t-3xl border-t",
+    "data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
+  ),
+}
+
+interface SheetContentProps extends React.ComponentProps<typeof SheetPrimitive.Content> {
+  /** Lado de onde a gaveta entra. Laterais: 420px; topo/base: altura do conteúdo (máx. 85%). */
+  side?: SheetSide
+}
+
+/**
+ * Painel que entra pela borda da tela, com overlay `bg-backdrop`. Use para
+ * formulários e detalhes longos que não cabem num Dialog de 460px. Monte com
+ * `SheetHeader`, `SheetBody` e `SheetFooter`.
+ */
+function SheetContent({ className, children, side = "right", onOpenAutoFocus, ...props }: SheetContentProps) {
+  return (
+    <SheetPrimitive.Portal>
+      <SheetPrimitive.Overlay data-slot="sheet-overlay" className={overlayClasses} />
+      <SheetPrimitive.Content
+        data-slot="sheet-content"
+        data-side={side}
+        onOpenAutoFocus={onOpenAutoFocus ?? focusFirstField}
+        className={cn(
+          "fixed z-50 flex flex-col border-border bg-card text-foreground shadow-lg outline-none",
+          "data-[state=open]:animate-in data-[state=open]:duration-200 data-[state=closed]:animate-out data-[state=closed]:duration-150",
+          sideClasses[side],
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </SheetPrimitive.Content>
+    </SheetPrimitive.Portal>
+  )
+}
+
+interface SheetHeaderProps extends React.ComponentProps<"div"> {
+  /** Mostra o botão fechar (ghost icon-sm) no topo à direita. Padrão: true. */
+  closeButton?: boolean
+}
+
+function SheetHeader({ className, closeButton = true, children, ...props }: SheetHeaderProps) {
+  return (
+    <div data-slot="sheet-header" className={cn("flex shrink-0 items-start gap-3 px-6 pt-6 pb-4 max-sm:px-5", className)} {...props}>
+      <div className="min-w-0 flex-1">{children}</div>
+      {closeButton ? (
+        <SheetPrimitive.Close asChild>
+          <IconButton label="Fechar" size="icon-sm" tooltipSide="left">
+            <X size={16} strokeWidth={2} aria-hidden="true" />
+          </IconButton>
+        </SheetPrimitive.Close>
+      ) : null}
+    </div>
+  )
+}
+
+/** Área rolável entre cabeçalho e rodapé. */
+function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sheet-body"
+      className={cn("flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6 pb-6 max-sm:px-5", className)}
+      {...props}
+    />
+  )
+}
+
+/** Rodapé fixo, ações à direita (mesma regra do Dialog: `secondary` + ação). */
+function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="sheet-footer"
+      className={cn("flex shrink-0 flex-wrap justify-end gap-2.5 border-t border-border px-6 py-4 max-sm:px-5", className)}
+      {...props}
+    />
+  )
+}
+
+function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
+  return <SheetPrimitive.Title data-slot="sheet-title" className={cn(dialogTitleClasses, className)} {...props} />
+}
+
+function SheetDescription({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Description>) {
+  return (
+    <SheetPrimitive.Description
+      data-slot="sheet-description"
+      className={cn(dialogDescriptionClasses, className)}
+      {...props}
+    />
+  )
+}
+
+export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetBody, SheetFooter, SheetTitle, SheetDescription }
+export type { SheetContentProps, SheetHeaderProps, SheetSide }

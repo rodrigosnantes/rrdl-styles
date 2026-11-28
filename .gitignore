@@ -1,0 +1,12 @@
+node_modules
+dist
+storybook-static
+*.log
+.DS_Store
+coverage
+
+# Claude Code (configuração local do preview)
+.claude/
+
+# pacotes gerados por npm pack
+*.tgz

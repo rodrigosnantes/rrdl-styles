@@ -1,0 +1,65 @@
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+
+interface SaveBarProps extends Omit<React.ComponentProps<"div">, "children"> {
+  /** Número de alterações não salvas. A barra só aparece quando > 0. */
+  count: number
+  onSave: () => void
+  onDiscard: () => void
+  saving?: boolean
+  saveLabel?: string
+  discardLabel?: string
+  /** `fixed` (padrão) prende ao rodapé da tela; `static` para documentação. */
+  position?: "fixed" | "static"
+}
+
+function pluralize(count: number) {
+  return count === 1 ? "1 alteração não salva" : `${count} alterações não salvas`
+}
+
+/** Barra de "N alterações não salvas". Referência: `.savebar`. */
+function SaveBar({
+  count,
+  onSave,
+  onDiscard,
+  saving,
+  saveLabel = "Salvar",
+  discardLabel = "Descartar",
+  position = "fixed",
+  className,
+  ...props
+}: SaveBarProps) {
+  if (count <= 0) return null
+  return (
+    <div
+      data-slot="save-bar"
+      role="status"
+      className={cn(
+        "z-40 inline-flex max-w-full items-center gap-2 rounded-2xl bg-inverse py-2 pr-2 pl-[18px] text-inverse-foreground shadow-lg",
+        position === "fixed" &&
+          "fixed bottom-6 left-1/2 -translate-x-1/2 max-sm:right-3 max-sm:left-3 max-sm:translate-x-0",
+        className
+      )}
+      {...props}
+    >
+      <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-savebar-dot" />
+      <span className="mr-2 min-w-0 flex-1 text-sm leading-snug font-medium">{pluralize(count)}</span>
+      <button
+        type="button"
+        onClick={onDiscard}
+        disabled={saving}
+        className="h-10 shrink-0 cursor-pointer rounded-md border-0 bg-transparent px-3.5 text-sm font-medium text-inverse-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-45"
+      >
+        {discardLabel}
+      </button>
+      <Button onClick={onSave} loading={saving} className="max-sm:h-10">
+        {saveLabel}
+      </Button>
+    </div>
+  )
+}
+
+export { SaveBar }
+export type { SaveBarProps }
