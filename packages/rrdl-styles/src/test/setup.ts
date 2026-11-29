@@ -1,4 +1,8 @@
 import "@testing-library/jest-dom/vitest"
+import { MotionGlobalConfig } from "motion/react"
+
+// Testes não esperam animações: entradas e saídas do motion terminam na hora.
+MotionGlobalConfig.skipAnimations = true
 
 // jsdom não implementa algumas APIs usadas pelos primitivos Radix.
 class ResizeObserverMock {

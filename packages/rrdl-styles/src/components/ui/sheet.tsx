@@ -8,12 +8,20 @@ import {
   dialogDescriptionClasses,
   dialogTitleClasses,
   focusFirstField,
-  overlayClasses,
 } from "@/components/ui/dialog"
 import { withRef } from "@/lib/with-ref"
+import { createOpenContext, fades, springs, useControllableOpen } from "@/lib/motion"
+import { AnimatedModal } from "@/lib/animated-modal"
 
-function SheetImpl(props: React.ComponentProps<typeof SheetPrimitive.Root>) {
-  return <SheetPrimitive.Root data-slot="sheet" {...props} />
+const SheetOpen = createOpenContext("SheetOpen")
+
+function SheetImpl({ open, defaultOpen, onOpenChange, ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
+  const [current, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
+  return (
+    <SheetOpen.Provider value={current}>
+      <SheetPrimitive.Root data-slot="sheet" open={current} onOpenChange={setOpen} {...props} />
+    </SheetOpen.Provider>
+  )
 }
 
 function SheetTriggerImpl(props: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
@@ -27,22 +35,27 @@ function SheetCloseImpl(props: React.ComponentProps<typeof SheetPrimitive.Close>
 type SheetSide = "left" | "right" | "top" | "bottom"
 
 const sideClasses: Record<SheetSide, string> = {
-  left: cn(
-    "inset-y-0 left-0 h-full w-[420px] max-w-[calc(100vw-40px)] border-r",
-    "data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left"
-  ),
-  right: cn(
-    "inset-y-0 right-0 h-full w-[420px] max-w-[calc(100vw-40px)] border-l",
-    "data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
-  ),
-  top: cn(
-    "inset-x-0 top-0 max-h-[85dvh] rounded-b-3xl border-b",
-    "data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top"
-  ),
-  bottom: cn(
-    "inset-x-0 bottom-0 max-h-[85dvh] rounded-t-3xl border-t",
-    "data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom"
-  ),
+  left: "inset-y-0 left-0 h-full w-[420px] max-w-[calc(100vw-40px)] border-r",
+  right: "inset-y-0 right-0 h-full w-[420px] max-w-[calc(100vw-40px)] border-l",
+  top: "inset-x-0 top-0 max-h-[85dvh] rounded-b-3xl border-b",
+  bottom: "inset-x-0 bottom-0 max-h-[85dvh] rounded-t-3xl border-t",
+}
+
+/** Entra deslizando pela borda escolhida (mola sem rebote) e sai rápido. */
+const hiddenBySide: Record<SheetSide, { x?: string; y?: string }> = {
+  left: { x: "-100%" },
+  right: { x: "100%" },
+  top: { y: "-100%" },
+  bottom: { y: "100%" },
+}
+
+function sheetMotion(side: SheetSide) {
+  const hidden = hiddenBySide[side]
+  return {
+    initial: hidden,
+    animate: { x: 0, y: 0, transition: { ...springs.smooth, damping: 40 } },
+    exit: { ...hidden, transition: { ...fades.out, duration: 0.18 } },
+  }
 }
 
 interface SheetContentProps extends React.ComponentProps<typeof SheetPrimitive.Content> {
@@ -57,23 +70,23 @@ interface SheetContentProps extends React.ComponentProps<typeof SheetPrimitive.C
  */
 function SheetContentImpl({ className, children, side = "right", onOpenAutoFocus, ...props }: SheetContentProps) {
   return (
-    <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay data-slot="sheet-overlay" className={overlayClasses} />
-      <SheetPrimitive.Content
-        data-slot="sheet-content"
-        data-side={side}
-        onOpenAutoFocus={onOpenAutoFocus ?? focusFirstField}
-        className={cn(
-          "fixed z-50 flex flex-col border-border bg-card text-foreground shadow-lg outline-none",
-          "data-[state=open]:animate-in data-[state=open]:duration-200 data-[state=closed]:animate-out data-[state=closed]:duration-150",
-          sideClasses[side],
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </SheetPrimitive.Content>
-    </SheetPrimitive.Portal>
+    <AnimatedModal
+      open={SheetOpen.useOpen()}
+      primitives={SheetPrimitive}
+      overlaySlot="sheet-overlay"
+      contentClassName={cn(
+        "fixed z-50 flex flex-col border-border bg-card text-foreground shadow-lg outline-none",
+        sideClasses[side],
+        className
+      )}
+      contentMotion={sheetMotion(side)}
+      data-slot="sheet-content"
+      data-side={side}
+      onOpenAutoFocus={onOpenAutoFocus ?? focusFirstField}
+      {...props}
+    >
+      {children}
+    </AnimatedModal>
   )
 }
 

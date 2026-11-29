@@ -6,16 +6,31 @@ import { Button, type ButtonVariant } from "@/components/ui/button"
 import {
   DialogFooter,
   DialogIcon,
+  dialogCenterClasses,
   dialogContentClasses,
   dialogDescriptionClasses,
+  dialogMotion,
   dialogTitleClasses,
-  overlayClasses,
 } from "@/components/ui/dialog"
 import { withRef } from "@/lib/with-ref"
+import { createOpenContext, useControllableOpen } from "@/lib/motion"
+import { AnimatedModal } from "@/lib/animated-modal"
+
+const AlertDialogOpen = createOpenContext("AlertDialogOpen")
 
 /** Para confirmações irreversíveis (ex.: "Excluir CAV anterior?"). */
-function AlertDialogImpl(props: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
-  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
+function AlertDialogImpl({
+  open,
+  defaultOpen,
+  onOpenChange,
+  ...props
+}: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
+  const [current, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
+  return (
+    <AlertDialogOpen.Provider value={current}>
+      <AlertDialogPrimitive.Root data-slot="alert-dialog" open={current} onOpenChange={setOpen} {...props} />
+    </AlertDialogOpen.Provider>
+  )
 }
 
 function AlertDialogTriggerImpl(props: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
@@ -24,14 +39,16 @@ function AlertDialogTriggerImpl(props: React.ComponentProps<typeof AlertDialogPr
 
 function AlertDialogContentImpl({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
   return (
-    <AlertDialogPrimitive.Portal>
-      <AlertDialogPrimitive.Overlay data-slot="alert-dialog-overlay" className={overlayClasses} />
-      <AlertDialogPrimitive.Content
-        data-slot="alert-dialog-content"
-        className={cn(dialogContentClasses, className)}
-        {...props}
-      />
-    </AlertDialogPrimitive.Portal>
+    <AnimatedModal
+      open={AlertDialogOpen.useOpen()}
+      primitives={AlertDialogPrimitive}
+      overlaySlot="alert-dialog-overlay"
+      contentClassName={cn(dialogContentClasses, className)}
+      fallbackClassName={dialogCenterClasses}
+      contentMotion={dialogMotion}
+      data-slot="alert-dialog-content"
+      {...props}
+    />
   )
 }
 

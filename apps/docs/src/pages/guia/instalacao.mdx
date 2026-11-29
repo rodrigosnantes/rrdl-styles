@@ -1,10 +1,12 @@
 ## Instale o pacote
 
 ```bash
-npm install rrdl-styles
+npm install rrdl-styles motion
 ```
 
-Também funciona com `pnpm add rrdl-styles` ou `yarn add rrdl-styles`. As dependências internas (Radix, ícones, datas) vêm junto; você só precisa de `react` e `react-dom` 19 no projeto.
+Também funciona com `pnpm add rrdl-styles motion` ou `yarn add rrdl-styles motion`. As dependências internas (Radix, ícones, datas) vêm junto; no projeto você precisa de `react` e `react-dom` (18.2 ou 19) e do [`motion`](https://motion.dev) 14, que anima os componentes.
+
+O `motion` é **peerDependency** para que vários microfrontends usem a mesma cópia (no single-spa, dá para servi-lo pelo import map, como o React). Com `prefers-reduced-motion` ligado no sistema, só a opacidade anima.
 
 ## Importe o CSS
 

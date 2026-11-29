@@ -23,14 +23,24 @@ Todo valor visual vem de variáveis CSS: cada componente funciona no tema claro 
 
 ## Requisitos
 
-- `react` e `react-dom` **19**
+- `react` e `react-dom` **18.2** ou **19**
+- [`motion`](https://motion.dev) **14** (peerDependency — as animações dos componentes)
 - Um bundler que entenda ESM e `import` de CSS (Vite, Next.js, webpack, Rsbuild…)
 
 ## Instalação
 
 ```bash
-npm install rrdl-styles
+npm install rrdl-styles motion
 ```
+
+### Animações
+
+Os componentes animam com o [motion](https://motion.dev): Dialog, AlertDialog e Sheet
+(entrada e saída), Popover, DropdownMenu, ContextMenu, Tooltip e HoverCard (saem do
+gatilho), o indicador das Tabs e do Segmented (desliza entre as opções), o Switch
+(mola) e a SaveBar (sobe e desce). O `motion` é **peerDependency**: o app instala uma
+vez e todos os microfrontends usam a mesma cópia. A preferência do sistema por menos
+movimento (`prefers-reduced-motion`) é respeitada: só a opacidade anima.
 
 ## Configuração
 

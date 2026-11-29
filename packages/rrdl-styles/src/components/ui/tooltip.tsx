@@ -4,16 +4,30 @@ import { Tooltip as TooltipPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { Button, type ButtonProps } from "@/components/ui/button"
 import { withRef } from "@/lib/with-ref"
+import { createOpenContext, fades, springs, useControllableOpen } from "@/lib/motion"
+import { AnimatedFloating } from "@/lib/animated-floating"
+
+const TooltipOpen = createOpenContext("TooltipOpen")
+
+/** Tooltip: aparece rápido e quase sem escala, para não distrair. */
+const tooltipMotion = {
+  initial: { opacity: 0, scale: 0.97 },
+  animate: { opacity: 1, scale: 1, transition: { ...springs.snappy, stiffness: 700 } },
+  exit: { opacity: 0, transition: { ...fades.out, duration: 0.08 } },
+}
 
 function TooltipProviderImpl({ delayDuration = 300, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delayDuration={delayDuration} {...props} />
 }
 
 /** Funciona sozinho: inclui o próprio Provider (delay 300ms). */
-function TooltipImpl(props: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+function TooltipImpl({ open, defaultOpen, onOpenChange, ...props }: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+  const [current, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
   return (
     <TooltipProvider>
-      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+      <TooltipOpen.Provider value={current}>
+        <TooltipPrimitive.Root data-slot="tooltip" open={current} onOpenChange={setOpen} {...props} />
+      </TooltipOpen.Provider>
     </TooltipProvider>
   )
 }
@@ -30,22 +44,24 @@ interface TooltipContentProps extends React.ComponentProps<typeof TooltipPrimiti
 /** Referência: `.tt`, `.tt.b`, `.tt.r`, `.tt.wide` */
 function TooltipContentImpl({ className, sideOffset = 8, wide, children, ...props }: TooltipContentProps) {
   return (
-    <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content
-        data-slot="tooltip-content"
-        sideOffset={sideOffset}
-        className={cn(
-          "z-50 rounded-sm bg-tooltip px-2.5 py-1.5 text-xs leading-[1.4] font-medium text-tooltip-foreground shadow-lg",
-          wide ? "w-max max-w-[240px] whitespace-normal" : "whitespace-nowrap",
-          "animate-in fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
-          className
-        )}
-        {...props}
-      >
-        {children}
-        <TooltipPrimitive.Arrow width={10} height={5} className="fill-tooltip" />
-      </TooltipPrimitive.Content>
-    </TooltipPrimitive.Portal>
+    <AnimatedFloating
+      open={TooltipOpen.useOpen()}
+      Portal={TooltipPrimitive.Portal}
+      Content={TooltipPrimitive.Content}
+      originVar="--radix-tooltip-content-transform-origin"
+      motionProps={tooltipMotion}
+      data-slot="tooltip-content"
+      sideOffset={sideOffset}
+      className={cn(
+        "z-50 rounded-sm bg-tooltip px-2.5 py-1.5 text-xs leading-[1.4] font-medium text-tooltip-foreground shadow-lg",
+        wide ? "w-max max-w-[240px] whitespace-normal" : "whitespace-nowrap",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <TooltipPrimitive.Arrow width={10} height={5} className="fill-tooltip" />
+    </AnimatedFloating>
   )
 }
 

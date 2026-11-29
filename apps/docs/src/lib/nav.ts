@@ -47,6 +47,7 @@ export const navigation: NavSection[] = [
     pages: [
       guide("tema", "Tema claro e escuro", "Como o tema funciona, useTheme e preferência do sistema.", ["dark", "dark mode", "useTheme"]),
       guide("tokens", "Tokens", "Cores, raios, sombras, tipografia e espaçamento — com as classes do Tailwind.", ["cores", "design tokens", "variáveis"]),
+      guide("animacoes", "Animações", "O que anima, movimento reduzido e testes com o motion.", ["motion", "animação", "reduced motion", "transição"]),
       guide("acessibilidade", "Acessibilidade", "O que a biblioteca garante e como manter o seu app acessível.", ["a11y", "wcag", "teclado"]),
       guide("formularios", "Formulários", "Rótulo, ajuda, erro e validação com o Field.", ["form", "validação", "erro"]),
     ],

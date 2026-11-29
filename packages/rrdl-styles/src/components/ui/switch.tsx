@@ -3,12 +3,27 @@ import { Switch as SwitchPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { withRef } from "@/lib/with-ref"
+import { motion } from "motion/react"
+import { RrdlMotion, springs } from "@/lib/motion"
 
 /** Referência: `.sw` — trilho 40×24, botão de 18px, deslocamento de 16px. */
-function SwitchImpl({ className, ...props }: React.ComponentProps<typeof SwitchPrimitive.Root>) {
+function SwitchImpl({
+  className,
+  checked,
+  defaultChecked,
+  onCheckedChange,
+  ...props
+}: React.ComponentProps<typeof SwitchPrimitive.Root>) {
+  const [inner, setInner] = React.useState(defaultChecked ?? false)
+  const on = checked ?? inner
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
+      checked={on}
+      onCheckedChange={(next) => {
+        if (checked === undefined) setInner(next)
+        onCheckedChange?.(next)
+      }}
       className={cn(
         "peer relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full bg-border-strong",
         "transition-colors duration-150 data-[state=checked]:bg-primary",
@@ -18,13 +33,16 @@ function SwitchImpl({ className, ...props }: React.ComponentProps<typeof SwitchP
       )}
       {...props}
     >
-      <SwitchPrimitive.Thumb
-        data-slot="switch-thumb"
-        className={cn(
-          "pointer-events-none block size-[18px] translate-x-[3px] rounded-full bg-white shadow-thumb",
-          "transition-transform duration-150 data-[state=checked]:translate-x-[19px]"
-        )}
-      />
+      <RrdlMotion>
+        <SwitchPrimitive.Thumb data-slot="switch-thumb" asChild>
+          <motion.span
+            className="pointer-events-none block size-[18px] rounded-full bg-white shadow-thumb"
+            initial={false}
+            animate={{ x: on ? 19 : 3 }}
+            transition={springs.bouncy}
+          />
+        </SwitchPrimitive.Thumb>
+      </RrdlMotion>
     </SwitchPrimitive.Root>
   )
 }

@@ -1,0 +1,48 @@
+Os componentes do rrdl-styles animam com o [motion](https://motion.dev). Você não precisa configurar nada: basta ter o pacote `motion` instalado no app.
+
+## Instalação
+
+```bash
+npm install rrdl-styles motion
+```
+
+O `motion` (versão 14) é **peerDependency**: o app instala uma vez e todos os microfrontends usam a mesma cópia. No single-spa, dá para servi-lo pelo import map, como o React.
+
+## O que anima
+
+| Componente | Animação |
+|---|---|
+| [Dialog](/componentes/dialog), [Alert Dialog](/componentes/alert-dialog) | Overlay em fade; o conteúdo cresce levemente ao entrar e some ao sair |
+| [Sheet](/componentes/sheet) | Desliza a partir do lado (`side`) e volta ao fechar |
+| [Popover](/componentes/popover), [Dropdown Menu](/componentes/dropdown-menu), [Context Menu](/componentes/context-menu), [Hover Card](/componentes/hover-card), [Tooltip](/componentes/tooltip) | Crescem a partir do gatilho (usam a origem calculada pelo Radix) |
+| [Tabs](/componentes/tabs), [Segmented](/componentes/segmented) | O indicador da opção ativa desliza até a nova opção |
+| [Switch](/componentes/switch) | A bolinha anda com efeito de mola |
+| [Save Bar](/componentes/save-bar) | Sobe ao aparecerem alterações e desce ao zerar |
+| [Button](/componentes/button) | Encolhe um pouco ao ser pressionado (CSS) |
+
+Todos os componentes que abrem e fecham também têm **animação de saída**: o conteúdo só sai do DOM quando a animação termina.
+
+## Movimento reduzido
+
+Com `prefers-reduced-motion` ligado no sistema, nada se desloca nem muda de escala: só a opacidade anima. Isso vale para todos os componentes, sem configuração.
+
+## Estado controlado
+
+`open`, `defaultOpen` e `onOpenChange` funcionam como no Radix. Para a animação de saída, o `DialogContent` (e os demais conteúdos) precisa estar dentro do Root do rrdl-styles (`Dialog`, `Popover`…). Se você montar o conteúdo dentro de um Root do Radix puro, ele continua funcionando, mas sem animação de saída.
+
+<Callout variant="info" title="Apps com Tailwind v3">
+O motion aplica `transform` em linha nos elementos animados. Por isso os componentes posicionam com o próprio motion (por exemplo, a centralização do Dialog) e não dependem de classes `translate-*` do app. Se você sobrescrever a posição com `className`, prefira `top`/`left` e margens a `translate-*`.
+</Callout>
+
+## Testes
+
+Em testes (Vitest, Jest), desligue as animações para que entradas e saídas terminem na hora:
+
+```ts
+// setup dos testes
+import { MotionGlobalConfig } from "motion/react"
+
+MotionGlobalConfig.skipAnimations = true
+```
+
+Sem isso, o conteúdo de um Dialog fechado continua no DOM até a animação de saída acabar, e asserções como `queryByRole("dialog")` precisam de `waitFor`.

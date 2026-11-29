@@ -5,22 +5,15 @@ import { cn } from "@/lib/utils"
  * Referência: `.menu`, `.menu.w`, `.opt`, `.opt.on`, `.opt.danger`, `.sep`.
  */
 
-const menuAnimation = cn(
-  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-  "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
-)
-
 /** `.menu.w` — 220px, p-1.5, raio 12, sombra lg. */
 export const menuContentClasses = cn(
   "z-50 flex w-[220px] flex-col gap-0.5 rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg outline-none",
-  "max-h-(--radix-dropdown-menu-content-available-height) overflow-y-auto",
-  menuAnimation
+  "max-h-(--radix-dropdown-menu-content-available-height) overflow-y-auto"
 )
 
 /** Submenu: mesma caixa, altura limitada pelo espaço do submenu. */
 export const menuSubContentClasses = cn(
-  "z-50 flex min-w-[200px] flex-col gap-0.5 rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg outline-none",
-  menuAnimation
+  "z-50 flex min-w-[200px] flex-col gap-0.5 rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg outline-none"
 )
 
 /** `.opt` sem estados — base compartilhada (o Command usa atributos próprios). */
