@@ -1,0 +1,27 @@
+/*
+ * rrdl-styles — CSS dos componentes para apps com Tailwind v3 (dist/components.css).
+ *
+ * Igual ao styles.css, mas SEM o reset (preflight) e SEM os estilos de base
+ * (body, links, foco): o app já tem os dele. `scripts/build-components-css.mjs`
+ * ainda tira as camadas (@layer) do resultado — no app v3 o CSS dele é sem
+ * camada, e CSS sem camada sempre vence CSS em camada, então o reset do app
+ * apagaria fundos e bordas dos componentes.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "./tokens.css";
+
+/* O JS publicado — o mesmo que o Tailwind v3 do app escaneia. Fontes, comentários
+   e stories ficam de fora, para não gerar classes que nenhum componente usa. */
+@source "../../dist/**/*.js";
+
+/*
+ * Do reset do Tailwind v4: `hidden` vence classes de display. O reset do v3
+ * não usa !important, então `<TabsContent className="flex">` inativo (Radix
+ * marca com `hidden`) continuaria visível num app v3.
+ */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none !important;
+}

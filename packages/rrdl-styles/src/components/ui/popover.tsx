@@ -8,25 +8,26 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { OptionRow } from "@/components/ui/option-row"
 import { IconButton } from "@/components/ui/tooltip"
+import { withRef } from "@/lib/with-ref"
 
-function Popover(props: React.ComponentProps<typeof PopoverPrimitive.Root>) {
+function PopoverImpl(props: React.ComponentProps<typeof PopoverPrimitive.Root>) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
-function PopoverTrigger(props: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
+function PopoverTriggerImpl(props: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
 }
 
-function PopoverAnchor(props: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {
+function PopoverAnchorImpl(props: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {
   return <PopoverPrimitive.Anchor data-slot="popover-anchor" {...props} />
 }
 
-function PopoverClose(props: React.ComponentProps<typeof PopoverPrimitive.Close>) {
+function PopoverCloseImpl(props: React.ComponentProps<typeof PopoverPrimitive.Close>) {
   return <PopoverPrimitive.Close data-slot="popover-close" {...props} />
 }
 
 /** Referência: `.pop` — 300px, p-4, raio 14, sombra lg, offset 8px. */
-function PopoverContent({
+function PopoverContentImpl({
   className,
   align = "start",
   sideOffset = 8,
@@ -72,7 +73,7 @@ interface FilterPopoverProps {
  * Padrão "Filtros": cabeçalho com título e fechar, lista de Checkbox, rodapé com
  * "Limpar" e "Aplicar". O gatilho mostra a contagem num Badge `brand` de 20px.
  */
-function FilterPopover({
+function FilterPopoverImpl({
   title,
   options,
   value,
@@ -146,6 +147,14 @@ function FilterPopover({
     </Popover>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Popover = withRef(PopoverImpl, "Popover")
+const PopoverTrigger = withRef(PopoverTriggerImpl, "PopoverTrigger")
+const PopoverAnchor = withRef(PopoverAnchorImpl, "PopoverAnchor")
+const PopoverClose = withRef(PopoverCloseImpl, "PopoverClose")
+const PopoverContent = withRef(PopoverContentImpl, "PopoverContent")
+const FilterPopover = withRef(FilterPopoverImpl, "FilterPopover")
 
 export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor, PopoverClose, FilterPopover }
 export type { FilterPopoverProps, FilterOption }

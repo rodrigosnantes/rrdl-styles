@@ -2,6 +2,7 @@ import * as React from "react"
 import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 type SegmentedProps = Omit<
   React.ComponentProps<typeof ToggleGroupPrimitive.Root>,
@@ -17,7 +18,7 @@ type SegmentedProps = Omit<
  * Não permite "desmarcar" a opção ativa. No mobile ocupa a largura toda
  * com colunas iguais.
  */
-function Segmented({ className, value, defaultValue, onValueChange, ...props }: SegmentedProps) {
+function SegmentedImpl({ className, value, defaultValue, onValueChange, ...props }: SegmentedProps) {
   const [inner, setInner] = React.useState(defaultValue ?? "")
   const current = value ?? inner
   return (
@@ -40,7 +41,7 @@ function Segmented({ className, value, defaultValue, onValueChange, ...props }: 
   )
 }
 
-function SegmentedItem({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item>) {
+function SegmentedItemImpl({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item>) {
   return (
     <ToggleGroupPrimitive.Item
       data-slot="segmented-item"
@@ -56,6 +57,10 @@ function SegmentedItem({ className, ...props }: React.ComponentProps<typeof Togg
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Segmented = withRef(SegmentedImpl, "Segmented")
+const SegmentedItem = withRef(SegmentedItemImpl, "SegmentedItem")
 
 export { Segmented, SegmentedItem }
 export type { SegmentedProps }

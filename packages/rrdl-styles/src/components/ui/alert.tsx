@@ -4,6 +4,7 @@ import { CircleCheck, CircleX, Info, TriangleAlert, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { IconButton } from "@/components/ui/tooltip"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.alert`, `.alert-info|ok|warn|err` */
 const alertVariants = cva("flex items-start gap-3 rounded-xl border px-4 py-3.5 text-foreground", {
@@ -35,7 +36,7 @@ interface AlertProps extends Omit<React.ComponentProps<"div">, "title">, Variant
   onClose?: () => void
 }
 
-function Alert({ className, variant, title, icon, action, onClose, children, ...props }: AlertProps) {
+function AlertImpl({ className, variant, title, icon, action, onClose, children, ...props }: AlertProps) {
   const v = variant ?? "info"
   const { Icon, className: iconClass } = alertIcon[v]
   return (
@@ -66,11 +67,11 @@ function Alert({ className, variant, title, icon, action, onClose, children, ...
   )
 }
 
-function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+function AlertTitleImpl({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="alert-title" className={cn("text-sm font-semibold", className)} {...props} />
 }
 
-function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
+function AlertDescriptionImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div data-slot="alert-description" className={cn("mt-0.5 text-[13px] text-foreground-2", className)} {...props} />
   )
@@ -88,7 +89,7 @@ interface BannerProps extends React.ComponentProps<"div"> {
  * Referência: `.banner` — fundo PAE, texto branco. O botão da referência
  * (`bg-white/16`) dava 3,99:1; escurecido para `bg-black/20` (hover `/30`) para passar AA.
  */
-function Banner({ className, children, actionLabel, onAction, ...props }: BannerProps) {
+function BannerImpl({ className, children, actionLabel, onAction, ...props }: BannerProps) {
   return (
     <div
       data-slot="banner"
@@ -113,6 +114,12 @@ function Banner({ className, children, actionLabel, onAction, ...props }: Banner
     </div>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Alert = withRef(AlertImpl, "Alert")
+const AlertTitle = withRef(AlertTitleImpl, "AlertTitle")
+const AlertDescription = withRef(AlertDescriptionImpl, "AlertDescription")
+const Banner = withRef(BannerImpl, "Banner")
 
 export { Alert, AlertTitle, AlertDescription, alertVariants, Banner }
 export type { AlertProps, BannerProps }

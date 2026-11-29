@@ -2,6 +2,7 @@ import * as React from "react"
 import { Separator as SeparatorPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 interface SeparatorProps extends React.ComponentProps<typeof SeparatorPrimitive.Root> {
   /** Texto no meio da linha (ex.: "ou"), 12/500 `muted-foreground`. Só horizontal. */
@@ -13,7 +14,7 @@ interface SeparatorProps extends React.ComponentProps<typeof SeparatorPrimitive.
  * cards). Decorativa por padrão; passe `decorative={false}` quando ela separar
  * grupos de conteúdo que leitores de tela devem anunciar.
  */
-function Separator({ className, orientation = "horizontal", decorative = true, label, ...props }: SeparatorProps) {
+function SeparatorImpl({ className, orientation = "horizontal", decorative = true, label, ...props }: SeparatorProps) {
   if (label != null && orientation === "horizontal") {
     return (
       <div data-slot="separator-labeled" className={cn("flex w-full items-center gap-3", className)}>
@@ -37,6 +38,9 @@ function Separator({ className, orientation = "horizontal", decorative = true, l
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Separator = withRef(SeparatorImpl, "Separator")
 
 export { Separator }
 export type { SeparatorProps }

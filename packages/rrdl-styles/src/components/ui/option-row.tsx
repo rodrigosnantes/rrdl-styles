@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 interface OptionRowProps extends Omit<React.ComponentProps<"label">, "title"> {
   /** Checkbox, RadioGroupItem ou Switch. */
@@ -17,7 +18,7 @@ interface OptionRowProps extends Omit<React.ComponentProps<"label">, "title"> {
 }
 
 /** Referência: `.opt-row`, `.opt-row.child`. O rótulo inteiro é clicável. */
-function OptionRow({
+function OptionRowImpl({
   control,
   title,
   description,
@@ -66,6 +67,9 @@ function OptionRow({
     </label>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const OptionRow = withRef(OptionRowImpl, "OptionRow")
 
 export { OptionRow }
 export type { OptionRowProps }

@@ -1,9 +1,10 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /** Contêiner com borda. Referência: `.tbl` */
-function TableCard({ className, ...props }: React.ComponentProps<"div">) {
+function TableCardImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="table-card"
@@ -14,7 +15,7 @@ function TableCard({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** Barra superior (título, busca, ação). Referência: `.tbl-bar` */
-function TableToolbar({ className, ...props }: React.ComponentProps<"div">) {
+function TableToolbarImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="table-toolbar"
@@ -53,7 +54,7 @@ interface TableProps extends React.ComponentProps<"table"> {
  * Quando a tabela não cabe, a área vira focável (Tab + setas rolam), como
  * pede a WCAG para regiões roláveis sem elementos focáveis.
  */
-function Table({ className, containerClassName, scrollLabel = "Tabela", ...props }: TableProps) {
+function TableImpl({ className, containerClassName, scrollLabel = "Tabela", ...props }: TableProps) {
   const [ref, overflowing] = useHorizontalOverflow<HTMLDivElement>()
   return (
     <div
@@ -72,16 +73,16 @@ function Table({ className, containerClassName, scrollLabel = "Tabela", ...props
   )
 }
 
-function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+function TableHeaderImpl({ className, ...props }: React.ComponentProps<"thead">) {
   return <thead data-slot="table-header" className={className} {...props} />
 }
 
-function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+function TableBodyImpl({ className, ...props }: React.ComponentProps<"tbody">) {
   return <tbody data-slot="table-body" className={cn("[&_tr:last-child>td]:border-b-0", className)} {...props} />
 }
 
 /** Hover em `surface-2`; selecionada (`data-state="selected"`) em `brand-tint-2`. */
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+function TableRowImpl({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
@@ -96,7 +97,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
 }
 
 /** Referência: `.tbl th` */
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+function TableHeadImpl({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
@@ -110,7 +111,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
 }
 
 /** Referência: `.tbl td`. Use `primary` na primeira coluna de dado. */
-function TableCell({ className, primary, ...props }: React.ComponentProps<"td"> & { primary?: boolean }) {
+function TableCellImpl({ className, primary, ...props }: React.ComponentProps<"td"> & { primary?: boolean }) {
   return (
     <td
       data-slot="table-cell"
@@ -124,12 +125,12 @@ function TableCell({ className, primary, ...props }: React.ComponentProps<"td"> 
   )
 }
 
-function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
+function TableCaptionImpl({ className, ...props }: React.ComponentProps<"caption">) {
   return <caption data-slot="table-caption" className={cn("sr-only", className)} {...props} />
 }
 
 /** Rodapé com contagem e paginação. Referência: `.tbl-foot` */
-function TableFooterBar({ className, ...props }: React.ComponentProps<"div">) {
+function TableFooterBarImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="table-footer"
@@ -141,6 +142,18 @@ function TableFooterBar({ className, ...props }: React.ComponentProps<"div">) {
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const TableCard = withRef(TableCardImpl, "TableCard")
+const TableToolbar = withRef(TableToolbarImpl, "TableToolbar")
+const Table = withRef(TableImpl, "Table")
+const TableHeader = withRef(TableHeaderImpl, "TableHeader")
+const TableBody = withRef(TableBodyImpl, "TableBody")
+const TableRow = withRef(TableRowImpl, "TableRow")
+const TableHead = withRef(TableHeadImpl, "TableHead")
+const TableCell = withRef(TableCellImpl, "TableCell")
+const TableCaption = withRef(TableCaptionImpl, "TableCaption")
+const TableFooterBar = withRef(TableFooterBarImpl, "TableFooterBar")
 
 export {
   useHorizontalOverflow,

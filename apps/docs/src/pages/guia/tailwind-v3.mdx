@@ -1,0 +1,94 @@
+Muitos apps — principalmente microfrontends — já têm o próprio Tailwind CSS v3 instalado e configurado. Para que as classes desses apps usem **exatamente** as mesmas cores, raios, fontes e sombras da biblioteca, o rrdl-styles publica um preset do Tailwind v3.
+
+## Como funciona
+
+São duas peças, e o app precisa das duas:
+
+| Import | Papel |
+|---|---|
+| `rrdl-styles/tailwind-preset` | Dá nome às classes: `bg-primary`, `text-brand-link`, `rounded-3xl`, `shadow-xs`... Cada cor aponta para uma variável CSS (`var(--rrdl-primary)`). |
+| `rrdl-styles/tokens.css` | Declara os valores dessas variáveis no `:root` e no `.dark`. Só variáveis: sem reset e sem classes. |
+
+Como o preset só referencia variáveis, uma mudança de cor na biblioteca chega ao app ao atualizar o pacote, sem mexer na configuração. E o tema escuro troca sozinho com a classe `.dark` no `<html>`, igual à biblioteca.
+
+## Configure o Tailwind
+
+```js
+// tailwind.config.js
+import rrdlPreset from "rrdl-styles/tailwind-preset"
+
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  presets: [rrdlPreset],
+  content: ["./src/**/*.{js,ts,jsx,tsx}"],
+}
+```
+
+O preset **estende** o tema padrão: as cores do Tailwind (`zinc`, `red`...) e as suas próprias customizações continuam funcionando. Em arquivos CommonJS puros, use `require("rrdl-styles/tailwind-preset").default`.
+
+## Importe as variáveis
+
+Uma vez, na raiz do app (no microfrontend que monta o layout, se houver vários):
+
+```tsx
+// src/root.component.tsx
+import "rrdl-styles/tokens.css"
+import "rrdl-styles/fonts.css" // opcional: Geist e Geist Mono
+```
+
+<Callout variant="warning" title="Sem as variáveis, as classes ficam sem cor">
+  O preset gera `background-color: var(--rrdl-primary)`. Se nenhum CSS da página declarar `--rrdl-primary`, a cor some. Em uma arquitetura de microfrontends, basta um app importar `tokens.css` — as variáveis valem para a página inteira.
+</Callout>
+
+## Convivência com outros styleguides
+
+Todas as variáveis do rrdl-styles têm o prefixo `--rrdl-` (`--rrdl-card`, `--rrdl-border`, `--rrdl-primary`…). Variáveis CSS valem para a página inteira: num ambiente de microfrontends, outro app pode declarar `--card` ou `--primary` no `:root` (é o padrão do shadcn/ui) num formato diferente. Com o prefixo, as duas definições convivem sem uma apagar a outra.
+
+As **classes** não têm prefixo: `bg-card`, `border-border` e `text-primary` continuam com esses nomes. O prefixo só aparece se você escrever a variável direto, como em `[scrollbar-color:var(--rrdl-border)_transparent]` ou ao ler uma cor por JavaScript.
+
+### Tema escuro
+
+O tema escuro liga com a classe `.dark` em um ancestral **ou** com o atributo `data-rrdl-theme="dark"`. Prefira o atributo no `<html>` quando o app não puder pôr `.dark` no `<html>` (outros styleguides da página também reagem a `.dark`):
+
+```tsx
+useEffect(() => {
+  document.documentElement.setAttribute("data-rrdl-theme", isDarkMode ? "dark" : "light")
+}, [isDarkMode])
+```
+
+No `<html>` ele também alcança diálogos, menus e tooltips, que abrem em portal no `<body>`. Com `.dark` só numa `<div>` do app, esses elementos ficariam no tema claro.
+
+## O que o preset traz
+
+- **Cores**: todos os tokens da página [Tokens](/guia/tokens), com suporte ao modificador de opacidade (`bg-primary/50`, aplicado com `color-mix`).
+- **Raios**: `rounded-sm` (8px) a `rounded-3xl` (18px) e `rounded-hero` (20px), substituindo os valores padrão do Tailwind para esses nomes.
+- **Fontes**: `font-sans` (Geist) e `font-mono` (Geist Mono).
+- **Sombras**: `shadow-xs` e `shadow-lg`, que mudam no tema escuro.
+- **Bordas**: `border` usa `--rrdl-border` por padrão, como na biblioteca.
+- **Animações**: `animate-rrdl-spin`, `animate-rrdl-indeterminate`, `animate-accordion-down` e `animate-accordion-up`.
+- **Utilitário** `scrollbar-none`.
+
+### Estilos de base (opcional)
+
+O preset não mexe no `body` nem nos links, para não mudar a aparência de um app existente sem você pedir. Quando o app adotar o design system por completo, adicione o plugin `rrdlBase`, que aplica o fundo, a cor do texto, a fonte de 14px, o anel de foco e a cor dos links da biblioteca:
+
+```js
+// tailwind.config.js
+import rrdlPreset, { rrdlBase } from "rrdl-styles/tailwind-preset"
+
+module.exports = {
+  presets: [rrdlPreset],
+  plugins: [rrdlBase],
+  content: ["./src/**/*.{js,ts,jsx,tsx}"],
+}
+```
+
+## Requisitos e limites
+
+- **Tailwind CSS 3.4.1 ou mais novo**: a partir dessa versão o modo `class` gera `:is(.dark *)`, o mesmo seletor da biblioteca.
+- **Navegadores com `color-mix`** (Chrome 111, Safari 16.2, Firefox 113 ou mais novos), o mesmo mínimo do CSS da biblioteca.
+- O preset alinha **as classes do seu app**. Os **componentes** React do rrdl-styles pedem React 19 e o CSS compilado da biblioteca; em um app com Tailwind v3, comece pelo preset e pelos tokens.
+
+<Callout variant="info" title="App com Tailwind v4?">
+  Não use o preset. No Tailwind v4 a configuração é em CSS: siga a [Instalação](/guia/instalacao) e importe `rrdl-styles/tailwind.css`.
+</Callout>

@@ -3,6 +3,7 @@ import { Tabs as TabsPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { BREAKPOINTS, useMediaQuery } from "@/hooks/use-media-query"
+import { withRef } from "@/lib/with-ref"
 
 type TabsVariant = "underline" | "pills" | "vertical"
 
@@ -16,7 +17,7 @@ interface TabsProps extends React.ComponentProps<typeof TabsPrimitive.Root> {
  * Três variantes: `underline` (seções de página), `pills` (filtros de visão) e
  * `vertical` (configurações; abaixo de 1024px vira lista horizontal rolável).
  */
-function Tabs({ variant = "underline", orientation, className, ...props }: TabsProps) {
+function TabsImpl({ variant = "underline", orientation, className, ...props }: TabsProps) {
   const narrow = useMediaQuery(`(max-width: ${BREAKPOINTS.sidebar - 1}px)`)
   const resolvedOrientation = orientation ?? (variant === "vertical" && !narrow ? "vertical" : "horizontal")
   return (
@@ -42,7 +43,7 @@ const listClasses: Record<TabsVariant, string> = {
   ),
 }
 
-function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
+function TabsListImpl({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
   const variant = React.useContext(TabsVariantContext)
   return <TabsPrimitive.List data-slot="tabs-list" className={cn(listClasses[variant], className)} {...props} />
 }
@@ -63,11 +64,11 @@ const triggerClasses: Record<TabsVariant, string> = {
     "group/tab flex h-10 shrink-0 items-center gap-2.5 rounded-md border-0 bg-transparent px-3 text-left",
     "text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground",
     "data-[state=active]:bg-card data-[state=active]:font-semibold data-[state=active]:text-foreground",
-    "data-[state=active]:shadow-[var(--shadow-xs),0_0_0_1px_var(--border)]"
+    "data-[state=active]:shadow-[var(--rrdl-shadow-xs),0_0_0_1px_var(--rrdl-border)]"
   ),
 }
 
-function TabsTrigger({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+function TabsTriggerImpl({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   const variant = React.useContext(TabsVariantContext)
   return (
     <TabsPrimitive.Trigger
@@ -92,7 +93,7 @@ function TabsTrigger({ className, children, ...props }: React.ComponentProps<typ
   )
 }
 
-function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+function TabsContentImpl({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
@@ -101,6 +102,12 @@ function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPr
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Tabs = withRef(TabsImpl, "Tabs")
+const TabsList = withRef(TabsListImpl, "TabsList")
+const TabsTrigger = withRef(TabsTriggerImpl, "TabsTrigger")
+const TabsContent = withRef(TabsContentImpl, "TabsContent")
 
 export { Tabs, TabsList, TabsTrigger, TabsContent }
 export type { TabsProps, TabsVariant }

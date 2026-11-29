@@ -3,6 +3,7 @@ import { Tabs as TabsPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { BREAKPOINTS, useMediaQuery } from "@/hooks/use-media-query"
+import { withRef } from "@/lib/with-ref"
 
 interface SectionNavItem {
   value: string
@@ -32,7 +33,7 @@ interface SectionNavProps extends Omit<React.ComponentProps<typeof TabsPrimitive
  * Tabs verticais de 232px ao lado do conteúdo. Abaixo de 1024px vira faixa
  * horizontal rolável; abaixo de 640px, pílulas (ativa em `inverse`).
  */
-function SectionNav({
+function SectionNavImpl({
   items = setupSections,
   children,
   className,
@@ -64,7 +65,7 @@ function SectionNav({
               "text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,box-shadow] duration-150 hover:text-foreground",
               "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
               "data-[state=active]:bg-card data-[state=active]:font-semibold data-[state=active]:text-foreground",
-              "data-[state=active]:shadow-[var(--shadow-xs),0_0_0_1px_var(--border)]",
+              "data-[state=active]:shadow-[var(--rrdl-shadow-xs),0_0_0_1px_var(--rrdl-border)]",
               // mobile: FilterChip em pílula, ativo `inverse`
               "max-sm:h-11 max-sm:rounded-full max-sm:border max-sm:border-solid max-sm:border-border max-sm:bg-card max-sm:px-3.5 max-sm:text-[13px]",
               "max-sm:data-[state=active]:border-inverse max-sm:data-[state=active]:bg-inverse max-sm:data-[state=active]:text-inverse-foreground max-sm:data-[state=active]:shadow-none"
@@ -83,7 +84,7 @@ function SectionNav({
   )
 }
 
-function SectionNavContent({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
+function SectionNavContentImpl({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Content>) {
   return (
     <TabsPrimitive.Content
       data-slot="section-nav-content"
@@ -92,6 +93,10 @@ function SectionNavContent({ className, ...props }: React.ComponentProps<typeof 
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const SectionNav = withRef(SectionNavImpl, "SectionNav")
+const SectionNavContent = withRef(SectionNavContentImpl, "SectionNavContent")
 
 export { SectionNav, SectionNavContent, setupSections }
 export type { SectionNavProps, SectionNavItem }

@@ -7,9 +7,10 @@ import { ptBR as dateFnsPtBR } from "date-fns/locale"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.day`, `.day.out|today|sel|inrange|rs|re` */
-function CalendarDayButton({ className, day, modifiers, ...props }: DayButtonProps) {
+function CalendarDayButtonImpl({ className, day, modifiers, ...props }: DayButtonProps) {
   const ref = React.useRef<HTMLButtonElement>(null)
   React.useEffect(() => {
     if (modifiers.focused) ref.current?.focus()
@@ -29,7 +30,7 @@ function CalendarDayButton({ className, day, modifiers, ...props }: DayButtonPro
         "font-sans text-sm text-foreground tabular-nums transition-colors duration-100 hover:bg-muted",
         "focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
         modifiers.outside && "text-muted-foreground",
-        modifiers.today && "font-semibold text-brand-link shadow-[inset_0_0_0_1.5px_var(--primary)]",
+        modifiers.today && "font-semibold text-brand-link shadow-[inset_0_0_0_1.5px_var(--rrdl-primary)]",
         inMiddle && "rounded-none bg-brand-tint text-brand-text hover:bg-brand-tint",
         isSelected && "bg-primary font-semibold text-primary-foreground shadow-none hover:bg-primary",
         isStart && !isEnd && "rounded-l-[10px] rounded-r-none",
@@ -54,7 +55,7 @@ type CalendarProps = React.ComponentProps<typeof DayPicker> & {
  * Calendário pt-BR, semana começando no domingo, 5 ou 6 semanas conforme o mês.
  * Referência: `.cal`, `.cal-h`, `.cal-grid`.
  */
-function Calendar({
+function CalendarImpl({
   className,
   classNames,
   showOutsideDays = true,
@@ -120,6 +121,10 @@ function Calendar({
     </div>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const CalendarDayButton = withRef(CalendarDayButtonImpl, "CalendarDayButton")
+const Calendar = withRef(CalendarImpl, "Calendar")
 
 export { Calendar, CalendarDayButton }
 export type { CalendarProps }

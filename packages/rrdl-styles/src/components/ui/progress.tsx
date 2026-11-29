@@ -3,6 +3,7 @@ import { Progress as ProgressPrimitive } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 const trackVariants = cva("relative w-full overflow-hidden rounded-full bg-muted", {
   variants: {
@@ -39,7 +40,7 @@ interface ProgressProps
 }
 
 /** Barra de progresso: trilho `muted` de 8px (6px no `sm`), barra arredondada. */
-function Progress({
+function ProgressImpl({
   value,
   max = 100,
   size,
@@ -104,6 +105,9 @@ function Progress({
     </div>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Progress = withRef(ProgressImpl, "Progress")
 
 export { Progress }
 export type { ProgressProps }

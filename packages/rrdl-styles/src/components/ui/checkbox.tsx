@@ -3,6 +3,7 @@ import { Checkbox as CheckboxPrimitive } from "radix-ui"
 import { Check, Minus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /** Classes comuns de `.ck` / `.rd`. */
 const choiceBaseClasses = cn(
@@ -14,7 +15,7 @@ const choiceBaseClasses = cn(
 )
 
 /** Referência: `.ck`, `.ck.ind`, `.ck.err`. Aceita `checked="indeterminate"`. */
-function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
+function CheckboxImpl({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
@@ -34,5 +35,8 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
     </CheckboxPrimitive.Root>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Checkbox = withRef(CheckboxImpl, "Checkbox")
 
 export { Checkbox, choiceBaseClasses }

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/ui/kbd"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { menuItemBaseClasses, menuSeparatorClasses } from "@/components/ui/menu-styles"
+import { withRef } from "@/lib/with-ref"
 
 function normalize(text: string) {
   return text
@@ -39,7 +40,7 @@ function textFilter(value: string, search: string, keywords?: string[]) {
  * Lista filtrável navegável por teclado (cmdk). Inline: caixa com borda, raio 14.
  * Para a paleta ⌘K use `CommandDialog`.
  */
-function Command({ className, filter = textFilter, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
+function CommandImpl({ className, filter = textFilter, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
   return (
     <CommandPrimitive
       data-slot="command"
@@ -54,7 +55,7 @@ function Command({ className, filter = textFilter, ...props }: React.ComponentPr
 }
 
 /** Linha de busca: ícone 18px + campo 15px, separada por `border-b`. */
-function CommandInput({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Input>) {
+function CommandInputImpl({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot="command-input-wrapper" className="flex items-center gap-2.5 border-b border-border px-4">
       <Search size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-icon" />
@@ -71,14 +72,14 @@ function CommandInput({ className, ...props }: React.ComponentProps<typeof Comma
   )
 }
 
-function CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
+function CommandListImpl({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
   return (
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
         "max-h-[min(360px,60vh)] scroll-py-1.5 overflow-x-hidden overflow-y-auto p-1.5",
         // Barra fina na cor do polegar do ScrollArea, em vez da barra do sistema.
-        "[scrollbar-color:var(--border-strong)_transparent] [scrollbar-width:thin]",
+        "[scrollbar-color:var(--rrdl-border-strong)_transparent] [scrollbar-width:thin]",
         className
       )}
       {...props}
@@ -87,7 +88,7 @@ function CommandList({ className, ...props }: React.ComponentProps<typeof Comman
 }
 
 /** Mensagem sem resultados. Coloque-a fora do `CommandList`: dentro de um listbox só cabem opções e grupos. */
-function CommandEmpty({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
+function CommandEmptyImpl({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
@@ -98,7 +99,7 @@ function CommandEmpty({ className, ...props }: React.ComponentProps<typeof Comma
 }
 
 /** Grupo com título em Overline. */
-function CommandGroup({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {
+function CommandGroupImpl({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {
   return (
     <CommandPrimitive.Group
       data-slot="command-group"
@@ -120,7 +121,7 @@ function CommandGroup({ className, ...props }: React.ComponentProps<typeof Comma
  * dentro de um listbox (ARIA). Some durante a busca, como no cmdk, a menos
  * que `alwaysRender` seja passado.
  */
-function CommandSeparator({
+function CommandSeparatorImpl({
   className,
   alwaysRender,
   ...props
@@ -131,7 +132,7 @@ function CommandSeparator({
 }
 
 /** Mesmo visual de `.opt`; o item ativo (teclado ou mouse) usa `bg-muted`. */
-function CommandItem({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {
+function CommandItemImpl({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.Item>) {
   return (
     <CommandPrimitive.Item
       data-slot="command-item"
@@ -147,12 +148,12 @@ function CommandItem({ className, ...props }: React.ComponentProps<typeof Comman
   )
 }
 
-function CommandShortcut({ className, ...props }: React.ComponentProps<"kbd">) {
+function CommandShortcutImpl({ className, ...props }: React.ComponentProps<"kbd">) {
   return <Kbd data-slot="command-shortcut" className={cn("ml-auto", className)} {...props} />
 }
 
 /** Rodapé com as dicas de teclado. */
-function CommandFooter({ className, children, ...props }: React.ComponentProps<"div">) {
+function CommandFooterImpl({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="command-footer"
@@ -195,7 +196,7 @@ interface CommandDialogProps extends React.ComponentProps<typeof Dialog> {
  * Paleta de comandos (⌘K): Dialog de 560px preso a 15% do topo, para não
  * "pular" quando a lista filtra.
  */
-function CommandDialog({
+function CommandDialogImpl({
   title = "Paleta de comandos",
   description = "Busque uma usina, tela ou ação.",
   commandProps,
@@ -233,6 +234,18 @@ function useCommandShortcut(key = "k") {
   }, [key])
   return [open, setOpen] as const
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Command = withRef(CommandImpl, "Command")
+const CommandInput = withRef(CommandInputImpl, "CommandInput")
+const CommandList = withRef(CommandListImpl, "CommandList")
+const CommandEmpty = withRef(CommandEmptyImpl, "CommandEmpty")
+const CommandGroup = withRef(CommandGroupImpl, "CommandGroup")
+const CommandSeparator = withRef(CommandSeparatorImpl, "CommandSeparator")
+const CommandItem = withRef(CommandItemImpl, "CommandItem")
+const CommandShortcut = withRef(CommandShortcutImpl, "CommandShortcut")
+const CommandFooter = withRef(CommandFooterImpl, "CommandFooter")
+const CommandDialog = withRef(CommandDialogImpl, "CommandDialog")
 
 export {
   Command,

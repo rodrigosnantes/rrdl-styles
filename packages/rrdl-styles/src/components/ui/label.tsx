@@ -2,6 +2,7 @@ import * as React from "react"
 import { Label as LabelPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 interface LabelProps extends React.ComponentProps<typeof LabelPrimitive.Root> {
   /** Mostra o asterisco vermelho (decorativo; marque o campo com `required`). */
@@ -9,7 +10,7 @@ interface LabelProps extends React.ComponentProps<typeof LabelPrimitive.Root> {
 }
 
 /** Referência: `.label` + `.req` */
-function Label({ className, required, children, ...props }: LabelProps) {
+function LabelImpl({ className, required, children, ...props }: LabelProps) {
   return (
     <LabelPrimitive.Root
       data-slot="label"
@@ -32,6 +33,9 @@ function Label({ className, required, children, ...props }: LabelProps) {
     </LabelPrimitive.Root>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Label = withRef(LabelImpl, "Label")
 
 export { Label }
 export type { LabelProps }

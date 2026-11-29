@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import { IconButton } from "@/components/ui/tooltip"
 import { useSidebar } from "@/components/ui/sidebar"
+import { withRef } from "@/lib/with-ref"
 
 interface TopbarProps extends React.ComponentProps<"header"> {
   /** Trilha. O último item é a página atual. */
@@ -24,7 +25,7 @@ interface TopbarProps extends React.ComponentProps<"header"> {
  * h-16, borda inferior, `bg-background/90`. Menu (só abaixo de 1024px), trilha
  * (some abaixo de 640px, fica só a página atual), busca com ⌘K, idioma e sino.
  */
-function Topbar({
+function TopbarImpl({
   breadcrumb = ["RESOP", "Operação de reservatório"],
   searchPlaceholder = "Buscar usinas, telas…",
   onSearch,
@@ -118,6 +119,9 @@ function Topbar({
     </header>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Topbar = withRef(TopbarImpl, "Topbar")
 
 export { Topbar }
 export type { TopbarProps }

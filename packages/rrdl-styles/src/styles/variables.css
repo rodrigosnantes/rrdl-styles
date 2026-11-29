@@ -1,0 +1,164 @@
+/*
+ * rrdl-styles — variáveis de tema (só :root e o tema escuro).
+ *
+ * Tema escuro: classe `.dark` em qualquer ancestral, ou `data-rrdl-theme="dark"`
+ * (normalmente no <html>). O atributo serve a apps que não podem pôr `.dark` no
+ * <html> sem afetar outros styleguides da página; como fica no <html>, também
+ * alcança diálogos, menus e tooltips, que abrem em portal no <body>.
+ *
+ * Sem @theme, sem @layer, sem classes: funciona com qualquer versão do Tailwind
+ * (ou sem Tailwind). Apps com Tailwind v3 importam este arquivo junto do preset:
+ *
+ *   import "rrdl-styles/tokens.css"
+ */
+:root {
+  /* superfícies */
+  --rrdl-background: #F4F4F5;        /* fundo da aplicação */
+  --rrdl-card: #FFFFFF;              /* cards, sidebar, header da usina */
+  --rrdl-card-foreground: #09090B;
+  --rrdl-popover: #FFFFFF;
+  --rrdl-popover-foreground: #09090B;
+  --rrdl-surface-2: #FAFAFA;         /* campos, blocos de resumo, cabeçalho de tabela */
+  --rrdl-muted: #F4F4F5;             /* chips neutros, hover, trilho do segmentado */
+  --rrdl-muted-foreground: #5F5F67;  /* texto 3: descrições, rótulos de grupo */
+  --rrdl-accent: #F4F4F5;            /* hover do shadcn = muted */
+  --rrdl-accent-foreground: #09090B;
+
+  /* texto */
+  --rrdl-foreground: #09090B;        /* texto 1 */
+  --rrdl-foreground-2: #3F3F46;      /* texto 2: rótulos de campo, corpo secundário */
+  --rrdl-icon: #71717A;
+
+  /* bordas */
+  --rrdl-border: #E4E4E7;
+  --rrdl-border-strong: #D4D4D8;     /* hover de input, tracejados, trilho do switch */
+  --rrdl-input: #E4E4E7;
+
+  /* marca */
+  --rrdl-primary: #3C69FB;
+  --rrdl-primary-foreground: #FFFFFF;
+  --rrdl-primary-hover: #2F58E0;
+  --rrdl-brand-link: #2F58E0;        /* links, ícones ativos, rota ativa. Mesmo tom do primary-hover: #3C69FB não passava AA em background/surface-2 (4,15:1) */
+  --rrdl-brand-text: #2A4FD6;        /* texto sobre fundo brand-tint */
+  --rrdl-brand-tint: #EBF0FF;        /* chip UHE, opção selecionada, avatar */
+  --rrdl-brand-tint-2: #F5F7FF;      /* card em destaque (CAV vigente), alert info, linha selecionada */
+  --rrdl-brand-border: #D3DEFF;
+  --rrdl-ring: rgba(60, 105, 251, .22);
+
+  /* secundário do shadcn = botão contornado */
+  --rrdl-secondary: #FFFFFF;
+  --rrdl-secondary-foreground: #09090B;
+
+  /* inverso */
+  --rrdl-inverse: #09090B;
+  --rrdl-inverse-foreground: #FFFFFF;
+  --rrdl-inverse-muted: #D4D4D8;
+  --rrdl-inverse-hover: #27272A;
+
+  /* semânticas */
+  --rrdl-success: #047857;  --rrdl-success-bg: #ECFDF5;  --rrdl-success-border: #A7F3D0;  --rrdl-success-dot: #10B981;
+  --rrdl-warning: #92400E;  --rrdl-warning-bg: #FFFBEB;  --rrdl-warning-border: #FDE68A;  --rrdl-warning-dot: #F59E0B;
+  --rrdl-destructive: #B91C1C; --rrdl-destructive-bg: #FEF2F2; --rrdl-destructive-border: #FECACA; --rrdl-destructive-solid: #DC2626;
+  --rrdl-destructive-foreground: #FFFFFF;
+  --rrdl-pae: #C2410C;      --rrdl-pae-hover: #9A3412;   /* Plano de Ação de Emergência */
+
+  /* tooltip e overlay */
+  --rrdl-tooltip: #09090B;  --rrdl-tooltip-foreground: #FFFFFF;
+  --rrdl-backdrop: rgba(9, 9, 11, .45);
+
+  /* sombras */
+  --rrdl-shadow-xs: 0 1px 2px rgba(9, 9, 11, .08);
+  --rrdl-shadow-lg: 0 16px 40px rgba(9, 9, 11, .14);
+
+  /* sidebar (shadcn) */
+  --rrdl-sidebar: #FFFFFF;
+  --rrdl-sidebar-foreground: #3F3F46;
+  --rrdl-sidebar-primary: #3C69FB;
+  --rrdl-sidebar-primary-foreground: #FFFFFF;
+  --rrdl-sidebar-accent: #EBF0FF;            /* rota ativa */
+  --rrdl-sidebar-accent-foreground: #2A4FD6;
+  --rrdl-sidebar-border: #E4E4E7;
+  --rrdl-sidebar-ring: rgba(60, 105, 251, .22);
+
+  --rrdl-radius: 12px;
+
+  color-scheme: light;
+}
+
+.dark,
+[data-rrdl-theme="dark"] {
+  --rrdl-background: #09090B;
+  --rrdl-card: #111113;
+  --rrdl-card-foreground: #FAFAFA;
+  --rrdl-popover: #111113;
+  --rrdl-popover-foreground: #FAFAFA;
+  --rrdl-surface-2: #18181B;
+  --rrdl-muted: #1C1C1F;
+  --rrdl-muted-foreground: #A1A1AA;
+  --rrdl-accent: #1C1C1F;
+  --rrdl-accent-foreground: #FAFAFA;
+
+  --rrdl-foreground: #FAFAFA;
+  --rrdl-foreground-2: #D4D4D8;
+  --rrdl-icon: #8B8B93;
+
+  --rrdl-border: #27272A;
+  --rrdl-border-strong: #3F3F46;
+  --rrdl-input: #27272A;
+
+  --rrdl-primary: #3C69FB;           /* botões e indicadores mantêm a cor exata */
+  --rrdl-primary-foreground: #FFFFFF;
+  --rrdl-primary-hover: #4C77FF;
+  --rrdl-brand-link: #5B82FF;        /* texto azul precisa ser mais claro para contraste AA */
+  --rrdl-brand-text: #8DA6FF;
+  --rrdl-brand-tint: #16224A;
+  --rrdl-brand-tint-2: #101833;
+  --rrdl-brand-border: #253C8F;
+  --rrdl-ring: rgba(60, 105, 251, .45);
+
+  --rrdl-secondary: #111113;
+  --rrdl-secondary-foreground: #FAFAFA;
+
+  --rrdl-inverse: #FAFAFA;
+  --rrdl-inverse-foreground: #09090B;
+  --rrdl-inverse-muted: #52525B;
+  --rrdl-inverse-hover: #D4D4D8;
+
+  --rrdl-success: #34D399;  --rrdl-success-bg: #052E1F;  --rrdl-success-border: #065F46;
+  --rrdl-warning: #FBBF24;  --rrdl-warning-bg: #2A1E05;  --rrdl-warning-border: #78350F;
+  --rrdl-destructive: #F87171; --rrdl-destructive-bg: #2A1215; --rrdl-destructive-border: #7F1D1D;
+
+  --rrdl-tooltip: #27272A;  --rrdl-tooltip-foreground: #FAFAFA;   /* NÃO usar branco no escuro */
+  --rrdl-backdrop: rgba(0, 0, 0, .65);
+
+  --rrdl-shadow-xs: 0 1px 2px rgba(0, 0, 0, .5);
+  --rrdl-shadow-lg: 0 16px 40px rgba(0, 0, 0, .55);
+
+  --rrdl-sidebar: #111113;
+  --rrdl-sidebar-foreground: #D4D4D8;
+  --rrdl-sidebar-accent: #16224A;
+  --rrdl-sidebar-accent-foreground: #8DA6FF;
+  --rrdl-sidebar-border: #27272A;
+
+  color-scheme: dark;
+
+  --rrdl-sidebar-primary: hsl(224.3 76.3% 48%);
+
+  --rrdl-sidebar-primary-foreground: hsl(0 0% 100%);
+
+  --rrdl-sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+/* Tokens auxiliares que não estão na seção 3 mas existem no styleguide de referência
+   (savebar: bolinha #FBBF24; curvas de nível do PlantHero; foco de erro rgba(220,38,38,.2)). */
+:root {
+  --rrdl-savebar-dot: #FBBF24;
+  --rrdl-contour: #E5E9F2;
+  --rrdl-ring-destructive: rgba(220, 38, 38, .2);
+  --rrdl-destructive-solid-hover: #B91C1C;          /* .btn-danger:hover */
+  --rrdl-shadow-thumb: 0 1px 2px rgba(0, 0, 0, .25); /* .sw::before */
+}
+.dark,
+[data-rrdl-theme="dark"] {
+  --rrdl-contour: #1C2233;
+}

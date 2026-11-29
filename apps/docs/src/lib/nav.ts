@@ -39,6 +39,7 @@ export const navigation: NavSection[] = [
       guide("instalacao", "Instalação", "Instale o pacote e importe o CSS — com ou sem Tailwind.", ["npm", "install", "tailwind"]),
       guide("configuracao", "Configuração", "Providers de tema, tooltip e toast; estrutura recomendada do app.", ["provider", "setup"]),
       guide("nextjs", "Next.js", "Uso no App Router: providers como Client Component e CSS no layout.", ["app router", "ssr", "use client"]),
+      guide("tailwind-v3", "Tailwind v3 e microfrontends", "Preset do Tailwind v3 para apps que já têm o próprio Tailwind.", ["preset", "mfe", "single-spa", "tailwind.config"]),
     ],
   },
   {

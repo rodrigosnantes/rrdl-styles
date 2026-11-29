@@ -5,6 +5,7 @@ import { X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { IconButton } from "@/components/ui/tooltip"
+import { withRef } from "@/lib/with-ref"
 
 /* ---------- peças compartilhadas com AlertDialog ---------- */
 
@@ -35,7 +36,7 @@ const dialogIconVariants = cva("inline-flex size-10 shrink-0 items-center justif
   defaultVariants: { variant: "default" },
 })
 
-function DialogIcon({
+function DialogIconImpl({
   className,
   variant,
   ...props
@@ -44,7 +45,7 @@ function DialogIcon({
 }
 
 /** Rodapé alinhado à direita com gap 10px. Referência: `.dlg-foot` */
-function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+function DialogFooterImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div data-slot="dialog-footer" className={cn("mt-1 flex flex-wrap justify-end gap-2.5", className)} {...props} />
   )
@@ -52,15 +53,15 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
 
 /* ---------- Dialog ---------- */
 
-function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
+function DialogImpl(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
-function DialogTrigger(props: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
+function DialogTriggerImpl(props: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
 }
 
-function DialogClose(props: React.ComponentProps<typeof DialogPrimitive.Close>) {
+function DialogCloseImpl(props: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
@@ -79,7 +80,7 @@ function focusFirstField(event: Event) {
   ;(target ?? content).focus()
 }
 
-function DialogContent({
+function DialogContentImpl({
   className,
   children,
   onOpenAutoFocus,
@@ -107,7 +108,7 @@ interface DialogHeaderProps extends React.ComponentProps<"div"> {
   closeButton?: boolean
 }
 
-function DialogHeader({ className, icon, closeButton, children, ...props }: DialogHeaderProps) {
+function DialogHeaderImpl({ className, icon, closeButton, children, ...props }: DialogHeaderProps) {
   return (
     <div data-slot="dialog-header" className={cn("flex items-start", icon ? "gap-3.5" : "gap-3", className)} {...props}>
       {icon}
@@ -126,15 +127,26 @@ function DialogHeader({ className, icon, closeButton, children, ...props }: Dial
 const titleClasses = "m-0 text-lg leading-snug font-semibold tracking-[-0.01em] text-foreground"
 const descriptionClasses = "mt-1 mb-0 text-sm text-foreground-2"
 
-function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
+function DialogTitleImpl({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return <DialogPrimitive.Title data-slot="dialog-title" className={cn(titleClasses, className)} {...props} />
 }
 
-function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
+function DialogDescriptionImpl({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description data-slot="dialog-description" className={cn(descriptionClasses, className)} {...props} />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const DialogIcon = withRef(DialogIconImpl, "DialogIcon")
+const DialogFooter = withRef(DialogFooterImpl, "DialogFooter")
+const Dialog = withRef(DialogImpl, "Dialog")
+const DialogTrigger = withRef(DialogTriggerImpl, "DialogTrigger")
+const DialogClose = withRef(DialogCloseImpl, "DialogClose")
+const DialogContent = withRef(DialogContentImpl, "DialogContent")
+const DialogHeader = withRef(DialogHeaderImpl, "DialogHeader")
+const DialogTitle = withRef(DialogTitleImpl, "DialogTitle")
+const DialogDescription = withRef(DialogDescriptionImpl, "DialogDescription")
 
 export {
   Dialog,

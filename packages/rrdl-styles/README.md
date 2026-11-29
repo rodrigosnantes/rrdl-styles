@@ -63,7 +63,28 @@ Já inclui `tailwindcss`, `tw-animate-css`, as fontes e os tokens, e faz o Tailw
 | `rrdl-styles/styles.css` | CSS compilado (caminho A) |
 | `rrdl-styles/fonts.css` | fontes Geist e Geist Mono |
 | `rrdl-styles/tailwind.css` | entrada para Tailwind v4 (caminho B) |
-| `rrdl-styles/styles/tokens.css` | só os tokens e o `@theme inline` |
+| `rrdl-styles/theme.css` | só os tokens e o `@theme inline` (Tailwind v4) |
+| `rrdl-styles/tailwind-preset` | preset para Tailwind v3 (caminho C) |
+| `rrdl-styles/tokens.css` | só as variáveis CSS, para usar com o preset |
+
+**C) App que já usa Tailwind CSS v3** (ex.: microfrontends):
+
+```js
+// tailwind.config.js
+import rrdlPreset from "rrdl-styles/tailwind-preset"
+
+module.exports = {
+  presets: [rrdlPreset],
+  content: ["./src/**/*.{js,ts,jsx,tsx}"],
+}
+```
+
+```ts
+// raiz do app, uma vez
+import "rrdl-styles/tokens.css" // só as variáveis (:root e .dark)
+```
+
+O preset dá ao app as mesmas classes da biblioteca (`bg-primary`, `text-brand-link`, `rounded-3xl`, `shadow-xs`…), todas apontando para as variáveis de `tokens.css`, então app e biblioteca não divergem. O plugin opcional `rrdlBase` aplica também os estilos de base (fundo, fonte, foco, links). Requer Tailwind ≥ 3.4.1.
 
 ### 2. Adicione os providers
 

@@ -2,16 +2,17 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.help` */
-function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+function FieldDescriptionImpl({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p data-slot="field-description" className={cn("m-0 text-xs text-muted-foreground", className)} {...props} />
   )
 }
 
 /** Referência: `.help.err` */
-function FieldError({ className, ...props }: React.ComponentProps<"p">) {
+function FieldErrorImpl({ className, ...props }: React.ComponentProps<"p">) {
   return <p data-slot="field-error" className={cn("m-0 text-xs text-destructive", className)} {...props} />
 }
 
@@ -40,7 +41,7 @@ interface FieldControlProps {
 }
 
 /** Rótulo acima, controle, ajuda ou erro abaixo. Referência: `.field` */
-function Field({ label, required, description, error, id, className, children, ...props }: FieldProps) {
+function FieldImpl({ label, required, description, error, id, className, children, ...props }: FieldProps) {
   const autoId = React.useId()
   const controlId = id ?? `field-${autoId}`
   const labelId = `${controlId}-label`
@@ -83,7 +84,7 @@ function Field({ label, required, description, error, id, className, children, .
 }
 
 /** Grade responsiva de campos sem breakpoint: `minmax(min(100%,200px),1fr)`. */
-function FieldGrid({ className, ...props }: React.ComponentProps<"div">) {
+function FieldGridImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="field-grid"
@@ -92,6 +93,12 @@ function FieldGrid({ className, ...props }: React.ComponentProps<"div">) {
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const FieldDescription = withRef(FieldDescriptionImpl, "FieldDescription")
+const FieldError = withRef(FieldErrorImpl, "FieldError")
+const Field = withRef(FieldImpl, "Field")
+const FieldGrid = withRef(FieldGridImpl, "FieldGrid")
 
 export { Field, FieldDescription, FieldError, FieldGrid }
 export type { FieldProps, FieldControlProps }

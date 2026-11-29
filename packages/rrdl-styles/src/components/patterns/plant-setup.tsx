@@ -35,6 +35,7 @@ import { IconButton, Tooltip, TooltipContent, TooltipTrigger } from "@/component
 import { AppShell, type AppShellProps } from "@/components/patterns/app-shell"
 import { PlantHero } from "@/components/patterns/plant-hero"
 import { SectionNav, SectionNavContent, setupSections } from "@/components/patterns/section-nav"
+import { withRef } from "@/lib/with-ref"
 
 /* ---------- dados ---------- */
 
@@ -93,7 +94,7 @@ interface PlantSetupGeneralProps {
 }
 
 /** Aba "Geral" do Setup da usina: Identificação, Localização, CAV, Logotipo, Tipos de comentários e SaveBar. */
-function PlantSetupGeneral({
+function PlantSetupGeneralImpl({
   initialValues = pimental,
   plantName = "UHE Pimental",
   onSave,
@@ -477,7 +478,7 @@ interface PlantSetupScreenProps extends Omit<AppShellProps, "children"> {
 }
 
 /** Tela "Setup da usina" (Proposta 2): AppShell + PlantHero + SectionNav + aba Geral. */
-function PlantSetupScreen({ defaultSection = "geral", saveBarPosition, ...shell }: PlantSetupScreenProps) {
+function PlantSetupScreenImpl({ defaultSection = "geral", saveBarPosition, ...shell }: PlantSetupScreenProps) {
   return (
     <AppShell {...shell}>
       <div className="flex flex-col gap-7 max-sm:gap-5">
@@ -512,6 +513,10 @@ function PlantSetupScreen({ defaultSection = "geral", saveBarPosition, ...shell 
     </AppShell>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const PlantSetupGeneral = withRef(PlantSetupGeneralImpl, "PlantSetupGeneral")
+const PlantSetupScreen = withRef(PlantSetupScreenImpl, "PlantSetupScreen")
 
 export { PlantSetupGeneral, PlantSetupScreen, pimental as pimentalSample }
 export type { PlantGeneralValues, PlantSetupGeneralProps, PlantSetupScreenProps }

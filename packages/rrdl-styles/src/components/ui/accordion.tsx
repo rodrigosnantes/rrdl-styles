@@ -3,6 +3,7 @@ import { Accordion as AccordionPrimitive } from "radix-ui"
 import { ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 type AccordionProps = Omit<
   React.ComponentProps<typeof AccordionPrimitive.Root>,
@@ -14,7 +15,7 @@ type AccordionProps = Omit<
 }
 
 /** `type="multiple"`: vários itens abertos ao mesmo tempo. Referência: `.acc` */
-function Accordion({ className, ...props }: AccordionProps) {
+function AccordionImpl({ className, ...props }: AccordionProps) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
@@ -25,7 +26,7 @@ function Accordion({ className, ...props }: AccordionProps) {
   )
 }
 
-function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+function AccordionItemImpl({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
@@ -41,7 +42,7 @@ interface AccordionTriggerProps extends React.ComponentProps<typeof AccordionPri
 }
 
 /** Referência: `.acc-btn`, `.sub`, `.chev2` */
-function AccordionTrigger({ className, subtitle, children, ...props }: AccordionTriggerProps) {
+function AccordionTriggerImpl({ className, subtitle, children, ...props }: AccordionTriggerProps) {
   return (
     <AccordionPrimitive.Header className="m-0 flex">
       <AccordionPrimitive.Trigger
@@ -73,7 +74,7 @@ function AccordionTrigger({ className, subtitle, children, ...props }: Accordion
 }
 
 /** Referência: `.acc-panel` */
-function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+function AccordionContentImpl({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
@@ -84,6 +85,12 @@ function AccordionContent({ className, children, ...props }: React.ComponentProp
     </AccordionPrimitive.Content>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Accordion = withRef(AccordionImpl, "Accordion")
+const AccordionItem = withRef(AccordionItemImpl, "AccordionItem")
+const AccordionTrigger = withRef(AccordionTriggerImpl, "AccordionTrigger")
+const AccordionContent = withRef(AccordionContentImpl, "AccordionContent")
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
 export type { AccordionProps, AccordionTriggerProps }

@@ -1,9 +1,10 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.kbd` */
-function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
+function KbdImpl({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
       data-slot="kbd"
@@ -16,5 +17,8 @@ function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Kbd = withRef(KbdImpl, "Kbd")
 
 export { Kbd }

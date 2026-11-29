@@ -1,4 +1,5 @@
 import * as React from "react"
+import { withRef } from "@/lib/with-ref"
 
 type Theme = "light" | "dark" | "system"
 type ResolvedTheme = "light" | "dark"
@@ -30,7 +31,7 @@ function getSystemTheme(): ResolvedTheme {
  * Aplica `.dark` no `<html>`, salva a escolha no localStorage e aceita "system".
  * Trocar o tema não recarrega a página: todos os tokens são variáveis CSS.
  */
-function ThemeProvider({
+function ThemeProviderImpl({
   children,
   defaultTheme = "system",
   storageKey = "rrdl-theme",
@@ -111,6 +112,9 @@ function useTheme(): ThemeContextValue {
     toggleTheme: () => apply(fallback === "dark" ? "light" : "dark"),
   }
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const ThemeProvider = withRef(ThemeProviderImpl, "ThemeProvider")
 
 export { ThemeProvider, useTheme }
 export type { Theme, ResolvedTheme, ThemeProviderProps, ThemeContextValue }

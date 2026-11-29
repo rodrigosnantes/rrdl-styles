@@ -33,6 +33,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { useTheme } from "@/components/patterns/theme-provider"
+import { withRef } from "@/lib/with-ref"
 
 interface NavItem {
   id: string
@@ -69,7 +70,7 @@ const defaultModules: NavModule[] = [
 ]
 
 /** Símbolo da marca exibido no topo da sidebar. */
-function BrandMark({ className }: { className?: string }) {
+function BrandMarkImpl({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
@@ -120,7 +121,7 @@ function ThemeToggle({ tooltipSide }: { tooltipSide?: "top" | "right" }) {
 }
 
 /** Sidebar da aplicação: 272px expandida, 76px recolhida, gaveta abaixo de 1024px. */
-function AppSidebar({
+function AppSidebarImpl({
   brandName = "RRDL",
   brandMark = <BrandMark />,
   modules = defaultModules,
@@ -258,6 +259,10 @@ function AppSidebar({
     </Sidebar>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const BrandMark = withRef(BrandMarkImpl, "BrandMark")
+const AppSidebar = withRef(AppSidebarImpl, "AppSidebar")
 
 export { AppSidebar, BrandMark, defaultModules }
 export type { AppSidebarProps, AppSidebarUser, NavModule, NavItem }

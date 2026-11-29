@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.card` — raio 18, p-6 (p-7 em configuração, p-5 no mobile). */
 const cardVariants = cva("rounded-3xl border border-border bg-card text-card-foreground", {
@@ -15,16 +16,16 @@ const cardVariants = cva("rounded-3xl border border-border bg-card text-card-for
   defaultVariants: { padding: "default" },
 })
 
-function Card({ className, padding, ...props }: React.ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
+function CardImpl({ className, padding, ...props }: React.ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
   return <div data-slot="card" className={cn(cardVariants({ padding }), className)} {...props} />
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+function CardHeaderImpl({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-header" className={cn("mb-4 flex flex-col", className)} {...props} />
 }
 
 /** H3: 16/600, tracking -0.01em. */
-function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
+function CardTitleImpl({ className, ...props }: React.ComponentProps<"h3">) {
   return (
     <h3
       data-slot="card-title"
@@ -34,15 +35,15 @@ function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
   )
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
+function CardDescriptionImpl({ className, ...props }: React.ComponentProps<"p">) {
   return <p data-slot="card-description" className={cn("mt-1.5 mb-0 text-[13px] text-muted-foreground", className)} {...props} />
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+function CardContentImpl({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-content" className={cn(className)} {...props} />
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+function CardFooterImpl({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-footer" className={cn("mt-4 flex items-center gap-2.5", className)} {...props} />
 }
 
@@ -57,7 +58,7 @@ interface SettingsCardProps extends Omit<React.ComponentProps<"section">, "title
  * Explicação à esquerda, campos à direita; empilha sozinho em telas estreitas.
  * Colunas: texto `flex-[1_1_220px] max-w-[300px]`, campos `flex-[999_1_380px]`.
  */
-function SettingsCard({ title, description, className, children, ...props }: SettingsCardProps) {
+function SettingsCardImpl({ title, description, className, children, ...props }: SettingsCardProps) {
   const titleId = React.useId()
   return (
     <section
@@ -96,7 +97,7 @@ interface StatTileProps extends Omit<React.ComponentProps<"div">, "title"> {
 }
 
 /** Referência: `.tile` */
-function StatTile({ label, value, status, mono, className, ...props }: StatTileProps) {
+function StatTileImpl({ label, value, status, mono, className, ...props }: StatTileProps) {
   return (
     <div
       data-slot="stat-tile"
@@ -130,7 +131,7 @@ interface ListItemProps extends Omit<React.ComponentProps<"div">, "title"> {
 }
 
 /** Referência: `.item`, `.item.hl`, `.badge-ico` */
-function ListItem({ icon, title, description, actions, highlight, className, ...props }: ListItemProps) {
+function ListItemImpl({ icon, title, description, actions, highlight, className, ...props }: ListItemProps) {
   return (
     <div
       data-slot="list-item"
@@ -175,7 +176,7 @@ interface EmptyStateProps extends Omit<React.ComponentProps<"div">, "title"> {
 }
 
 /** Referência: card centralizado com `.badge-ico` de 44px. */
-function EmptyState({ icon, title, description, action, className, ...props }: EmptyStateProps) {
+function EmptyStateImpl({ icon, title, description, action, className, ...props }: EmptyStateProps) {
   return (
     <div
       data-slot="empty-state"
@@ -200,7 +201,7 @@ function EmptyState({ icon, title, description, action, className, ...props }: E
 }
 
 /** Grade de cards sem breakpoint: `minmax(min(100%,260px),1fr)`. */
-function CardGrid({ className, ...props }: React.ComponentProps<"div">) {
+function CardGridImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-grid"
@@ -209,6 +210,19 @@ function CardGrid({ className, ...props }: React.ComponentProps<"div">) {
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Card = withRef(CardImpl, "Card")
+const CardHeader = withRef(CardHeaderImpl, "CardHeader")
+const CardTitle = withRef(CardTitleImpl, "CardTitle")
+const CardDescription = withRef(CardDescriptionImpl, "CardDescription")
+const CardContent = withRef(CardContentImpl, "CardContent")
+const CardFooter = withRef(CardFooterImpl, "CardFooter")
+const SettingsCard = withRef(SettingsCardImpl, "SettingsCard")
+const StatTile = withRef(StatTileImpl, "StatTile")
+const ListItem = withRef(ListItemImpl, "ListItem")
+const EmptyState = withRef(EmptyStateImpl, "EmptyState")
+const CardGrid = withRef(CardGridImpl, "CardGrid")
 
 export {
   Card,

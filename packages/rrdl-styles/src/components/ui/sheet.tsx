@@ -10,16 +10,17 @@ import {
   focusFirstField,
   overlayClasses,
 } from "@/components/ui/dialog"
+import { withRef } from "@/lib/with-ref"
 
-function Sheet(props: React.ComponentProps<typeof SheetPrimitive.Root>) {
+function SheetImpl(props: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
-function SheetTrigger(props: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
+function SheetTriggerImpl(props: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
-function SheetClose(props: React.ComponentProps<typeof SheetPrimitive.Close>) {
+function SheetCloseImpl(props: React.ComponentProps<typeof SheetPrimitive.Close>) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
 
@@ -54,7 +55,7 @@ interface SheetContentProps extends React.ComponentProps<typeof SheetPrimitive.C
  * formulários e detalhes longos que não cabem num Dialog de 460px. Monte com
  * `SheetHeader`, `SheetBody` e `SheetFooter`.
  */
-function SheetContent({ className, children, side = "right", onOpenAutoFocus, ...props }: SheetContentProps) {
+function SheetContentImpl({ className, children, side = "right", onOpenAutoFocus, ...props }: SheetContentProps) {
   return (
     <SheetPrimitive.Portal>
       <SheetPrimitive.Overlay data-slot="sheet-overlay" className={overlayClasses} />
@@ -81,7 +82,7 @@ interface SheetHeaderProps extends React.ComponentProps<"div"> {
   closeButton?: boolean
 }
 
-function SheetHeader({ className, closeButton = true, children, ...props }: SheetHeaderProps) {
+function SheetHeaderImpl({ className, closeButton = true, children, ...props }: SheetHeaderProps) {
   return (
     <div data-slot="sheet-header" className={cn("flex shrink-0 items-start gap-3 px-6 pt-6 pb-4 max-sm:px-5", className)} {...props}>
       <div className="min-w-0 flex-1">{children}</div>
@@ -97,7 +98,7 @@ function SheetHeader({ className, closeButton = true, children, ...props }: Shee
 }
 
 /** Área rolável entre cabeçalho e rodapé. */
-function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
+function SheetBodyImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-body"
@@ -108,7 +109,7 @@ function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** Rodapé fixo, ações à direita (mesma regra do Dialog: `secondary` + ação). */
-function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
+function SheetFooterImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
@@ -118,11 +119,11 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
+function SheetTitleImpl({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {
   return <SheetPrimitive.Title data-slot="sheet-title" className={cn(dialogTitleClasses, className)} {...props} />
 }
 
-function SheetDescription({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Description>) {
+function SheetDescriptionImpl({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Description>) {
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
@@ -131,6 +132,17 @@ function SheetDescription({ className, ...props }: React.ComponentProps<typeof S
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Sheet = withRef(SheetImpl, "Sheet")
+const SheetTrigger = withRef(SheetTriggerImpl, "SheetTrigger")
+const SheetClose = withRef(SheetCloseImpl, "SheetClose")
+const SheetContent = withRef(SheetContentImpl, "SheetContent")
+const SheetHeader = withRef(SheetHeaderImpl, "SheetHeader")
+const SheetBody = withRef(SheetBodyImpl, "SheetBody")
+const SheetFooter = withRef(SheetFooterImpl, "SheetFooter")
+const SheetTitle = withRef(SheetTitleImpl, "SheetTitle")
+const SheetDescription = withRef(SheetDescriptionImpl, "SheetDescription")
 
 export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetBody, SheetFooter, SheetTitle, SheetDescription }
 export type { SheetContentProps, SheetHeaderProps, SheetSide }

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { useIsBelowSidebarBreakpoint } from "@/hooks/use-media-query"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { withRef } from "@/lib/with-ref"
 
 /** Larguras da Proposta 2. */
 const SIDEBAR_WIDTH = "272px"
@@ -42,7 +43,7 @@ interface SidebarProviderProps extends React.ComponentProps<"div"> {
   forceMobile?: boolean
 }
 
-function SidebarProvider({
+function SidebarProviderImpl({
   defaultOpen = true,
   open: openProp,
   onOpenChange,
@@ -123,7 +124,7 @@ interface SidebarProps extends React.ComponentProps<"aside"> {
  * Expandida 272px, recolhida 76px (transição de 180ms), gaveta `Sheet` de 272px
  * abaixo de 1024px. Equivale ao `collapsible="icon"` do shadcn.
  */
-function Sidebar({ className, children, mobileTitle = "Menu", ...props }: SidebarProps) {
+function SidebarImpl({ className, children, mobileTitle = "Menu", ...props }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
 
   if (isMobile) {
@@ -161,15 +162,15 @@ function Sidebar({ className, children, mobileTitle = "Menu", ...props }: Sideba
 }
 
 /** Coluna de conteúdo ao lado da sidebar. */
-function SidebarInset({ className, ...props }: React.ComponentProps<"div">) {
+function SidebarInsetImpl({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="sidebar-inset" className={cn("flex min-w-0 flex-1 flex-col", className)} {...props} />
 }
 
-function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
+function SidebarHeaderImpl({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="sidebar-header" className={cn("flex h-16 shrink-0 items-center", className)} {...props} />
 }
 
-function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
+function SidebarContentImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-content"
@@ -179,7 +180,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
+function SidebarFooterImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-footer"
@@ -190,7 +191,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** Rótulo de grupo em Overline (11/600, caixa alta, tracking 0.08em). */
-function SidebarGroupLabel({ className, ...props }: React.ComponentProps<"div">) {
+function SidebarGroupLabelImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-group-label"
@@ -200,11 +201,11 @@ function SidebarGroupLabel({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
-function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
+function SidebarMenuImpl({ className, ...props }: React.ComponentProps<"ul">) {
   return <ul data-slot="sidebar-menu" className={cn("m-0 flex list-none flex-col gap-0.5 p-0", className)} {...props} />
 }
 
-function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
+function SidebarMenuItemImpl({ className, ...props }: React.ComponentProps<"li">) {
   return <li data-slot="sidebar-menu-item" className={cn("relative", className)} {...props} />
 }
 
@@ -218,7 +219,7 @@ interface SidebarMenuButtonProps extends React.ComponentProps<"button"> {
 }
 
 /** Item de módulo: h-10 px-3 rounded-md, ícone 18px + texto 14/500. */
-function SidebarMenuButton({
+function SidebarMenuButtonImpl({
   asChild,
   isActive,
   tooltip,
@@ -254,7 +255,7 @@ function SidebarMenuButton({
 }
 
 /** Lista de subitens com linha vertical de 1px à esquerda (`ml-5 pl-3`). */
-function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
+function SidebarMenuSubImpl({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu-sub"
@@ -264,7 +265,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   )
 }
 
-function SidebarMenuSubItem(props: React.ComponentProps<"li">) {
+function SidebarMenuSubItemImpl(props: React.ComponentProps<"li">) {
   return <li data-slot="sidebar-menu-sub-item" {...props} />
 }
 
@@ -274,7 +275,7 @@ interface SidebarMenuSubButtonProps extends React.ComponentProps<"a"> {
 }
 
 /** Subitem h-9 13px. Ativo: `bg-sidebar-accent` + `aria-current="page"`. */
-function SidebarMenuSubButton({ asChild, isActive, className, ...props }: SidebarMenuSubButtonProps) {
+function SidebarMenuSubButtonImpl({ asChild, isActive, className, ...props }: SidebarMenuSubButtonProps) {
   const Comp = asChild ? Slot.Root : "a"
   return (
     <Comp
@@ -293,6 +294,21 @@ function SidebarMenuSubButton({ asChild, isActive, className, ...props }: Sideba
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const SidebarProvider = withRef(SidebarProviderImpl, "SidebarProvider")
+const Sidebar = withRef(SidebarImpl, "Sidebar")
+const SidebarInset = withRef(SidebarInsetImpl, "SidebarInset")
+const SidebarHeader = withRef(SidebarHeaderImpl, "SidebarHeader")
+const SidebarContent = withRef(SidebarContentImpl, "SidebarContent")
+const SidebarFooter = withRef(SidebarFooterImpl, "SidebarFooter")
+const SidebarGroupLabel = withRef(SidebarGroupLabelImpl, "SidebarGroupLabel")
+const SidebarMenu = withRef(SidebarMenuImpl, "SidebarMenu")
+const SidebarMenuItem = withRef(SidebarMenuItemImpl, "SidebarMenuItem")
+const SidebarMenuButton = withRef(SidebarMenuButtonImpl, "SidebarMenuButton")
+const SidebarMenuSub = withRef(SidebarMenuSubImpl, "SidebarMenuSub")
+const SidebarMenuSubItem = withRef(SidebarMenuSubItemImpl, "SidebarMenuSubItem")
+const SidebarMenuSubButton = withRef(SidebarMenuSubButtonImpl, "SidebarMenuSubButton")
 
 export {
   SidebarProvider,

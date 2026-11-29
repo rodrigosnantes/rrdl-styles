@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /**
  * Classes do campo (`.inp`) compartilhadas por Input, Textarea, NativeSelect,
@@ -34,7 +35,7 @@ interface InputProps extends React.ComponentProps<"input"> {
   wrapperClassName?: string
 }
 
-function Input({ className, type = "text", mono, leading, trailing, wrapperClassName, ...props }: InputProps) {
+function InputImpl({ className, type = "text", mono, leading, trailing, wrapperClassName, ...props }: InputProps) {
   const input = (
     <input
       type={type}
@@ -75,6 +76,9 @@ function Input({ className, type = "text", mono, leading, trailing, wrapperClass
     </div>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Input = withRef(InputImpl, "Input")
 
 export { Input, inputBaseClasses, inputOpenClasses }
 export type { InputProps }

@@ -3,12 +3,13 @@ import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui"
 import { ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /**
  * Navegação horizontal com painéis (sites, portais, cabeçalhos de módulo).
  * Dentro do app, a navegação principal continua sendo a AppSidebar.
  */
-function NavigationMenu({
+function NavigationMenuImpl({
   className,
   children,
   viewport = true,
@@ -27,7 +28,7 @@ function NavigationMenu({
   )
 }
 
-function NavigationMenuList({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.List>) {
+function NavigationMenuListImpl({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.List>) {
   return (
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
@@ -37,7 +38,7 @@ function NavigationMenuList({ className, ...props }: React.ComponentProps<typeof
   )
 }
 
-function NavigationMenuItem({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Item>) {
+function NavigationMenuItemImpl({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Item>) {
   return <NavigationMenuPrimitive.Item data-slot="navigation-menu-item" className={cn("relative", className)} {...props} />
 }
 
@@ -51,7 +52,7 @@ const navigationMenuTriggerStyle = cn(
   "disabled:pointer-events-none disabled:opacity-45"
 )
 
-function NavigationMenuTrigger({
+function NavigationMenuTriggerImpl({
   className,
   children,
   ...props
@@ -73,7 +74,7 @@ function NavigationMenuTrigger({
   )
 }
 
-function NavigationMenuContent({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Content>) {
+function NavigationMenuContentImpl({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Content>) {
   return (
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
@@ -88,7 +89,7 @@ function NavigationMenuContent({ className, ...props }: React.ComponentProps<typ
 }
 
 /** Painel flutuante: mesmo visual do Popover (raio 14, borda, sombra lg), 8px abaixo. */
-function NavigationMenuViewport({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>) {
+function NavigationMenuViewportImpl({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>) {
   return (
     <div className="absolute top-full left-0 z-50 flex justify-center">
       <NavigationMenuPrimitive.Viewport
@@ -107,7 +108,7 @@ function NavigationMenuViewport({ className, ...props }: React.ComponentProps<ty
 }
 
 /** Link dentro do painel. Ativo (`active`): tinta da marca, como a rota ativa da sidebar. */
-function NavigationMenuLink({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Link>) {
+function NavigationMenuLinkImpl({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Link>) {
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
@@ -129,7 +130,7 @@ interface NavigationMenuCardLinkProps extends Omit<React.ComponentProps<typeof N
 }
 
 /** Link com ícone (quadrado 36px, como no ListItem), título 14/600 e descrição 13. */
-function NavigationMenuCardLink({ title, description, icon, className, ...props }: NavigationMenuCardLinkProps) {
+function NavigationMenuCardLinkImpl({ title, description, icon, className, ...props }: NavigationMenuCardLinkProps) {
   return (
     <NavigationMenuLink className={cn("flex-row items-start gap-3", className)} {...props}>
       {icon != null ? (
@@ -152,7 +153,7 @@ function NavigationMenuCardLink({ title, description, icon, className, ...props 
   )
 }
 
-function NavigationMenuIndicator({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Indicator>) {
+function NavigationMenuIndicatorImpl({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.Indicator>) {
   return (
     <NavigationMenuPrimitive.Indicator
       data-slot="navigation-menu-indicator"
@@ -163,6 +164,17 @@ function NavigationMenuIndicator({ className, ...props }: React.ComponentProps<t
     </NavigationMenuPrimitive.Indicator>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const NavigationMenu = withRef(NavigationMenuImpl, "NavigationMenu")
+const NavigationMenuList = withRef(NavigationMenuListImpl, "NavigationMenuList")
+const NavigationMenuItem = withRef(NavigationMenuItemImpl, "NavigationMenuItem")
+const NavigationMenuTrigger = withRef(NavigationMenuTriggerImpl, "NavigationMenuTrigger")
+const NavigationMenuContent = withRef(NavigationMenuContentImpl, "NavigationMenuContent")
+const NavigationMenuViewport = withRef(NavigationMenuViewportImpl, "NavigationMenuViewport")
+const NavigationMenuLink = withRef(NavigationMenuLinkImpl, "NavigationMenuLink")
+const NavigationMenuCardLink = withRef(NavigationMenuCardLinkImpl, "NavigationMenuCardLink")
+const NavigationMenuIndicator = withRef(NavigationMenuIndicatorImpl, "NavigationMenuIndicator")
 
 export {
   NavigationMenu,

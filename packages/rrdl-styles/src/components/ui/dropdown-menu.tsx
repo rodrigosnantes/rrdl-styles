@@ -14,21 +14,22 @@ import {
   menuSubContentClasses,
   menuSubTriggerClasses,
 } from "@/components/ui/menu-styles"
+import { withRef } from "@/lib/with-ref"
 
-function DropdownMenu(props: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
+function DropdownMenuImpl(props: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
 }
 
-function DropdownMenuTrigger(props: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+function DropdownMenuTriggerImpl(props: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
   return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
 }
 
-function DropdownMenuGroup(props: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
+function DropdownMenuGroupImpl(props: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
   return <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
 }
 
 /** Referência: `.menu.w` — 220px, p-1.5, raio 12, sombra lg. */
-function DropdownMenuContent({
+function DropdownMenuContentImpl({
   className,
   sideOffset = 6,
   align = "start",
@@ -48,7 +49,7 @@ function DropdownMenuContent({
 }
 
 /** Referência: `.opt`, `.opt.danger` */
-function DropdownMenuItem({
+function DropdownMenuItemImpl({
   className,
   variant = "default",
   ...props
@@ -63,7 +64,7 @@ function DropdownMenuItem({
   )
 }
 
-function DropdownMenuCheckboxItem({
+function DropdownMenuCheckboxItemImpl({
   className,
   children,
   ...props
@@ -82,11 +83,11 @@ function DropdownMenuCheckboxItem({
   )
 }
 
-function DropdownMenuRadioGroup(props: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {
+function DropdownMenuRadioGroupImpl(props: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {
   return <DropdownMenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />
 }
 
-function DropdownMenuRadioItem({
+function DropdownMenuRadioItemImpl({
   className,
   children,
   ...props
@@ -105,11 +106,11 @@ function DropdownMenuRadioItem({
   )
 }
 
-function DropdownMenuSub(props: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
+function DropdownMenuSubImpl(props: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
   return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />
 }
 
-function DropdownMenuSubTrigger({
+function DropdownMenuSubTriggerImpl({
   className,
   children,
   ...props
@@ -126,7 +127,7 @@ function DropdownMenuSubTrigger({
   )
 }
 
-function DropdownMenuSubContent({
+function DropdownMenuSubContentImpl({
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
@@ -142,12 +143,12 @@ function DropdownMenuSubContent({
   )
 }
 
-function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Label>) {
+function DropdownMenuLabelImpl({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Label>) {
   return <DropdownMenuPrimitive.Label data-slot="dropdown-menu-label" className={cn(menuLabelClasses, className)} {...props} />
 }
 
 /** Referência: `.sep` — 1px, margem 4px 2px. */
-function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
+function DropdownMenuSeparatorImpl({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
   return (
     <DropdownMenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
@@ -158,9 +159,25 @@ function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typ
 }
 
 /** Atalho à direita do item, em `Kbd`. */
-function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"kbd">) {
+function DropdownMenuShortcutImpl({ className, ...props }: React.ComponentProps<"kbd">) {
   return <Kbd data-slot="dropdown-menu-shortcut" className={cn("ml-auto", className)} {...props} />
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const DropdownMenu = withRef(DropdownMenuImpl, "DropdownMenu")
+const DropdownMenuTrigger = withRef(DropdownMenuTriggerImpl, "DropdownMenuTrigger")
+const DropdownMenuGroup = withRef(DropdownMenuGroupImpl, "DropdownMenuGroup")
+const DropdownMenuContent = withRef(DropdownMenuContentImpl, "DropdownMenuContent")
+const DropdownMenuItem = withRef(DropdownMenuItemImpl, "DropdownMenuItem")
+const DropdownMenuCheckboxItem = withRef(DropdownMenuCheckboxItemImpl, "DropdownMenuCheckboxItem")
+const DropdownMenuRadioGroup = withRef(DropdownMenuRadioGroupImpl, "DropdownMenuRadioGroup")
+const DropdownMenuRadioItem = withRef(DropdownMenuRadioItemImpl, "DropdownMenuRadioItem")
+const DropdownMenuSub = withRef(DropdownMenuSubImpl, "DropdownMenuSub")
+const DropdownMenuSubTrigger = withRef(DropdownMenuSubTriggerImpl, "DropdownMenuSubTrigger")
+const DropdownMenuSubContent = withRef(DropdownMenuSubContentImpl, "DropdownMenuSubContent")
+const DropdownMenuLabel = withRef(DropdownMenuLabelImpl, "DropdownMenuLabel")
+const DropdownMenuSeparator = withRef(DropdownMenuSeparatorImpl, "DropdownMenuSeparator")
+const DropdownMenuShortcut = withRef(DropdownMenuShortcutImpl, "DropdownMenuShortcut")
 
 export {
   DropdownMenu,

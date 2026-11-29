@@ -3,8 +3,9 @@ import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { choiceBaseClasses } from "@/components/ui/checkbox"
+import { withRef } from "@/lib/with-ref"
 
-function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
+function RadioGroupImpl({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
   return (
     <RadioGroupPrimitive.Root
       data-slot="radio-group"
@@ -15,7 +16,7 @@ function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGr
 }
 
 /** Referência: `.rd` — miolo branco de 8px quando marcado. */
-function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
+function RadioGroupItemImpl({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
   return (
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
@@ -30,5 +31,9 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
     </RadioGroupPrimitive.Item>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const RadioGroup = withRef(RadioGroupImpl, "RadioGroup")
+const RadioGroupItem = withRef(RadioGroupItemImpl, "RadioGroupItem")
 
 export { RadioGroup, RadioGroupItem }

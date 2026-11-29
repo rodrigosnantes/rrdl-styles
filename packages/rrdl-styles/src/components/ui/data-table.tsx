@@ -16,6 +16,7 @@ import {
   TableRow,
   TableToolbar,
 } from "@/components/ui/table"
+import { withRef } from "@/lib/with-ref"
 
 interface DataTableColumn<T> {
   id: string
@@ -64,7 +65,7 @@ interface DataTableProps<T> {
 }
 
 /** Tabela completa: barra, seleção, ações, estado vazio e paginação. */
-function DataTable<T>({
+function DataTableImpl<T>({
   data,
   columns,
   getRowId,
@@ -259,6 +260,9 @@ function DataTable<T>({
     </TableCard>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const DataTable = withRef(DataTableImpl, "DataTable")
 
 export { DataTable }
 export type { DataTableProps, DataTableColumn, DataTableEmpty }

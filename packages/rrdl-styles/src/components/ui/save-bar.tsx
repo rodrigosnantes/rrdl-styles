@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { withRef } from "@/lib/with-ref"
 
 interface SaveBarProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** Número de alterações não salvas. A barra só aparece quando > 0. */
@@ -20,7 +21,7 @@ function pluralize(count: number) {
 }
 
 /** Barra de "N alterações não salvas". Referência: `.savebar`. */
-function SaveBar({
+function SaveBarImpl({
   count,
   onSave,
   onDiscard,
@@ -60,6 +61,9 @@ function SaveBar({
     </div>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const SaveBar = withRef(SaveBarImpl, "SaveBar")
 
 export { SaveBar }
 export type { SaveBarProps }

@@ -35,6 +35,10 @@ Um único import no seu CSS principal traz Tailwind, fontes e tokens, e faz o Ta
 
 Com isso, o seu próprio código ganha as mesmas utilitárias da biblioteca — `bg-card`, `text-muted-foreground`, `rounded-hero`, `shadow-lg` — sem `tailwind.config`.
 
+### App com Tailwind CSS v3
+
+Se o app já tem o próprio Tailwind v3 (comum em microfrontends), use o preset `rrdl-styles/tailwind-preset` e importe `rrdl-styles/tokens.css`. O passo a passo está em [Tailwind v3 e microfrontends](/guia/tailwind-v3).
+
 <Callout variant="danger" title="Não combine os dois">
   Use `tailwind.css` **ou** `styles.css`. Importar os dois duplica o reset e as classes.
 </Callout>
@@ -59,6 +63,8 @@ export function App() {
 | `rrdl-styles/styles.css` | CSS compilado (app sem Tailwind) |
 | `rrdl-styles/fonts.css` | fontes Geist e Geist Mono |
 | `rrdl-styles/tailwind.css` | entrada para Tailwind v4 |
-| `rrdl-styles/styles/tokens.css` | só os tokens e o `@theme inline`, para quem monta o próprio CSS |
+| `rrdl-styles/theme.css` | tokens e `@theme inline` (Tailwind v4), para quem monta o próprio CSS |
+| `rrdl-styles/tailwind-preset` | preset para Tailwind v3 |
+| `rrdl-styles/tokens.css` | só as variáveis CSS (`:root` e `.dark`), para usar com o preset |
 
 Agora siga para a [Configuração](/guia/configuracao) para ativar tema, tooltips e toasts.

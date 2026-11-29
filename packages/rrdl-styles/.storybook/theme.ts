@@ -2,7 +2,7 @@ import { create } from "storybook/theming"
 
 /**
  * Temas do Storybook (manager e páginas de documentação) com a marca do
- * rrdl-styles. Os valores repetem os tokens de `src/styles/tokens.css` porque o
+ * rrdl-styles. Os valores repetem os tokens de `src/styles/variables.css` porque o
  * tema do Storybook não lê variáveis CSS.
  */
 const fontBase = '"Geist Variable", "Geist", "Inter", system-ui, sans-serif'

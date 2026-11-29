@@ -5,9 +5,10 @@ import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { StatTile, type StatStatus } from "@/components/ui/card"
+import { withRef } from "@/lib/with-ref"
 
 /** Curvas de nível decorativas (canto superior direito). */
-function ContourLines({ className }: { className?: string }) {
+function ContourLinesImpl({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -54,7 +55,7 @@ interface PlantHeroProps extends Omit<React.ComponentProps<"section">, "title"> 
 }
 
 /** Cabeçalho da usina (Proposta 2): raio 20, curvas de nível, chips, ações e StatTiles. */
-function PlantHero({
+function PlantHeroImpl({
   name,
   type,
   tags = [],
@@ -129,6 +130,10 @@ function PlantHero({
     </section>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const ContourLines = withRef(ContourLinesImpl, "ContourLines")
+const PlantHero = withRef(PlantHeroImpl, "PlantHero")
 
 export { PlantHero, ContourLines }
 export type { PlantHeroProps, PlantHeroStat }

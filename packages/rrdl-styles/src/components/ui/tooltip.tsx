@@ -3,13 +3,14 @@ import { Tooltip as TooltipPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button, type ButtonProps } from "@/components/ui/button"
+import { withRef } from "@/lib/with-ref"
 
-function TooltipProvider({ delayDuration = 300, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
+function TooltipProviderImpl({ delayDuration = 300, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delayDuration={delayDuration} {...props} />
 }
 
 /** Funciona sozinho: inclui o próprio Provider (delay 300ms). */
-function Tooltip(props: React.ComponentProps<typeof TooltipPrimitive.Root>) {
+function TooltipImpl(props: React.ComponentProps<typeof TooltipPrimitive.Root>) {
   return (
     <TooltipProvider>
       <TooltipPrimitive.Root data-slot="tooltip" {...props} />
@@ -17,7 +18,7 @@ function Tooltip(props: React.ComponentProps<typeof TooltipPrimitive.Root>) {
   )
 }
 
-function TooltipTrigger(props: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
+function TooltipTriggerImpl(props: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
@@ -27,7 +28,7 @@ interface TooltipContentProps extends React.ComponentProps<typeof TooltipPrimiti
 }
 
 /** Referência: `.tt`, `.tt.b`, `.tt.r`, `.tt.wide` */
-function TooltipContent({ className, sideOffset = 8, wide, children, ...props }: TooltipContentProps) {
+function TooltipContentImpl({ className, sideOffset = 8, wide, children, ...props }: TooltipContentProps) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
@@ -58,7 +59,7 @@ interface IconButtonProps extends Omit<ButtonProps, "aria-label" | "size"> {
 }
 
 /** Botão só com ícone: sempre tem `aria-label` e Tooltip (hover e foco). */
-function IconButton({ label, size = "icon", tooltipSide = "top", tooltip, variant = "ghost", ...props }: IconButtonProps) {
+function IconButtonImpl({ label, size = "icon", tooltipSide = "top", tooltip, variant = "ghost", ...props }: IconButtonProps) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -68,6 +69,13 @@ function IconButton({ label, size = "icon", tooltipSide = "top", tooltip, varian
     </Tooltip>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const TooltipProvider = withRef(TooltipProviderImpl, "TooltipProvider")
+const Tooltip = withRef(TooltipImpl, "Tooltip")
+const TooltipTrigger = withRef(TooltipTriggerImpl, "TooltipTrigger")
+const TooltipContent = withRef(TooltipContentImpl, "TooltipContent")
+const IconButton = withRef(IconButtonImpl, "IconButton")
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, IconButton }
 export type { IconButtonProps, TooltipContentProps }

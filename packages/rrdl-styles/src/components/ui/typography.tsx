@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /** Escala tipográfica (seção 3.3). */
 const typography = {
@@ -34,10 +35,13 @@ type TextProps<T extends React.ElementType = "p"> = {
   as?: T
 } & Omit<React.ComponentProps<T>, "as">
 
-function Text<T extends React.ElementType = "p">({ variant = "body", as, className, ...props }: TextProps<T>) {
+function TextImpl<T extends React.ElementType = "p">({ variant = "body", as, className, ...props }: TextProps<T>) {
   const Comp = (as ?? defaultTag[variant]) as React.ElementType
   return <Comp data-slot="text" className={cn("m-0", typography[variant], className)} {...props} />
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Text = withRef(TextImpl, "Text")
 
 export { Text, typography }
 export type { TypographyVariant, TextProps }

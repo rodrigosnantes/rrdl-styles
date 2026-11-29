@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.chip`, `.chip-*` */
 const badgeVariants = cva(
@@ -37,7 +38,7 @@ interface BadgeProps extends React.ComponentProps<"span">, VariantProps<typeof b
   removeLabel?: string
 }
 
-function Badge({ className, variant, size, dot, onRemove, removeLabel, children, ...props }: BadgeProps) {
+function BadgeImpl({ className, variant, size, dot, onRemove, removeLabel, children, ...props }: BadgeProps) {
   const label = removeLabel ?? (typeof children === "string" ? `Remover ${children}` : "Remover")
   return (
     <span data-slot="badge" className={cn(badgeVariants({ variant, size }), className)} {...props}>
@@ -87,7 +88,7 @@ interface FilterChipProps extends Omit<React.ComponentProps<"button">, "onChange
   activeVariant?: "brand" | "inverse"
 }
 
-function FilterChip({
+function FilterChipImpl({
   className,
   pressed = false,
   onPressedChange,
@@ -110,6 +111,10 @@ function FilterChip({
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Badge = withRef(BadgeImpl, "Badge")
+const FilterChip = withRef(FilterChipImpl, "FilterChip")
 
 export { Badge, badgeVariants, FilterChip, filterChipVariants }
 export type { BadgeProps, FilterChipProps }

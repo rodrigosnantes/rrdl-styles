@@ -33,9 +33,17 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./tailwind-preset": {
+      "types": "./dist/tailwind-preset.d.ts",
+      "import": "./dist/tailwind-preset.js",
+      "require": "./dist/tailwind-preset.cjs"
+    },
     "./styles.css": "./dist/styles.css",
+    "./components.css": "./dist/components.css",
     "./fonts.css": "./dist/styles/fonts.css",
     "./tailwind.css": "./dist/styles/globals.css",
+    "./theme.css": "./dist/styles/tokens.css",
+    "./tokens.css": "./dist/styles/variables.css",
     "./styles/globals.css": "./dist/styles/globals.css",
     "./styles/tokens.css": "./dist/styles/tokens.css",
     "./package.json": "./package.json"
@@ -51,7 +59,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vite build && npm run build:css",
+    "build": "vite build && vite build -c vite.preset.config.ts && npm run build:css",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint src",
     "test": "vitest run",
@@ -59,12 +67,12 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "storybook:preview": "vite preview --outDir storybook-static --port 6007 --strictPort",
-    "build:css": "tailwindcss -i src/styles/standalone.css -o dist/styles.css --minify",
+    "build:css": "node scripts/tailwind-v4.mjs -i src/styles/standalone.css -o dist/styles.css --minify && node scripts/tailwind-v4.mjs -i src/styles/components.css -o dist/components.css --minify && node scripts/build-components-css.mjs dist/components.css dist/components.css",
     "prepublishOnly": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
   "peerDependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
@@ -101,8 +109,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
     "jsdom": "^31.0.1",
+    "postcss": "^8.5.6",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.3.5",
+    "tailwindcss-v3": "npm:tailwindcss@^3.4.19",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
     "vite": "^8.4.0",

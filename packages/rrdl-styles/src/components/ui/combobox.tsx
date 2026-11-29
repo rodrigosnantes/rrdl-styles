@@ -7,6 +7,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { inputBaseClasses, inputOpenClasses } from "@/components/ui/input"
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
+import { withRef } from "@/lib/with-ref"
 
 interface ComboboxOption {
   value: string
@@ -132,7 +133,7 @@ function ComboboxList({
                         "data-[checked]:bg-brand-tint data-[checked]:font-semibold data-[checked]:text-brand-text",
                         "data-[checked]:data-[selected=true]:bg-brand-tint data-[checked]:data-[selected=true]:text-brand-text",
                         // Item marcado E ativo pelo teclado: anel interno para não sumir entre os marcados.
-                        "data-[checked]:data-[selected=true]:shadow-[inset_0_0_0_1.5px_var(--primary)]"
+                        "data-[checked]:data-[selected=true]:shadow-[inset_0_0_0_1.5px_var(--rrdl-primary)]"
                       )}
                     >
                       <span className="min-w-0">
@@ -162,7 +163,7 @@ const popoverClasses = "w-(--radix-popover-trigger-width) min-w-[220px] overflow
  * filtrável (Popover + Command). Use quando a lista é longa demais para um
  * Select (ex.: fusos horários, usinas, cidades).
  */
-function Combobox(props: ComboboxProps) {
+function ComboboxImpl(props: ComboboxProps) {
   const {
     options,
     value: valueProp,
@@ -264,7 +265,7 @@ function Combobox(props: ComboboxProps) {
  * Autocomplete de múltipla escolha: as escolhidas viram chips `brand`
  * removíveis dentro do campo; a lista continua aberta entre as escolhas.
  */
-function MultiCombobox(props: MultiComboboxProps) {
+function MultiComboboxImpl(props: MultiComboboxProps) {
   const {
     options,
     value: valueProp,
@@ -380,6 +381,10 @@ function MultiCombobox(props: MultiComboboxProps) {
     </Popover>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Combobox = withRef(ComboboxImpl, "Combobox")
+const MultiCombobox = withRef(MultiComboboxImpl, "MultiCombobox")
 
 export { Combobox, MultiCombobox }
 export type { ComboboxOption, ComboboxProps, MultiComboboxProps }

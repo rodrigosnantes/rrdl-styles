@@ -3,6 +3,7 @@ import { Avatar as AvatarPrimitive } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.av`, `.av-xs|sm|lg|xl`, `.av-neutral`, `.av-inv`, `.av-sq` */
 const avatarVariants = cva(
@@ -46,7 +47,7 @@ interface AvatarProps
   children?: React.ReactNode
 }
 
-function Avatar({ size, color, shape, src, name, status, className, children, ...props }: AvatarProps) {
+function AvatarImpl({ size, color, shape, src, name, status, className, children, ...props }: AvatarProps) {
   const label = name ? (status ? `${name}, ${statusLabel[status]}` : name) : undefined
   return (
     <span
@@ -86,7 +87,7 @@ interface AvatarGroupProps extends React.ComponentProps<"div"> {
 }
 
 /** Referência: `.av-group` — sobreposição de -8px e anel de 2px na cor do card. */
-function AvatarGroup({ className, children, extra, size = "sm", ...props }: AvatarGroupProps) {
+function AvatarGroupImpl({ className, children, extra, size = "sm", ...props }: AvatarGroupProps) {
   return (
     <div
       data-slot="avatar-group"
@@ -106,6 +107,10 @@ function AvatarGroup({ className, children, extra, size = "sm", ...props }: Avat
     </div>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Avatar = withRef(AvatarImpl, "Avatar")
+const AvatarGroup = withRef(AvatarGroupImpl, "AvatarGroup")
 
 export { Avatar, AvatarGroup, avatarVariants }
 export type { AvatarProps, AvatarGroupProps }

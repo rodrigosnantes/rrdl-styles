@@ -6,7 +6,7 @@ Obrigado por contribuir. Este guia explica como o projeto está organizado e o q
 
 O rrdl-styles é a tradução de um design já definido, não um trabalho criativo:
 
-1. **Não invente valores.** Cores, raios, tamanhos, sombras e espaçamentos vêm só dos tokens em [`src/styles/tokens.css`](packages/rrdl-styles/src/styles/tokens.css). Se faltar um token, discuta antes de criar.
+1. **Não invente valores.** Cores, raios, tamanhos, sombras e espaçamentos vêm só dos tokens em [`src/styles/variables.css`](packages/rrdl-styles/src/styles/variables.css) (valores) e [`src/styles/tokens.css`](packages/rrdl-styles/src/styles/tokens.css) (`@theme inline`; se criar um token de cor, acrescente-o também em `src/tailwind-preset.ts` — um teste confere). Se faltar um token, discuta antes de criar.
 2. **Bordas de 1px em vez de sombras.** Sombra (`shadow-lg`) só em elementos flutuantes: menus, popovers, dialogs, toasts.
 3. **Um único azul de destaque.** Verde, âmbar e vermelho são só para status.
 4. **Sem gradientes, sem emojis, ícones de traço** (`lucide-react`, `strokeWidth` 1.75).

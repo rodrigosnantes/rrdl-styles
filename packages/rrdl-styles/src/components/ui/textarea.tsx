@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { inputBaseClasses } from "@/components/ui/input"
+import { withRef } from "@/lib/with-ref"
 
 interface TextareaProps extends React.ComponentProps<"textarea"> {
   /** Mostra "N/máx." abaixo, à direita. Requer `maxLength`. */
@@ -14,7 +15,7 @@ interface TextareaProps extends React.ComponentProps<"textarea"> {
 }
 
 /** Referência: `textarea.inp` — mesmo campo do Input, min-h 104px, py-3. */
-function Textarea({ className, showCount, autoResize, maxLength, onChange, value, defaultValue, ...props }: TextareaProps) {
+function TextareaImpl({ className, showCount, autoResize, maxLength, onChange, value, defaultValue, ...props }: TextareaProps) {
   const [innerLength, setInnerLength] = React.useState(() => String(defaultValue ?? "").length)
   const length = value != null ? String(value).length : innerLength
 
@@ -54,6 +55,9 @@ function Textarea({ className, showCount, autoResize, maxLength, onChange, value
     </div>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Textarea = withRef(TextareaImpl, "Textarea")
 
 export { Textarea }
 export type { TextareaProps }

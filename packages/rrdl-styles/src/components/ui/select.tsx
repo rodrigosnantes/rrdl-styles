@@ -4,16 +4,17 @@ import { Check, ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { inputBaseClasses, inputOpenClasses } from "@/components/ui/input"
+import { withRef } from "@/lib/with-ref"
 
-function Select(props: React.ComponentProps<typeof SelectPrimitive.Root>) {
+function SelectImpl(props: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
 }
 
-function SelectGroup(props: React.ComponentProps<typeof SelectPrimitive.Group>) {
+function SelectGroupImpl(props: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />
 }
 
-function SelectValue(props: React.ComponentProps<typeof SelectPrimitive.Value>) {
+function SelectValueImpl(props: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />
 }
 
@@ -21,7 +22,7 @@ function SelectValue(props: React.ComponentProps<typeof SelectPrimitive.Value>) 
  * Gatilho idêntico ao Input (`.inp.trigger`). Aberto: estilo de foco e
  * chevron girado 180°.
  */
-function SelectTrigger({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
+function SelectTriggerImpl({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -48,7 +49,7 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
 }
 
 /** Referência: `.menu` — p-1.5, raio 12, sombra lg, 6px abaixo do gatilho. */
-function SelectContent({
+function SelectContentImpl({
   className,
   children,
   position = "popper",
@@ -77,7 +78,7 @@ function SelectContent({
 }
 
 /** Referência: `.opt`, `.opt.on` (Check à direita). */
-function SelectItem({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {
+function SelectItemImpl({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
@@ -85,7 +86,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
         "relative flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-sm px-2.5 text-sm text-foreground-2 outline-none select-none",
         "data-[highlighted]:bg-muted data-[highlighted]:text-foreground",
         "data-[state=checked]:bg-brand-tint data-[state=checked]:font-semibold data-[state=checked]:text-brand-text",
-        "data-[state=checked]:data-[highlighted]:shadow-[inset_0_0_0_1.5px_var(--primary)]",
+        "data-[state=checked]:data-[highlighted]:shadow-[inset_0_0_0_1.5px_var(--rrdl-primary)]",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
         className
       )}
@@ -99,7 +100,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
   )
 }
 
-function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
+function SelectLabelImpl({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
   return (
     <SelectPrimitive.Label
       data-slot="select-label"
@@ -109,8 +110,18 @@ function SelectLabel({ className, ...props }: React.ComponentProps<typeof Select
   )
 }
 
-function SelectSeparator({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
+function SelectSeparatorImpl({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
   return <SelectPrimitive.Separator data-slot="select-separator" className={cn("mx-0.5 my-1 h-px bg-border", className)} {...props} />
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Select = withRef(SelectImpl, "Select")
+const SelectGroup = withRef(SelectGroupImpl, "SelectGroup")
+const SelectValue = withRef(SelectValueImpl, "SelectValue")
+const SelectTrigger = withRef(SelectTriggerImpl, "SelectTrigger")
+const SelectContent = withRef(SelectContentImpl, "SelectContent")
+const SelectItem = withRef(SelectItemImpl, "SelectItem")
+const SelectLabel = withRef(SelectLabelImpl, "SelectLabel")
+const SelectSeparator = withRef(SelectSeparatorImpl, "SelectSeparator")
 
 export { Select, SelectGroup, SelectValue, SelectTrigger, SelectContent, SelectItem, SelectLabel, SelectSeparator }

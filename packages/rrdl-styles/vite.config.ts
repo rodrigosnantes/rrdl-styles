@@ -28,7 +28,7 @@ export default defineConfig({
       name: "rrdl-copy-styles",
       closeBundle() {
         mkdirSync("dist/styles", { recursive: true })
-        for (const f of ["globals.css", "tokens.css", "fonts.css"]) {
+        for (const f of ["globals.css", "tokens.css", "variables.css", "fonts.css"]) {
           copyFileSync(`src/styles/${f}`, `dist/styles/${f}`)
         }
       },

@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.spin` — borda 2px na cor do texto com a lateral direita transparente, 0,8s. */
 const spinnerVariants = cva(
@@ -28,7 +29,7 @@ interface SpinnerProps extends Omit<React.ComponentProps<"span">, "children">, V
 }
 
 /** Indicador de carregamento. Herda a cor do texto: use `text-primary`, `text-icon`… */
-function Spinner({ className, size, label, ...props }: SpinnerProps) {
+function SpinnerImpl({ className, size, label, ...props }: SpinnerProps) {
   return (
     <span
       data-slot="spinner"
@@ -40,6 +41,9 @@ function Spinner({ className, size, label, ...props }: SpinnerProps) {
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Spinner = withRef(SpinnerImpl, "Spinner")
 
 export { Spinner, spinnerVariants }
 export type { SpinnerProps }

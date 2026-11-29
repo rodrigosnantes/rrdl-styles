@@ -11,17 +11,18 @@ import {
   dialogTitleClasses,
   overlayClasses,
 } from "@/components/ui/dialog"
+import { withRef } from "@/lib/with-ref"
 
 /** Para confirmações irreversíveis (ex.: "Excluir CAV anterior?"). */
-function AlertDialog(props: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
+function AlertDialogImpl(props: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
 }
 
-function AlertDialogTrigger(props: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
+function AlertDialogTriggerImpl(props: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
   return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
 }
 
-function AlertDialogContent({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
+function AlertDialogContentImpl({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
   return (
     <AlertDialogPrimitive.Portal>
       <AlertDialogPrimitive.Overlay data-slot="alert-dialog-overlay" className={overlayClasses} />
@@ -34,7 +35,7 @@ function AlertDialogContent({ className, ...props }: React.ComponentProps<typeof
   )
 }
 
-function AlertDialogHeader({
+function AlertDialogHeaderImpl({
   className,
   icon,
   children,
@@ -48,11 +49,11 @@ function AlertDialogHeader({
   )
 }
 
-function AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
+function AlertDialogTitleImpl({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
   return <AlertDialogPrimitive.Title data-slot="alert-dialog-title" className={cn(dialogTitleClasses, className)} {...props} />
 }
 
-function AlertDialogDescription({
+function AlertDialogDescriptionImpl({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
@@ -66,7 +67,7 @@ function AlertDialogDescription({
 }
 
 /** Ação principal: `destructive` por padrão. */
-function AlertDialogAction({
+function AlertDialogActionImpl({
   variant = "destructive",
   children,
   ...props
@@ -79,7 +80,7 @@ function AlertDialogAction({
 }
 
 /** "Cancelar" em `secondary`. */
-function AlertDialogCancel({ children = "Cancelar", ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {
+function AlertDialogCancelImpl({ children = "Cancelar", ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {
   return (
     <AlertDialogPrimitive.Cancel asChild {...props}>
       <Button variant="secondary">{children}</Button>
@@ -89,6 +90,16 @@ function AlertDialogCancel({ children = "Cancelar", ...props }: React.ComponentP
 
 const AlertDialogFooter = DialogFooter
 const AlertDialogIcon = DialogIcon
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const AlertDialog = withRef(AlertDialogImpl, "AlertDialog")
+const AlertDialogTrigger = withRef(AlertDialogTriggerImpl, "AlertDialogTrigger")
+const AlertDialogContent = withRef(AlertDialogContentImpl, "AlertDialogContent")
+const AlertDialogHeader = withRef(AlertDialogHeaderImpl, "AlertDialogHeader")
+const AlertDialogTitle = withRef(AlertDialogTitleImpl, "AlertDialogTitle")
+const AlertDialogDescription = withRef(AlertDialogDescriptionImpl, "AlertDialogDescription")
+const AlertDialogAction = withRef(AlertDialogActionImpl, "AlertDialogAction")
+const AlertDialogCancel = withRef(AlertDialogCancelImpl, "AlertDialogCancel")
 
 export {
   AlertDialog,

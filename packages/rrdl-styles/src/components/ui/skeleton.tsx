@@ -1,13 +1,14 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 /**
  * Bloco de carregamento em `muted` pulsando. Copie a forma do conteúdo real
  * (mesmas alturas e raios: texto 14px ≈ h-3.5, input h-11 rounded-lg…).
  * É decorativo: anuncie o carregamento no contêiner com `aria-busy`.
  */
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+function SkeletonImpl({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="skeleton"
@@ -17,5 +18,8 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
     />
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Skeleton = withRef(SkeletonImpl, "Skeleton")
 
 export { Skeleton }

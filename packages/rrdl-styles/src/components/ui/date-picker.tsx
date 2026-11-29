@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { inputBaseClasses, inputOpenClasses } from "@/components/ui/input"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { withRef } from "@/lib/with-ref"
 
 const DATE_FORMAT = "dd/MM/yyyy"
 const PLACEHOLDER = "dd/mm/aaaa"
@@ -67,7 +68,7 @@ interface DatePickerProps extends BaseDatePickerProps {
  * `single`: escolher o dia fecha o popover. Rodapé com "Hoje" e "Fechar".
  * Use dentro de `Field` para rótulo e mensagem de erro.
  */
-function DatePicker({ value, onValueChange, placeholder, defaultMonth, disabledDays, ...props }: DatePickerProps) {
+function DatePickerImpl({ value, onValueChange, placeholder, defaultMonth, disabledDays, ...props }: DatePickerProps) {
   const [open, setOpen] = React.useState(false)
   const [month, setMonth] = React.useState<Date>(value ?? defaultMonth ?? new Date())
 
@@ -127,7 +128,7 @@ interface DateRangePickerProps extends BaseDatePickerProps {
  * `range`: 1º clique = início, 2º = fim. Texto "dd/mm/aaaa – dd/mm/aaaa".
  * Rodapé com dica e "Aplicar" (o valor só é confirmado ao aplicar).
  */
-function DateRangePicker({ value, onValueChange, placeholder, defaultMonth, disabledDays, ...props }: DateRangePickerProps) {
+function DateRangePickerImpl({ value, onValueChange, placeholder, defaultMonth, disabledDays, ...props }: DateRangePickerProps) {
   const [open, setOpen] = React.useState(false)
   const [draft, setDraft] = React.useState<DateRange | undefined>(value)
   const [month, setMonth] = React.useState<Date>(value?.from ?? defaultMonth ?? new Date())
@@ -193,6 +194,10 @@ function DateRangePicker({ value, onValueChange, placeholder, defaultMonth, disa
     </Popover>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const DatePicker = withRef(DatePickerImpl, "DatePicker")
+const DateRangePicker = withRef(DateRangePickerImpl, "DateRangePicker")
 
 export { DatePicker, DateRangePicker, DatePickerTrigger, formatDate }
 export type { DatePickerProps, DateRangePickerProps, DateRange }

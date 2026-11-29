@@ -4,7 +4,7 @@
     {
       "name": "storybook",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["exec", "-w", "fractal-ds", "--", "storybook", "dev", "-p", "6106", "--no-open", "--ci"],
+      "runtimeArgs": ["exec", "-w", "rrdl-styles", "--", "storybook", "dev", "-p", "6106", "--no-open", "--ci"],
       "port": 6106
     }
   ]

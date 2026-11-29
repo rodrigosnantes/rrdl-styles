@@ -5,6 +5,7 @@ import { TriangleAlert } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Spinner } from "@/components/ui/spinner"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `.btn`, `.btn-sm`, `.btn-lg`, `.btn-icon`, `.btn-*` em Styleguide.reference.html */
 const buttonVariants = cva(
@@ -58,7 +59,7 @@ interface ButtonProps
   loading?: boolean
 }
 
-function Button({
+function ButtonImpl({
   className,
   variant = "primary",
   size = "md",
@@ -93,6 +94,9 @@ function Button({
     </Comp>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const Button = withRef(ButtonImpl, "Button")
 
 export { Button, buttonVariants }
 export type { ButtonProps, ButtonVariant, ButtonSize }

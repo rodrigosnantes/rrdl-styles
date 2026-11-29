@@ -2,6 +2,7 @@ import * as React from "react"
 import { ScrollArea as ScrollAreaPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { withRef } from "@/lib/with-ref"
 
 interface ScrollAreaProps extends React.ComponentProps<typeof ScrollAreaPrimitive.Root> {
   /** Barras a exibir. Padrão: vertical. */
@@ -14,7 +15,7 @@ interface ScrollAreaProps extends React.ComponentProps<typeof ScrollAreaPrimitiv
  * altura (ou largura) no `className`. O viewport recebe foco pelo teclado para
  * que dê para rolar com as setas.
  */
-function ScrollArea({ className, viewportClassName, orientation = "vertical", children, ...props }: ScrollAreaProps) {
+function ScrollAreaImpl({ className, viewportClassName, orientation = "vertical", children, ...props }: ScrollAreaProps) {
   return (
     <ScrollAreaPrimitive.Root data-slot="scroll-area" className={cn("relative overflow-hidden", className)} {...props}>
       <ScrollAreaPrimitive.Viewport
@@ -36,7 +37,7 @@ function ScrollArea({ className, viewportClassName, orientation = "vertical", ch
 }
 
 /** Barra: trilho transparente, polegar `border-strong` (hover `icon`), 10px com 2px de folga. */
-function ScrollBar({
+function ScrollBarImpl({
   className,
   orientation = "vertical",
   ...props
@@ -60,6 +61,10 @@ function ScrollBar({
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const ScrollArea = withRef(ScrollAreaImpl, "ScrollArea")
+const ScrollBar = withRef(ScrollBarImpl, "ScrollBar")
 
 export { ScrollArea, ScrollBar }
 export type { ScrollAreaProps }

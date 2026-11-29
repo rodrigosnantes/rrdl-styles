@@ -3,9 +3,10 @@ import { ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { inputBaseClasses } from "@/components/ui/input"
+import { withRef } from "@/lib/with-ref"
 
 /** Referência: `select.inp` + `.chev`. Para listas curtas. */
-function NativeSelect({ className, wrapperClassName, ...props }: React.ComponentProps<"select"> & { wrapperClassName?: string }) {
+function NativeSelectImpl({ className, wrapperClassName, ...props }: React.ComponentProps<"select"> & { wrapperClassName?: string }) {
   return (
     <div data-slot="native-select" className={cn("relative w-full min-w-0", wrapperClassName)}>
       <select
@@ -21,5 +22,8 @@ function NativeSelect({ className, wrapperClassName, ...props }: React.Component
     </div>
   )
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const NativeSelect = withRef(NativeSelectImpl, "NativeSelect")
 
 export { NativeSelect }

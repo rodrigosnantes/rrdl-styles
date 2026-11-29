@@ -14,25 +14,26 @@ import {
   menuSubContentClasses,
   menuSubTriggerClasses,
 } from "@/components/ui/menu-styles"
+import { withRef } from "@/lib/with-ref"
 
 /**
  * Menu do botão direito (ou Shift+F10 / tecla Menu). Mesmo visual do
  * DropdownMenu (`.menu.w` / `.opt`). Use para atalhos de ações que também
  * existam em outro lugar visível: o clique direito não é descobrível.
  */
-function ContextMenu(props: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
+function ContextMenuImpl(props: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
 }
 
-function ContextMenuTrigger({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
+function ContextMenuTriggerImpl({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
   return <ContextMenuPrimitive.Trigger data-slot="context-menu-trigger" className={cn("select-none", className)} {...props} />
 }
 
-function ContextMenuGroup(props: React.ComponentProps<typeof ContextMenuPrimitive.Group>) {
+function ContextMenuGroupImpl(props: React.ComponentProps<typeof ContextMenuPrimitive.Group>) {
   return <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
 }
 
-function ContextMenuContent({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
+function ContextMenuContentImpl({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Content
@@ -44,7 +45,7 @@ function ContextMenuContent({ className, ...props }: React.ComponentProps<typeof
   )
 }
 
-function ContextMenuItem({
+function ContextMenuItemImpl({
   className,
   variant = "default",
   ...props
@@ -59,7 +60,7 @@ function ContextMenuItem({
   )
 }
 
-function ContextMenuCheckboxItem({
+function ContextMenuCheckboxItemImpl({
   className,
   children,
   ...props
@@ -78,11 +79,11 @@ function ContextMenuCheckboxItem({
   )
 }
 
-function ContextMenuRadioGroup(props: React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>) {
+function ContextMenuRadioGroupImpl(props: React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>) {
   return <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" {...props} />
 }
 
-function ContextMenuRadioItem({
+function ContextMenuRadioItemImpl({
   className,
   children,
   ...props
@@ -101,11 +102,11 @@ function ContextMenuRadioItem({
   )
 }
 
-function ContextMenuSub(props: React.ComponentProps<typeof ContextMenuPrimitive.Sub>) {
+function ContextMenuSubImpl(props: React.ComponentProps<typeof ContextMenuPrimitive.Sub>) {
   return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props} />
 }
 
-function ContextMenuSubTrigger({
+function ContextMenuSubTriggerImpl({
   className,
   children,
   ...props
@@ -122,7 +123,7 @@ function ContextMenuSubTrigger({
   )
 }
 
-function ContextMenuSubContent({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {
+function ContextMenuSubContentImpl({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.SubContent
@@ -134,19 +135,35 @@ function ContextMenuSubContent({ className, ...props }: React.ComponentProps<typ
   )
 }
 
-function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Label>) {
+function ContextMenuLabelImpl({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Label>) {
   return <ContextMenuPrimitive.Label data-slot="context-menu-label" className={cn(menuLabelClasses, className)} {...props} />
 }
 
-function ContextMenuSeparator({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Separator>) {
+function ContextMenuSeparatorImpl({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Separator>) {
   return (
     <ContextMenuPrimitive.Separator data-slot="context-menu-separator" className={cn(menuSeparatorClasses, className)} {...props} />
   )
 }
 
-function ContextMenuShortcut({ className, ...props }: React.ComponentProps<"kbd">) {
+function ContextMenuShortcutImpl({ className, ...props }: React.ComponentProps<"kbd">) {
   return <Kbd data-slot="context-menu-shortcut" className={cn("ml-auto", className)} {...props} />
 }
+
+// React 18: repassa `ref` aos componentes (ver lib/with-ref).
+const ContextMenu = withRef(ContextMenuImpl, "ContextMenu")
+const ContextMenuTrigger = withRef(ContextMenuTriggerImpl, "ContextMenuTrigger")
+const ContextMenuGroup = withRef(ContextMenuGroupImpl, "ContextMenuGroup")
+const ContextMenuContent = withRef(ContextMenuContentImpl, "ContextMenuContent")
+const ContextMenuItem = withRef(ContextMenuItemImpl, "ContextMenuItem")
+const ContextMenuCheckboxItem = withRef(ContextMenuCheckboxItemImpl, "ContextMenuCheckboxItem")
+const ContextMenuRadioGroup = withRef(ContextMenuRadioGroupImpl, "ContextMenuRadioGroup")
+const ContextMenuRadioItem = withRef(ContextMenuRadioItemImpl, "ContextMenuRadioItem")
+const ContextMenuSub = withRef(ContextMenuSubImpl, "ContextMenuSub")
+const ContextMenuSubTrigger = withRef(ContextMenuSubTriggerImpl, "ContextMenuSubTrigger")
+const ContextMenuSubContent = withRef(ContextMenuSubContentImpl, "ContextMenuSubContent")
+const ContextMenuLabel = withRef(ContextMenuLabelImpl, "ContextMenuLabel")
+const ContextMenuSeparator = withRef(ContextMenuSeparatorImpl, "ContextMenuSeparator")
+const ContextMenuShortcut = withRef(ContextMenuShortcutImpl, "ContextMenuShortcut")
 
 export {
   ContextMenu,
