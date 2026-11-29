@@ -48,6 +48,10 @@ Para formulários curtos. Para algo irreversível, use o [Alert Dialog](/compone
 
 `Dialog`, `DialogContent` e `DialogClose` repassam as props do [Dialog do Radix](https://www.radix-ui.com/primitives/docs/components/dialog) (`open`, `onOpenChange`, `defaultOpen`, `modal`).
 
+## Animação
+
+O overlay entra em fade e o conteúdo cresce levemente; ao fechar, os dois saem animados antes de deixar o DOM. Com `prefers-reduced-motion`, só a opacidade anima. Veja [Animações](/guia/animacoes).
+
 ## Acessibilidade
 
 - Ao abrir, o foco vai para o primeiro campo (ou para o próprio dialog) e fica preso dentro dele.

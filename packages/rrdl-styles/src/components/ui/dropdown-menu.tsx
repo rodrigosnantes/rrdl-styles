@@ -15,9 +15,19 @@ import {
   menuSubTriggerClasses,
 } from "@/components/ui/menu-styles"
 import { withRef } from "@/lib/with-ref"
+import { createOpenContext, useControllableOpen } from "@/lib/motion"
+import { AnimatedFloating } from "@/lib/animated-floating"
 
-function DropdownMenuImpl(props: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+const DropdownMenuOpen = createOpenContext("DropdownMenuOpen")
+const DropdownMenuSubOpen = createOpenContext("DropdownMenuSubOpen")
+
+function DropdownMenuImpl({ open, defaultOpen, onOpenChange, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
+  const [current, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
+  return (
+    <DropdownMenuOpen.Provider value={current}>
+      <DropdownMenuPrimitive.Root data-slot="dropdown-menu" open={current} onOpenChange={setOpen} {...props} />
+    </DropdownMenuOpen.Provider>
+  )
 }
 
 function DropdownMenuTriggerImpl(props: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
@@ -36,15 +46,17 @@ function DropdownMenuContentImpl({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
   return (
-    <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.Content
-        data-slot="dropdown-menu-content"
-        sideOffset={sideOffset}
-        align={align}
-        className={cn(menuContentClasses, className)}
-        {...props}
-      />
-    </DropdownMenuPrimitive.Portal>
+    <AnimatedFloating
+      open={DropdownMenuOpen.useOpen()}
+      Portal={DropdownMenuPrimitive.Portal}
+      Content={DropdownMenuPrimitive.Content}
+      originVar="--radix-dropdown-menu-content-transform-origin"
+      data-slot="dropdown-menu-content"
+      sideOffset={sideOffset}
+      align={align}
+      className={cn(menuContentClasses, className)}
+      {...props}
+    />
   )
 }
 
@@ -106,8 +118,13 @@ function DropdownMenuRadioItemImpl({
   )
 }
 
-function DropdownMenuSubImpl(props: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
-  return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />
+function DropdownMenuSubImpl({ open, defaultOpen, onOpenChange, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
+  const [current, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
+  return (
+    <DropdownMenuSubOpen.Provider value={current}>
+      <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" open={current} onOpenChange={setOpen} {...props} />
+    </DropdownMenuSubOpen.Provider>
+  )
 }
 
 function DropdownMenuSubTriggerImpl({
@@ -132,14 +149,16 @@ function DropdownMenuSubContentImpl({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
   return (
-    <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.SubContent
-        data-slot="dropdown-menu-sub-content"
-        sideOffset={8}
-        className={cn(menuSubContentClasses, className)}
-        {...props}
-      />
-    </DropdownMenuPrimitive.Portal>
+    <AnimatedFloating
+      open={DropdownMenuSubOpen.useOpen()}
+      Portal={DropdownMenuPrimitive.Portal}
+      Content={DropdownMenuPrimitive.SubContent}
+      originVar="--radix-dropdown-menu-content-transform-origin"
+      data-slot="dropdown-menu-sub-content"
+      sideOffset={8}
+      className={cn(menuSubContentClasses, className)}
+      {...props}
+    />
   )
 }
 

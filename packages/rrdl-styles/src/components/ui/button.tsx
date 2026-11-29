@@ -12,7 +12,9 @@ const buttonVariants = cva(
   [
     "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap",
     "border border-transparent font-semibold leading-none no-underline",
-    "transition-[background-color,border-color,color,box-shadow] duration-150",
+    "transition-[background-color,border-color,color,box-shadow,scale] duration-150",
+    // Retorno de toque: escala no :active (CSS, sem custo de JS em cada botão).
+    "active:not-disabled:not-aria-disabled:scale-[0.97] motion-reduce:active:scale-100",
     "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring",
     "disabled:cursor-not-allowed disabled:opacity-45 aria-disabled:cursor-not-allowed aria-disabled:opacity-45",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",

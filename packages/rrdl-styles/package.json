@@ -72,7 +72,8 @@
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
-    "react-dom": "^18.2.0 || ^19.0.0"
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "motion": "^14.0.0"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
@@ -109,6 +110,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
     "jsdom": "^31.0.1",
+    "motion": "^14.14.0",
     "postcss": "^8.5.6",
     "storybook": "^10.6.9",
     "tailwindcss": "^4.3.5",

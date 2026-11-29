@@ -15,14 +15,32 @@ import {
   menuSubTriggerClasses,
 } from "@/components/ui/menu-styles"
 import { withRef } from "@/lib/with-ref"
+import { createOpenContext, useControllableOpen } from "@/lib/motion"
+import { AnimatedFloating } from "@/lib/animated-floating"
+
+const ContextMenuOpen = createOpenContext("ContextMenuOpen")
+const ContextMenuSubOpen = createOpenContext("ContextMenuSubOpen")
 
 /**
  * Menu do botão direito (ou Shift+F10 / tecla Menu). Mesmo visual do
  * DropdownMenu (`.menu.w` / `.opt`). Use para atalhos de ações que também
  * existam em outro lugar visível: o clique direito não é descobrível.
  */
-function ContextMenuImpl(props: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
-  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />
+function ContextMenuImpl({ onOpenChange, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
+  // O Root do Radix não aceita `open`: o estado vem do onOpenChange.
+  const [open, setOpen] = React.useState(false)
+  return (
+    <ContextMenuOpen.Provider value={open}>
+      <ContextMenuPrimitive.Root
+        data-slot="context-menu"
+        onOpenChange={(next) => {
+          setOpen(next)
+          onOpenChange?.(next)
+        }}
+        {...props}
+      />
+    </ContextMenuOpen.Provider>
+  )
 }
 
 function ContextMenuTriggerImpl({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
@@ -35,13 +53,15 @@ function ContextMenuGroupImpl(props: React.ComponentProps<typeof ContextMenuPrim
 
 function ContextMenuContentImpl({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
   return (
-    <ContextMenuPrimitive.Portal>
-      <ContextMenuPrimitive.Content
-        data-slot="context-menu-content"
-        className={cn(menuContentClasses, "max-h-(--radix-context-menu-content-available-height)", className)}
-        {...props}
-      />
-    </ContextMenuPrimitive.Portal>
+    <AnimatedFloating
+      open={ContextMenuOpen.useOpen()}
+      Portal={ContextMenuPrimitive.Portal}
+      Content={ContextMenuPrimitive.Content}
+      originVar="--radix-context-menu-content-transform-origin"
+      data-slot="context-menu-content"
+      className={cn(menuContentClasses, "max-h-(--radix-context-menu-content-available-height)", className)}
+      {...props}
+    />
   )
 }
 
@@ -102,8 +122,13 @@ function ContextMenuRadioItemImpl({
   )
 }
 
-function ContextMenuSubImpl(props: React.ComponentProps<typeof ContextMenuPrimitive.Sub>) {
-  return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props} />
+function ContextMenuSubImpl({ open, defaultOpen, onOpenChange, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Sub>) {
+  const [current, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
+  return (
+    <ContextMenuSubOpen.Provider value={current}>
+      <ContextMenuPrimitive.Sub data-slot="context-menu-sub" open={current} onOpenChange={setOpen} {...props} />
+    </ContextMenuSubOpen.Provider>
+  )
 }
 
 function ContextMenuSubTriggerImpl({
@@ -125,13 +150,15 @@ function ContextMenuSubTriggerImpl({
 
 function ContextMenuSubContentImpl({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {
   return (
-    <ContextMenuPrimitive.Portal>
-      <ContextMenuPrimitive.SubContent
-        data-slot="context-menu-sub-content"
-        className={cn(menuSubContentClasses, className)}
-        {...props}
-      />
-    </ContextMenuPrimitive.Portal>
+    <AnimatedFloating
+      open={ContextMenuSubOpen.useOpen()}
+      Portal={ContextMenuPrimitive.Portal}
+      Content={ContextMenuPrimitive.SubContent}
+      originVar="--radix-context-menu-content-transform-origin"
+      data-slot="context-menu-sub-content"
+      className={cn(menuSubContentClasses, className)}
+      {...props}
+    />
   )
 }
 

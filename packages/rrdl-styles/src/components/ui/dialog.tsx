@@ -6,22 +6,32 @@ import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { IconButton } from "@/components/ui/tooltip"
 import { withRef } from "@/lib/with-ref"
+import { createOpenContext, fades, springs, useControllableOpen } from "@/lib/motion"
+import { AnimatedModal } from "@/lib/animated-modal"
 
-/* ---------- peças compartilhadas com AlertDialog ---------- */
+/* ---------- peças compartilhadas com AlertDialog e Sheet ---------- */
 
-/** Referência: `.overlay` */
-const overlayClasses = cn(
-  "fixed inset-0 z-50 bg-backdrop",
-  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
-)
+/** Referência: `.overlay` (a animação vem do motion). */
+const overlayClasses = "fixed inset-0 z-50 bg-backdrop"
 
-/** Referência: `.dlg` — 460px, p-6, raio 18, gap 16. */
+/**
+ * Referência: `.dlg` — 460px, p-6, raio 18, gap 16. A centralização (-50%) é
+ * feita pelo motion (`x`/`y`), que controla o `transform` do elemento.
+ */
 const dialogContentClasses = cn(
-  "fixed top-1/2 left-1/2 z-50 flex w-[460px] max-w-[calc(100%-40px)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4",
-  "max-h-[calc(100dvh-40px)] overflow-y-auto rounded-3xl border border-border bg-card p-6 text-foreground shadow-lg outline-none",
-  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-  "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
+  "fixed top-1/2 left-1/2 z-50 flex w-[460px] max-w-[calc(100%-40px)] flex-col gap-4",
+  "max-h-[calc(100dvh-40px)] overflow-y-auto rounded-3xl border border-border bg-card p-6 text-foreground shadow-lg outline-none"
 )
+
+/** Centralização por classe, só quando o conteúdo é usado fora de um Root do rrdl. */
+const dialogCenterClasses = "-translate-x-1/2 -translate-y-1/2"
+
+/** Entrada/saída do dialog: sobe 2% e cresce de 96%, mantendo o centro em -50%. */
+const dialogMotion = {
+  initial: { opacity: 0, scale: 0.96, x: "-50%", y: "-48%" },
+  animate: { opacity: 1, scale: 1, x: "-50%", y: "-50%", transition: springs.smooth },
+  exit: { opacity: 0, scale: 0.97, x: "-50%", y: "-49%", transition: fades.out },
+}
 
 /** Referência: `.dlg-ico` — 40px, raio 12. */
 const dialogIconVariants = cva("inline-flex size-10 shrink-0 items-center justify-center rounded-lg [&_svg]:size-5", {
@@ -53,8 +63,15 @@ function DialogFooterImpl({ className, ...props }: React.ComponentProps<"div">) 
 
 /* ---------- Dialog ---------- */
 
-function DialogImpl(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+const DialogOpen = createOpenContext("DialogOpen")
+
+function DialogImpl({ open, defaultOpen, onOpenChange, ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
+  const [current, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
+  return (
+    <DialogOpen.Provider value={current}>
+      <DialogPrimitive.Root data-slot="dialog" open={current} onOpenChange={setOpen} {...props} />
+    </DialogOpen.Provider>
+  )
 }
 
 function DialogTriggerImpl(props: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
@@ -87,17 +104,19 @@ function DialogContentImpl({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content>) {
   return (
-    <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay data-slot="dialog-overlay" className={overlayClasses} />
-      <DialogPrimitive.Content
-        data-slot="dialog-content"
-        className={cn(dialogContentClasses, className)}
-        onOpenAutoFocus={onOpenAutoFocus ?? focusFirstField}
-        {...props}
-      >
-        {children}
-      </DialogPrimitive.Content>
-    </DialogPrimitive.Portal>
+    <AnimatedModal
+      open={DialogOpen.useOpen()}
+      primitives={DialogPrimitive}
+      overlaySlot="dialog-overlay"
+      contentClassName={cn(dialogContentClasses, className)}
+      fallbackClassName={dialogCenterClasses}
+      contentMotion={dialogMotion}
+      data-slot="dialog-content"
+      onOpenAutoFocus={onOpenAutoFocus ?? focusFirstField}
+      {...props}
+    >
+      {children}
+    </AnimatedModal>
   )
 }
 
@@ -161,6 +180,8 @@ export {
   dialogIconVariants,
   overlayClasses,
   dialogContentClasses,
+  dialogCenterClasses,
+  dialogMotion,
   focusFirstField,
   titleClasses as dialogTitleClasses,
   descriptionClasses as dialogDescriptionClasses,

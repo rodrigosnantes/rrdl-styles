@@ -138,7 +138,7 @@ rrdl-styles/
 O guia completo está no site de documentação (`npm run docs`). Resumo para um app React sem Tailwind:
 
 ```bash
-npm install rrdl-styles
+npm install rrdl-styles motion
 ```
 
 ```tsx
@@ -167,7 +167,7 @@ npm install ../rrdl-styles/packages/rrdl-styles/rrdl-styles-0.1.0.tgz
 
 | Área | Ferramentas |
 |---|---|
-| Componentes | React 19, TypeScript (strict), Radix UI, shadcn/ui |
+| Componentes | React 19, TypeScript (strict), Radix UI, shadcn/ui, motion (animações) |
 | Estilo | Tailwind CSS v4 (`@theme inline`, sem `tailwind.config`), `class-variance-authority`, `tailwind-merge`, `tw-animate-css` |
 | Peças específicas | `lucide-react` (ícones), `cmdk` (Command/Combobox), `react-day-picker` v9 + `date-fns` (datas, pt-BR), `sonner` (toasts) |
 | Tipografia | Geist e Geist Mono (`@fontsource-variable`) |

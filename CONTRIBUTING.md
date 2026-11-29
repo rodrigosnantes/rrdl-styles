@@ -131,6 +131,18 @@ Links internos usam caminhos absolutos (`[Field](/componentes/field)`) e navegam
 
 Os guias do site ficam em `apps/docs/src/pages/guia/` e também entram no menu pelo `nav.ts`. No Storybook, as páginas MDX de `packages/rrdl-styles/src/docs/` são só sobre **desenvolvimento** (o que é o Storybook e como contribuir).
 
+## Animações
+
+Os componentes animam com o [motion](https://motion.dev) (peerDependency, fica fora do bundle). Use o que está em `src/lib/`:
+
+- `motion.tsx`: molas (`springs.snappy`, `smooth`, `bouncy`), fades, `RrdlMotion` (respeita `prefers-reduced-motion`), `useControllableOpen` e `createOpenContext`.
+- `animated-modal.tsx`: overlay + conteúdo de Dialog, AlertDialog e Sheet.
+- `animated-floating.tsx`: conteúdo de Popover, menus, Tooltip e HoverCard, crescendo a partir da origem do Radix.
+
+O padrão para componentes que abrem e fecham: o Root guarda o `open` (controlado ou não) num contexto, e o conteúdo usa `forceMount` + `asChild` do Radix dentro de `AnimatePresence`, para ter animação de saída. Não use classes `translate-*` em elementos animados: o motion escreve `transform` em linha e elas seriam ignoradas em apps com Tailwind v3 — posicione com `x`/`y` do motion ou com um wrapper estático.
+
+Nos testes, `src/test/setup.ts` liga `MotionGlobalConfig.skipAnimations`; os testes de comportamento ficam em `src/test/motion.test.tsx`.
+
 ## Acessibilidade (critério de aceite)
 
 - **Contraste AA** (4,5:1 para texto) nos **dois temas**. Texto azul usa `brand-link` / `brand-text`, nunca `primary`.
@@ -138,7 +150,7 @@ Os guias do site ficam em `apps/docs/src/pages/guia/` e também entram no menu p
 - **Foco visível** com `focus-visible:ring-[3px] focus-visible:ring-ring`.
 - **Botão só com ícone** usa `IconButton` (exige `label`, que vira `aria-label` e Tooltip).
 - **Alvos de toque** de 44px abaixo de 640px.
-- **Movimento:** transições e animações respeitam `prefers-reduced-motion`.
+- **Movimento:** transições e animações respeitam `prefers-reduced-motion` (no motion, via `RrdlMotion`).
 
 Confira no painel **Accessibility** do Storybook (addon-a11y), nos temas claro e escuro.
 

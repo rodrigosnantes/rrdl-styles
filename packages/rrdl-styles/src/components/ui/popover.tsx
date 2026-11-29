@@ -9,9 +9,18 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { OptionRow } from "@/components/ui/option-row"
 import { IconButton } from "@/components/ui/tooltip"
 import { withRef } from "@/lib/with-ref"
+import { createOpenContext, useControllableOpen } from "@/lib/motion"
+import { AnimatedFloating } from "@/lib/animated-floating"
 
-function PopoverImpl(props: React.ComponentProps<typeof PopoverPrimitive.Root>) {
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />
+const PopoverOpen = createOpenContext("PopoverOpen")
+
+function PopoverImpl({ open, defaultOpen, onOpenChange, ...props }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
+  const [current, setOpen] = useControllableOpen({ open, defaultOpen, onOpenChange })
+  return (
+    <PopoverOpen.Provider value={current}>
+      <PopoverPrimitive.Root data-slot="popover" open={current} onOpenChange={setOpen} {...props} />
+    </PopoverOpen.Provider>
+  )
 }
 
 function PopoverTriggerImpl(props: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
@@ -34,20 +43,17 @@ function PopoverContentImpl({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content
-        data-slot="popover-content"
-        align={align}
-        sideOffset={sideOffset}
-        className={cn(
-          "z-50 w-[300px] max-w-[calc(100vw-32px)] rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-lg outline-none",
-          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-          "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-          className
-        )}
-        {...props}
-      />
-    </PopoverPrimitive.Portal>
+    <AnimatedFloating
+      open={PopoverOpen.useOpen()}
+      Portal={PopoverPrimitive.Portal}
+      Content={PopoverPrimitive.Content}
+      originVar="--radix-popover-content-transform-origin"
+      data-slot="popover-content"
+      align={align}
+      sideOffset={sideOffset}
+      className={cn("z-50 w-[300px] max-w-[calc(100vw-32px)] rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-lg outline-none", className)}
+      {...props}
+    />
   )
 }
 
